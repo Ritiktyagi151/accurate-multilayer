@@ -154,7 +154,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
     <section id="top" className="bg-[#0B1510]">
       {/* Full-Bleed Cinematic Hero Banner Slider */}
       <div
-        className="relative w-full min-h-[420px] sm:min-h-[470px] lg:min-h-[510px] xl:min-h-[540px] overflow-hidden flex flex-col justify-between"
+        className="relative w-full h-[650px] sm:h-[520px] lg:h-[550px] xl:h-[570px] overflow-hidden flex flex-col justify-between"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
