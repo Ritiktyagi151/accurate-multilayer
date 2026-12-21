@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function useScrollReveal<T extends HTMLElement>() {
+interface ScrollRevealOptions {
+  /** Keep revealing again every time the element re-enters viewport (default: true) */
+  repeat?: boolean;
+  threshold?: number;
+  rootMargin?: string;
+}
+
+export function useScrollReveal<T extends HTMLElement>(options: ScrollRevealOptions = {}) {
+  const { repeat = true, threshold = 0.08, rootMargin = '0px 0px -6% 0px' } = options;
   const ref = useRef<T | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -22,16 +30,20 @@ export function useScrollReveal<T extends HTMLElement>() {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setIsVisible(true);
-            observer.unobserve(entry.target);
+            if (!repeat) {
+              observer.unobserve(entry.target);
+            }
+          } else if (repeat) {
+            setIsVisible(false);
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' },
+      { threshold, rootMargin },
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [repeat, threshold, rootMargin]);
 
   return { ref, isVisible };
 }

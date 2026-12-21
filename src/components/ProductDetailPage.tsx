@@ -2,13 +2,16 @@ import { ArrowLeft, ArrowRight, Check, Layers } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { BOARD_GRADES, BoardGrade } from '../data/companyData';
 import { BoardVisualizer3D } from './BoardVisualizer3D';
+import { GsmChartSection } from './GsmChartSection';
 import { QuoteContactSection } from './QuoteContactSection';
+import { ScrollReveal } from './ScrollReveal';
 
 interface ProductDetailPageProps {
   grade: BoardGrade;
   onBackHome: () => void;
   onOpenProductsDirectory: () => void;
   onSelectProductPage: (gradeId: string) => void;
+  onRequestQuote: (gradeName: string, thicknessMm: number) => void;
 }
 
 export function ProductDetailPage({
@@ -16,6 +19,7 @@ export function ProductDetailPage({
   onBackHome,
   onOpenProductsDirectory,
   onSelectProductPage,
+  onRequestQuote,
 }: ProductDetailPageProps) {
   const [quoteThickness, setQuoteThickness] = useState(grade.defaultThicknessMm);
   const [activePhoto, setActivePhoto] = useState<'main' | 'app'>('main');
@@ -130,7 +134,7 @@ export function ProductDetailPage({
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
-                  onClick={() => scrollToSection('product-quote')}
+                  onClick={() => onRequestQuote(grade.name, quoteThickness)}
                   className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0F291E] hover:bg-[#15803D] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Request Quote for {grade.shortName}
@@ -223,13 +227,48 @@ export function ProductDetailPage({
         </div>
       </section>
 
+      {/* End-Use Applications Photo Grid */}
+      <section className="py-14 sm:py-16 bg-white border-b border-[#E2DFD7]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-8">
+            <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-1.5">
+              End-Use Applications
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F291E]">
+              What Converters Build With {grade.shortName}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {grade.applicationGallery.map((item, idx) => (
+              <ScrollReveal key={item.title} variant="scale" delayMs={idx * 70} className="flex">
+                <figure className="w-full rounded-xl overflow-hidden border border-[#E2DFD7] bg-[#F7F6F2] flex flex-col">
+                  <div className="aspect-[4/3] bg-[#EAE7DF] overflow-hidden">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+                  <figcaption className="p-3.5 text-sm font-semibold text-[#0F291E]">
+                    {item.title}
+                  </figcaption>
+                </figure>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Interactive 3D Product Visualizer focused on this grade */}
       <BoardVisualizer3D
         selectedGradeId={grade.id}
         onSelectGrade={onSelectProductPage}
         onRequestSampleQuote={(_, thickness) => {
           setQuoteThickness(thickness);
-          scrollToSection('product-quote');
+          onRequestQuote(grade.name, thickness);
         }}
       />
 
@@ -260,6 +299,14 @@ export function ProductDetailPage({
           </div>
         </div>
       </section>
+
+      {/* Interactive Thickness-to-GSM Chart focused on this grade */}
+      <GsmChartSection
+        key={grade.id}
+        surface="stone"
+        initialGradeId={grade.id}
+        onRequestQuote={onRequestQuote}
+      />
 
       {/* Switch to Other Product Pages */}
       <section className="py-16 sm:py-20 bg-[#F7F6F2] border-b border-[#E2DFD7]">

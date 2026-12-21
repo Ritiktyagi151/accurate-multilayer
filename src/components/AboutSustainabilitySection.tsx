@@ -14,11 +14,21 @@ export function AboutSustainabilitySection({
     <section
       id="about"
       ref={ref}
-      className={`py-20 sm:py-24 bg-[#0F291E] text-white reveal-up ${
-        isVisible ? 'is-visible' : ''
-      }`}
+      className="relative parallax-bg py-20 sm:py-24 text-white"
+      style={{
+        backgroundImage:
+          "url('/src/assets/images/banner_hero_eco_sustainability_1797837278482.jpg')",
+      }}
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-[#07140D]/82 via-[#0F291E]/74 to-[#07140D]/78"
+        aria-hidden="true"
+      />
+      <div
+        className={`relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 reveal-up ${
+          isVisible ? 'is-visible' : ''
+        }`}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
             <p className="text-xs font-mono uppercase tracking-wider text-[#4ADE80] mb-3">

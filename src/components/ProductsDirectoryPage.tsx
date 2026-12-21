@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { BOARD_GRADES, BoardCategory } from '../data/companyData';
+import { GsmChartSection } from './GsmChartSection';
+import { ScrollReveal } from './ScrollReveal';
 
 interface ProductsDirectoryPageProps {
   onBackHome: () => void;
@@ -107,69 +109,73 @@ export function ProductsDirectoryPage({
       <section className="py-14 sm:py-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {grades.map((grade) => (
-              <article
+            {grades.map((grade, index) => (
+              <ScrollReveal
                 key={grade.id}
-                className="rounded-xl overflow-hidden bg-white border border-[#E2DFD7] hover:border-[#15803D] transition-colors flex flex-col justify-between"
+                variant="scale"
+                delayMs={(index % 4) * 70}
+                className="flex"
               >
-                <div>
-                  <a
-                    href={`/products/${grade.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onOpenProductPage(grade.id);
-                    }}
-                    className="block aspect-[4/3] bg-[#EAE7DF] overflow-hidden"
-                  >
-                    <img
-                      src={grade.image}
-                      alt={grade.imageAlt}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                    />
-                  </a>
+                <article className="w-full rounded-xl overflow-hidden bg-white border border-[#E2DFD7] hover:border-[#15803D] transition-colors flex flex-col justify-between">
+                  <div>
+                    <a
+                      href={`/products/${grade.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onOpenProductPage(grade.id);
+                      }}
+                      className="block aspect-[4/3] bg-[#EAE7DF] overflow-hidden"
+                    >
+                      <img
+                        src={grade.image}
+                        alt={grade.imageAlt}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                      />
+                    </a>
 
-                  <div className="p-5 pb-0">
-                    <div className="text-xs text-[#5B635E] mb-2">
-                      {grade.categoryLabel} ·{' '}
-                      <span className="font-mono tabular-nums">{grade.thicknessRange}</span>
+                    <div className="p-5 pb-0">
+                      <div className="text-xs text-[#5B635E] mb-2">
+                        {grade.categoryLabel} ·{' '}
+                        <span className="font-mono tabular-nums">{grade.thicknessRange}</span>
+                      </div>
+                      <h2 className="text-lg font-semibold text-[#0F291E]">
+                        <a
+                          href={`/products/${grade.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onOpenProductPage(grade.id);
+                          }}
+                          className="hover:text-[#15803D] transition-colors"
+                        >
+                          {grade.name}
+                        </a>
+                      </h2>
+                      <p className="mt-2 text-sm text-[#4A524D] leading-relaxed">
+                        {grade.description}
+                      </p>
                     </div>
-                    <h2 className="text-lg font-semibold text-[#0F291E]">
-                      <a
-                        href={`/products/${grade.id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onOpenProductPage(grade.id);
-                        }}
-                        className="hover:text-[#15803D] transition-colors"
-                      >
-                        {grade.name}
-                      </a>
-                    </h2>
-                    <p className="mt-2 text-sm text-[#4A524D] leading-relaxed">
-                      {grade.description}
-                    </p>
                   </div>
-                </div>
 
-                <div className="p-5 pt-4 mt-4 border-t border-[#EFECE4] space-y-3">
-                  <div className="text-xs font-mono text-[#0F291E] tabular-nums">
-                    {grade.gsmRange}
+                  <div className="p-5 pt-4 mt-4 border-t border-[#EFECE4] space-y-3">
+                    <div className="text-xs font-mono text-[#0F291E] tabular-nums">
+                      {grade.gsmRange}
+                    </div>
+                    <a
+                      href={`/products/${grade.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onOpenProductPage(grade.id);
+                      }}
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#0F291E] hover:bg-[#15803D] rounded-lg transition-colors"
+                    >
+                      Open Full Specs & 3D View
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
                   </div>
-                  <a
-                    href={`/products/${grade.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onOpenProductPage(grade.id);
-                    }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#0F291E] hover:bg-[#15803D] rounded-lg transition-colors"
-                  >
-                    Open Full Specs & 3D View
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </article>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -196,49 +202,53 @@ export function ProductsDirectoryPage({
             </button>
           </div>
 
-          <div className="overflow-x-auto border border-[#E2DFD7] rounded-xl">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="bg-[#F7F6F2] border-b border-[#E2DFD7] text-xs font-mono uppercase text-[#5B635E]">
-                  <th className="py-3.5 px-4">Board Grade</th>
-                  <th className="py-3.5 px-4">Caliper Range</th>
-                  <th className="py-3.5 px-4">GSM Range</th>
-                  <th className="py-3.5 px-4">Surface Finish</th>
-                  <th className="py-3.5 px-4">Key Applications</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#EFECE4]">
-                {BOARD_GRADES.map((g) => (
-                  <tr key={g.id} className="hover:bg-[#FAF9F6]">
-                    <td className="py-3.5 px-4 font-semibold text-[#0F291E] whitespace-nowrap">
-                      <a
-                        href={`/products/${g.id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onOpenProductPage(g.id);
-                        }}
-                        className="hover:text-[#15803D]"
-                      >
-                        {g.name}
-                      </a>
-                    </td>
-                    <td className="py-3.5 px-4 font-mono tabular-nums whitespace-nowrap">
-                      {g.thicknessRange}
-                    </td>
-                    <td className="py-3.5 px-4 font-mono tabular-nums whitespace-nowrap">
-                      {g.gsmRange}
-                    </td>
-                    <td className="py-3.5 px-4 text-[#4A524D]">{g.surfaceFinish}</td>
-                    <td className="py-3.5 px-4 text-[#4A524D]">
-                      {g.applications.slice(0, 2).join(', ')}
-                    </td>
+          <ScrollReveal variant="up" delayMs={80}>
+            <div className="overflow-x-auto border border-[#E2DFD7] rounded-xl">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="bg-[#F7F6F2] border-b border-[#E2DFD7] text-xs font-mono uppercase text-[#5B635E]">
+                    <th className="py-3.5 px-4">Board Grade</th>
+                    <th className="py-3.5 px-4">Caliper Range</th>
+                    <th className="py-3.5 px-4">GSM Range</th>
+                    <th className="py-3.5 px-4">Surface Finish</th>
+                    <th className="py-3.5 px-4">Key Applications</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-[#EFECE4]">
+                  {BOARD_GRADES.map((g) => (
+                    <tr key={g.id} className="hover:bg-[#FAF9F6]">
+                      <td className="py-3.5 px-4 font-semibold text-[#0F291E] whitespace-nowrap">
+                        <a
+                          href={`/products/${g.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onOpenProductPage(g.id);
+                          }}
+                          className="hover:text-[#15803D]"
+                        >
+                          {g.name}
+                        </a>
+                      </td>
+                      <td className="py-3.5 px-4 font-mono tabular-nums whitespace-nowrap">
+                        {g.thicknessRange}
+                      </td>
+                      <td className="py-3.5 px-4 font-mono tabular-nums whitespace-nowrap">
+                        {g.gsmRange}
+                      </td>
+                      <td className="py-3.5 px-4 text-[#4A524D]">{g.surfaceFinish}</td>
+                      <td className="py-3.5 px-4 text-[#4A524D]">
+                        {g.applications.slice(0, 2).join(', ')}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
+
+      <GsmChartSection surface="stone" />
     </div>
   );
 }

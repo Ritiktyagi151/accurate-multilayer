@@ -11,15 +11,22 @@ import { CapabilitiesAndIndustries } from './components/CapabilitiesAndIndustrie
 import { CapabilitiesPage } from './components/CapabilitiesPage';
 import { ContactPage } from './components/ContactPage';
 import { Footer } from './components/Footer';
+import { GsmChartPage } from './components/GsmChartPage';
+import { GsmChartSection } from './components/GsmChartSection';
 import { HeroSection } from './components/HeroSection';
+import { IndustriesPage } from './components/IndustriesPage';
 import { Navbar, RoutePath } from './components/Navbar';
 import { ProductCatalogSection } from './components/ProductCatalogSection';
 import { ProductDetailPage } from './components/ProductDetailPage';
 import { ProductsDirectoryPage } from './components/ProductsDirectoryPage';
 import { QuoteContactSection } from './components/QuoteContactSection';
+import { QuoteModal } from './components/QuoteModal';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ShowcaseBanners } from './components/ShowcaseBanners';
+import { SiteSearchModal } from './components/SiteSearchModal';
 import { BOARD_GRADES, BUYER_FAQS, COMPANY_INFO } from './data/companyData';
 import { applyRouteSeo } from './utils/seo';
+import { scheduleVisitTracking } from './utils/visitorTracker';
 
 function normalizePath(): string {
   if (typeof window === 'undefined') return '/';
@@ -32,6 +39,8 @@ function normalizePath(): string {
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(normalizePath);
   const [selectedGradeId, setSelectedGradeId] = useState<string>(BOARD_GRADES[0].id);
+  const [quoteModalOpen, setQuoteModalOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [quotePreset, setQuotePreset] = useState<{
     gradeName?: string;
     thickness?: number;
@@ -50,16 +59,46 @@ export default function App() {
     };
   }, []);
 
+  // Track unique visitors across the entire website after initial paint
+  useEffect(() => {
+    return scheduleVisitTracking();
+  }, []);
+
+  // Global keyboard shortcut (Ctrl+K / Cmd+K) for instant search
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const navigate = (path: RoutePath) => {
-    if (path !== currentPath) {
+    const [basePath, hashFragment] = path.split('#');
+    const targetPath = basePath || '/';
+    if (targetPath !== currentPath) {
       window.history.pushState(null, '', path);
-      setCurrentPath(path);
+      setCurrentPath(targetPath);
+    } else if (hashFragment) {
+      window.history.pushState(null, '', path);
     }
-    const productMatch = path.match(/^\/products\/([a-z0-9-]+)$/i);
+    const productMatch = targetPath.match(/^\/products\/([a-z0-9-]+)$/i);
     if (productMatch) {
       setSelectedGradeId(productMatch[1]);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (hashFragment) {
+      window.setTimeout(() => {
+        const el = document.getElementById(hashFragment);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   // Determine matched page
@@ -134,6 +173,23 @@ export default function App() {
       return;
     }
 
+    if (currentPath === '/industries') {
+      applyRouteSeo({
+        title: 'Industries We Serve | Accurate Multilayer Papers LLP',
+        description:
+          'FSC-certified rigid paperboards for luxury packaging, mobile boxes, food-grade confectionery, bookbinding, board games, and hospitality coasters.',
+        path: '/industries',
+        ogImage: '/src/assets/images/banner_hero_luxury_packaging_1797837276838.jpg',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Industries Served by Accurate Multilayer Papers LLP',
+          url: `${origin}/industries`,
+        },
+      });
+      return;
+    }
+
     if (currentPath === '/capabilities') {
       applyRouteSeo({
         title: 'Manufacturing Plant & Quality Lab | Accurate Multilayer',
@@ -149,6 +205,23 @@ export default function App() {
             name: f.q,
             acceptedAnswer: { '@type': 'Answer', text: f.a },
           })),
+        },
+      });
+      return;
+    }
+
+    if (currentPath === '/gsm-chart') {
+      applyRouteSeo({
+        title: 'Rigid Board GSM Chart & Bundle Packaging | Accurate Multilayer',
+        description:
+          'Official thickness-to-GSM chart (1.0 mm to 4.0 mm) for Grey/Grey, Grey/White, Grey/PE, and Grey/Black rigid boards with shrink-wrap bundle sheet counts and ±3% tolerance.',
+        path: '/gsm-chart',
+        ogImage: '/src/assets/images/grey_white_kappa_sheets_1797675859075.jpg',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'TechArticle',
+          headline: 'Accurate Multilayer Rigid Board GSM Chart',
+          url: `${origin}/gsm-chart`,
         },
       });
       return;
@@ -219,14 +292,26 @@ export default function App() {
     scrollToSection('visualizer');
   };
 
+  const openQuoteModal = (gradeName?: string, thicknessMm?: number) => {
+    if (gradeName || thicknessMm) {
+      setQuotePreset({ gradeName, thickness: thicknessMm });
+    }
+    setQuoteModalOpen(true);
+  };
+
   const handleRequestSampleQuote = (gradeName: string, thicknessMm: number) => {
-    setQuotePreset({ gradeName, thickness: thicknessMm });
-    navigate('/contact');
+    openQuoteModal(gradeName, thicknessMm);
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#1A1D1B]">
-      <Navbar currentPath={currentPath} onNavigate={navigate} />
+      <ScrollProgressBar />
+      <Navbar
+        currentPath={currentPath}
+        onNavigate={navigate}
+        onOpenQuoteModal={() => openQuoteModal()}
+        onOpenSearch={() => setSearchOpen(true)}
+      />
 
       <main className="flex-1">
         {matchedProduct ? (
@@ -235,6 +320,7 @@ export default function App() {
             onBackHome={() => navigate('/')}
             onOpenProductsDirectory={() => navigate('/products')}
             onSelectProductPage={(id) => navigate(`/products/${id}`)}
+            onRequestQuote={openQuoteModal}
           />
         ) : currentPath === '/products' ? (
           <ProductsDirectoryPage
@@ -242,10 +328,22 @@ export default function App() {
             onOpenProductPage={(id) => navigate(`/products/${id}`)}
             onOpenContactPage={() => navigate('/contact')}
           />
+        ) : currentPath === '/industries' ? (
+          <IndustriesPage
+            onBackHome={() => navigate('/')}
+            onOpenProductPage={(id) => navigate(`/products/${id}`)}
+            onRequestQuote={(gradeName) => openQuoteModal(gradeName)}
+          />
         ) : currentPath === '/capabilities' ? (
           <CapabilitiesPage
             onBackHome={() => navigate('/')}
             onOpenContactPage={() => navigate('/contact')}
+          />
+        ) : currentPath === '/gsm-chart' ? (
+          <GsmChartPage
+            onBackHome={() => navigate('/')}
+            onOpenProductsDirectory={() => navigate('/products')}
+            onRequestQuote={openQuoteModal}
           />
         ) : currentPath === '/about' ? (
           <AboutPage
@@ -263,7 +361,7 @@ export default function App() {
           <>
             <HeroSection
               onExplore3D={() => scrollToSection('visualizer')}
-              onRequestQuote={() => navigate('/contact')}
+              onRequestQuote={() => openQuoteModal()}
               onNavigate={navigate}
             />
 
@@ -282,8 +380,16 @@ export default function App() {
               onRequestSampleQuote={handleRequestSampleQuote}
             />
 
+            <GsmChartSection
+              surface="white"
+              initialGradeId={selectedGradeId}
+              onRequestQuote={openQuoteModal}
+            />
+
             <CapabilitiesAndIndustries
               onOpenCapabilitiesPage={() => navigate('/capabilities')}
+              onOpenIndustriesPage={() => navigate('/industries')}
+              onOpenProductPage={(id) => navigate(`/products/${id}`)}
             />
 
             <AboutSustainabilitySection onOpenAboutPage={() => navigate('/about')} />
@@ -296,7 +402,23 @@ export default function App() {
         )}
       </main>
 
-      <Footer onNavigate={navigate} />
+      <Footer
+        onNavigate={navigate}
+        onOpenQuoteModal={() => openQuoteModal()}
+      />
+
+      <QuoteModal
+        isOpen={quoteModalOpen}
+        onClose={() => setQuoteModalOpen(false)}
+        preselectedGradeName={quotePreset.gradeName}
+        preselectedThickness={quotePreset.thickness}
+      />
+
+      <SiteSearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onNavigate={navigate}
+      />
     </div>
   );
 }

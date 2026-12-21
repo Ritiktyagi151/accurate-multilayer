@@ -12,6 +12,11 @@
     scroll-behavior: smooth;
     background-color: #f6f5f0;
     color: #161b18;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1,
@@ -22,19 +27,40 @@
   }
 }
 
-/* Smooth compositor-only scroll reveal transitions */
-.reveal-up {
+/* Smooth compositor-only reversible scroll reveal transitions */
+.reveal-up,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
   opacity: 0;
-  transform: translateY(22px);
   transition:
-    opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
-.reveal-up.is-visible {
+.reveal-up {
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(28px, 0, 0);
+}
+
+.reveal-scale {
+  transform: scale(0.95) translate3d(0, 14px, 0);
+}
+
+.reveal-up.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible,
+.reveal-scale.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* Subtle cinematic hero zoom (compositor-only) */
@@ -83,7 +109,10 @@
   html {
     scroll-behavior: auto;
   }
-  .reveal-up {
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
     opacity: 1;
     transform: none;
     transition: none;
@@ -131,3 +160,24 @@ input[type="range"].spec-slider::-moz-range-thumb {
   border: 2px solid #0f1914;
   cursor: pointer;
 }
+
+/* Smooth fixed background parallax effect (desktop fixed, mobile scroll fallback for 60fps) */
+.parallax-bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+@media (min-width: 768px) {
+  .parallax-bg {
+    background-attachment: fixed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-bg {
+    background-attachment: scroll;
+  }
+}
+

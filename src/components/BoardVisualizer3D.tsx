@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Layers, Package, RotateCcw } from 'lucide-react';
+import { ArrowRight, Layers, Package, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -16,23 +16,23 @@ const CAMERA_PRESETS: Record<
 > = {
   isometric: {
     label: 'Isometric',
-    pos: [3.6, 2.35, 3.85],
-    target: [0, 0.35, 0],
+    pos: [3.35, 2.15, 3.55],
+    target: [0, 0.2, 0],
   },
   'cross-section': {
-    label: 'Cross-Section',
-    pos: [0.2, 0.95, 4.4],
-    target: [0, 0.35, 0],
+    label: 'Section',
+    pos: [0.15, 0.85, 3.85],
+    target: [0, 0.22, 0],
   },
   edge: {
-    label: 'Edge Profile',
-    pos: [4.2, 0.65, 1.35],
-    target: [0, 0.3, 0],
+    label: 'Edge',
+    pos: [3.8, 0.58, 1.15],
+    target: [0, 0.2, 0],
   },
   top: {
-    label: 'Top View',
-    pos: [0.01, 4.8, 0.5],
-    target: [0, 0.25, 0],
+    label: 'Top',
+    pos: [0.01, 4.3, 0.4],
+    target: [0, 0.15, 0],
   },
 };
 
@@ -57,7 +57,6 @@ export function BoardVisualizer3D({
   const [explode, setExplode] = useState(0.45);
   const [thicknessMm, setThicknessMm] = useState(2.2);
   const [cameraPreset, setCameraPreset] = useState<CameraPresetKey>('isometric');
-  const [dockCollapsed, setDockCollapsed] = useState(false);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   const selectedGrade: BoardGrade =
@@ -480,131 +479,133 @@ export function BoardVisualizer3D({
   return (
     <section
       id="visualizer"
-      className="py-20 sm:py-24 bg-[#0B140F] text-white border-y border-white/10"
+      className="py-12 sm:py-16 bg-[#0B140F] text-white border-y border-white/10"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-wider text-[#4ADE80] mb-2">
-              Interactive 3D Engineering Studio
+        {/* Compact Header Strip */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-1.5">
+              Interactive 3D Studio
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
-              Inspect Multilayer Board Architecture in Real Time
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white [text-wrap:balance]">
+              Inspect Multilayer Board Architecture
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-slate-300 max-w-md leading-relaxed">
-            Drag to orbit, scroll to zoom, and separate individual plies to verify liner coatings,
-            recycled core density, and calibrated caliper thickness from 1.0 mm to 3.5 mm.
+          <p className="text-xs sm:text-sm text-slate-300/90 max-w-md leading-relaxed">
+            Rotate, zoom, and separate individual plies to check liner coatings and caliper
+            thickness from 1.0 mm to 4.0 mm.
           </p>
         </div>
 
-        {/* 3D Viewport Container */}
-        <div className="relative w-full h-[540px] sm:h-[620px] rounded-2xl overflow-hidden border border-white/15 bg-[#0E1813]">
-          {/* Dedicated isolated WebGL canvas mount */}
-          <div
-            ref={canvasMountRef}
-            className="w-full h-full cursor-grab active:cursor-grabbing"
-            aria-label="Interactive 3D visualization of Accurate Multilayer rigid paper board"
-          />
+        {/* Sleek Side-by-Side 3D Studio Panel */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-white/14 bg-[#0E1813]">
+          {/* Left: Clean Unobstructed 3D Viewport */}
+          <div className="lg:col-span-8 relative h-[320px] sm:h-[380px] lg:h-auto lg:min-h-[440px] bg-[#0E1813]">
+            <div
+              ref={canvasMountRef}
+              className="w-full h-full cursor-grab active:cursor-grabbing"
+              aria-label="Interactive 3D visualization of Accurate Multilayer rigid paper board"
+            />
 
-          {/* WebGL Fallback (Zero broken void) */}
-          {webglUnavailable && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-[#0E1813]">
-              <img
-                src="/src/assets/images/hero_rigid_board_stack_1797426876671.jpg"
-                alt="Accurate Multilayer rigid paper board cross-section"
-                referrerPolicy="no-referrer"
-                className="w-full max-w-lg h-56 object-cover rounded-xl mb-6 border border-white/15"
-              />
-              <h3 className="text-xl font-semibold text-white mb-2">{selectedGrade.name}</h3>
-              <p className="text-sm text-slate-300 max-w-md">
-                {selectedGrade.description}
-              </p>
+            {/* WebGL Fallback */}
+            {webglUnavailable && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#0E1813]">
+                <img
+                  src="/src/assets/images/hero_rigid_board_stack_1797426876671.jpg"
+                  alt="Accurate Multilayer rigid paper board cross-section"
+                  referrerPolicy="no-referrer"
+                  className="w-full max-w-sm h-44 object-cover rounded-xl mb-4 border border-white/15"
+                />
+                <h3 className="text-lg font-semibold text-white mb-1">{selectedGrade.name}</h3>
+                <p className="text-xs text-slate-300 max-w-sm">{selectedGrade.description}</p>
+              </div>
+            )}
+
+            {/* Subtle Top-Left Hint */}
+            <div className="pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-[#08110C]/75 border border-white/10 text-[11px] font-mono text-slate-300">
+              Drag to orbit · Scroll to zoom
             </div>
-          )}
 
-          {/* Top-Left Minimal Spec Readout (Solid surface, no backdrop-blur over WebGL) */}
-          <div className="pointer-events-none absolute top-4 left-4 right-4 sm:right-auto sm:max-w-sm z-10">
-            <div className="pointer-events-auto bg-[#0C1410]/92 border border-white/15 rounded-xl p-4">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-mono text-[#4ADE80] uppercase tracking-wider">
-                    {selectedGrade.categoryLabel}
-                  </p>
-                  <h3 className="text-base sm:text-lg font-semibold text-white mt-0.5">
-                    {selectedGrade.name}
-                  </h3>
-                </div>
-                <span className="font-mono text-sm font-medium text-white tabular-nums bg-white/10 px-2.5 py-1 rounded-md shrink-0">
-                  {thicknessMm.toFixed(1)} mm
-                </span>
+            {/* Subtle Top-Right Caliper Badge */}
+            <div className="pointer-events-none absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md bg-[#08110C]/80 border border-white/12 font-mono text-xs font-semibold text-[#4ADE80] tabular-nums">
+              {thicknessMm.toFixed(1)} mm
+            </div>
+
+            {/* Minimal Bottom Camera View Bar (Zero Model Occlusion) */}
+            <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
+              <div className="pointer-events-auto inline-flex items-center gap-0.5 p-1 rounded-lg bg-[#08110C]/85 border border-white/12">
+                {(Object.keys(CAMERA_PRESETS) as CameraPresetKey[]).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => handleSelectCameraPreset(key)}
+                    className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                      cameraPreset === key
+                        ? 'bg-[#15803D] text-white'
+                        : 'text-slate-300 hover:text-white hover:bg-white/10'
+                    }`}
+                  >
+                    {CAMERA_PRESETS[key].label}
+                  </button>
+                ))}
               </div>
 
-              <div className="mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs text-slate-300">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="w-2.5 h-2.5 rounded-sm border border-white/25 shrink-0"
-                    style={{ backgroundColor: selectedGrade.layers.topColor }}
-                  />
-                  <span className="truncate">Top: {selectedGrade.layers.topLabel}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span
-                    className="w-2.5 h-2.5 rounded-sm border border-white/25 shrink-0"
-                    style={{ backgroundColor: selectedGrade.layers.coreColor }}
-                  />
-                  <span className="truncate">Core: {selectedGrade.layers.coreLabel}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span
-                    className="w-2.5 h-2.5 rounded-sm border border-white/25 shrink-0"
-                    style={{ backgroundColor: selectedGrade.layers.bottomColor }}
-                  />
-                  <span className="truncate">Back: {selectedGrade.layers.bottomLabel}</span>
-                </div>
-              </div>
-
-              <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
-                <span className="text-[11px] font-mono text-slate-400">
-                  Tol: ±0.05 mm · ±3% GSM
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onRequestSampleQuote(selectedGrade.name, thicknessMm)}
-                  className="text-xs font-semibold text-[#4ADE80] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  Quote This Grade →
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleResetView}
+                className="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 bg-[#08110C]/85 hover:bg-[#17281F] border border-white/12 rounded-lg transition-colors cursor-pointer"
+                aria-label="Reset 3D view"
+                title="Reset 3D view"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Reset</span>
+              </button>
             </div>
           </div>
 
-          {/* Collapsible Bottom Control Dock (Zero Center Viewport Occlusion) */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-3 px-3 sm:px-5 flex flex-col items-center z-20">
-            <button
-              type="button"
-              onClick={() => setDockCollapsed((c) => !c)}
-              className="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-slate-200 bg-[#0C1410]/95 hover:bg-[#17281F] border border-white/15 rounded-t-lg transition-colors cursor-pointer"
-              aria-expanded={!dockCollapsed}
-            >
-              {dockCollapsed ? (
-                <>
-                  <ChevronUp className="w-3.5 h-3.5" />
-                  Show Controls
-                </>
-              ) : (
-                <>
-                  <ChevronDown className="w-3.5 h-3.5" />
-                  Hide Controls
-                </>
-              )}
-            </button>
+          {/* Right: Organized Compact Controls Sidebar */}
+          <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-white/12 bg-[#09120D] p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div className="space-y-4">
+              {/* Active Grade Header */}
+              <div className="pb-3 border-b border-white/10">
+                <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#4ADE80]">
+                  {selectedGrade.categoryLabel}
+                </p>
+                <h3 className="text-base font-semibold text-white mt-0.5 leading-snug">
+                  {selectedGrade.name}
+                </h3>
+                <div className="mt-2.5 space-y-1 text-[11px] text-slate-300">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="w-2.5 h-2.5 rounded-sm border border-white/25 shrink-0"
+                      style={{ backgroundColor: selectedGrade.layers.topColor }}
+                    />
+                    <span className="truncate">Top: {selectedGrade.layers.topLabel}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="w-2.5 h-2.5 rounded-sm border border-white/25 shrink-0"
+                      style={{ backgroundColor: selectedGrade.layers.coreColor }}
+                    />
+                    <span className="truncate">Core: {selectedGrade.layers.coreLabel}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="w-2.5 h-2.5 rounded-sm border border-white/25 shrink-0"
+                      style={{ backgroundColor: selectedGrade.layers.bottomColor }}
+                    />
+                    <span className="truncate">Back: {selectedGrade.layers.bottomLabel}</span>
+                  </div>
+                </div>
+              </div>
 
-            {!dockCollapsed && (
-              <div className="pointer-events-auto w-full max-w-[940px] bg-[#0C1410]/95 border border-white/15 rounded-xl p-3 sm:p-4 space-y-3">
-                {/* Row 1: Grade Swatches */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+              {/* Clean 2-Column Grade Grid (Zero Scrollbar) */}
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+                  Select Grade
+                </div>
+                <div className="grid grid-cols-2 gap-1.5">
                   {BOARD_GRADES.map((grade) => {
                     const active = grade.id === selectedGrade.id;
                     return (
@@ -612,128 +613,119 @@ export function BoardVisualizer3D({
                         key={grade.id}
                         type="button"
                         onClick={() => onSelectGrade(grade.id)}
-                        className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                        className={`flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer min-w-0 ${
                           active
-                            ? 'bg-[#15803D] text-white'
-                            : 'bg-white/8 text-slate-300 hover:bg-white/15 hover:text-white'
+                            ? 'bg-[#15803D] text-white border-[#15803D]'
+                            : 'bg-white/5 text-slate-300 border-white/8 hover:bg-white/12 hover:text-white'
                         }`}
                       >
                         <span
                           className="w-2.5 h-2.5 rounded-sm border border-white/30 shrink-0"
                           style={{ backgroundColor: grade.layers.topColor }}
                         />
-                        {grade.shortName}
+                        <span className="truncate">{grade.shortName}</span>
                       </button>
                     );
                   })}
                 </div>
+              </div>
 
-                {/* Row 2: Mode, Exploded Slider, Thickness Caliper, Camera Presets */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-white/10">
-                  {/* Assembly Mode */}
-                  <div className="flex items-center gap-1 bg-white/8 p-1 rounded-lg">
-                    <button
-                      type="button"
-                      onClick={() => setMode('sheet')}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                        mode === 'sheet'
-                          ? 'bg-white text-[#0F291E]'
-                          : 'text-slate-300 hover:text-white'
-                      }`}
-                    >
-                      <Layers className="w-3.5 h-3.5" />
-                      Board Plies
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setMode('box')}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                        mode === 'box'
-                          ? 'bg-white text-[#0F291E]'
-                          : 'text-slate-300 hover:text-white'
-                      }`}
-                    >
-                      <Package className="w-3.5 h-3.5" />
-                      Rigid Box
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setMode('coaster')}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                        mode === 'coaster'
-                          ? 'bg-white text-[#0F291E]'
-                          : 'text-slate-300 hover:text-white'
-                      }`}
-                    >
-                      Coasters
-                    </button>
-                  </div>
+              {/* Assembly View Mode */}
+              <div className="grid grid-cols-3 gap-1 bg-white/6 p-1 rounded-lg">
+                <button
+                  type="button"
+                  onClick={() => setMode('sheet')}
+                  className={`inline-flex items-center justify-center gap-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    mode === 'sheet'
+                      ? 'bg-white text-[#0F291E]'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  Plies
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('box')}
+                  className={`inline-flex items-center justify-center gap-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    mode === 'box'
+                      ? 'bg-white text-[#0F291E]'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <Package className="w-3.5 h-3.5" />
+                  Box
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('coaster')}
+                  className={`inline-flex items-center justify-center py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    mode === 'coaster'
+                      ? 'bg-white text-[#0F291E]'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  Coaster
+                </button>
+              </div>
 
-                  {/* Exploded Separation Slider */}
-                  <label className="flex items-center gap-2.5 text-xs text-slate-300">
-                    <span className="whitespace-nowrap">Explode Plies</span>
-                    <input
-                      type="range"
-                      min={0}
-                      max={1}
-                      step={0.01}
-                      value={explode}
-                      onChange={(e) => setExplode(parseFloat(e.target.value))}
-                      className="spec-slider w-24 sm:w-28"
-                      aria-label="Explode multilayer board plies"
-                    />
-                    <span className="font-mono text-white tabular-nums w-9 text-right">
+              {/* Compact Sliders */}
+              <div className="space-y-3 pt-1">
+                <label className="block text-xs text-slate-300">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span>Explode Plies</span>
+                    <span className="font-mono text-white tabular-nums">
                       {Math.round(explode * 100)}%
                     </span>
-                  </label>
-
-                  {/* Thickness Caliper Slider */}
-                  <label className="flex items-center gap-2.5 text-xs text-slate-300">
-                    <span className="whitespace-nowrap">Caliper</span>
-                    <input
-                      type="range"
-                      min={1.0}
-                      max={3.5}
-                      step={0.1}
-                      value={thicknessMm}
-                      onChange={(e) => setThicknessMm(parseFloat(e.target.value))}
-                      className="spec-slider w-24 sm:w-28"
-                      aria-label="Board caliper thickness in millimeters"
-                    />
-                    <span className="font-mono text-white tabular-nums w-12 text-right">
-                      {thicknessMm.toFixed(1)}mm
-                    </span>
-                  </label>
-
-                  {/* Camera Presets & Reset */}
-                  <div className="flex items-center gap-1">
-                    {(Object.keys(CAMERA_PRESETS) as CameraPresetKey[]).map((key) => (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => handleSelectCameraPreset(key)}
-                        className={`px-2.5 py-1 text-xs rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                          cameraPreset === key
-                            ? 'bg-white/20 text-white font-medium'
-                            : 'text-slate-400 hover:text-white hover:bg-white/10'
-                        }`}
-                      >
-                        {CAMERA_PRESETS[key].label}
-                      </button>
-                    ))}
-                    <button
-                      type="button"
-                      onClick={handleResetView}
-                      className="p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-md transition-colors cursor-pointer"
-                      aria-label="Reset 3D view"
-                      title="Reset 3D view"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                    </button>
                   </div>
-                </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    value={explode}
+                    onChange={(e) => setExplode(parseFloat(e.target.value))}
+                    className="spec-slider w-full"
+                    aria-label="Explode multilayer board plies"
+                  />
+                </label>
+
+                <label className="block text-xs text-slate-300">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span>Caliper Thickness</span>
+                    <span className="font-mono text-white tabular-nums">
+                      {thicknessMm.toFixed(1)} mm
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={1.0}
+                    max={4.0}
+                    step={0.1}
+                    value={thicknessMm}
+                    onChange={(e) => setThicknessMm(parseFloat(e.target.value))}
+                    className="spec-slider w-full"
+                    aria-label="Board caliper thickness in millimeters"
+                  />
+                </label>
               </div>
-            )}
+            </div>
+
+            {/* Bottom Quote Action */}
+            <div className="pt-3 border-t border-white/10 space-y-2.5">
+              <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>Tolerance</span>
+                <span>±0.05 mm · ±3% GSM</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onRequestSampleQuote(selectedGrade.name, thicknessMm)}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#07130C] bg-[#4ADE80] hover:bg-white rounded-lg transition-colors cursor-pointer"
+              >
+                Quote {selectedGrade.shortName} ({thicknessMm.toFixed(1)} mm)
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

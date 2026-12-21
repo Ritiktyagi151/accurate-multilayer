@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { RoutePath } from './Navbar';
+import { ScrollReveal } from './ScrollReveal';
 
 interface HeroSectionProps {
   onExplore3D: () => void;
@@ -153,7 +154,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
     <section id="top" className="bg-[#0B1510]">
       {/* Full-Bleed Cinematic Hero Banner Slider */}
       <div
-        className="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[650px] overflow-hidden flex flex-col justify-between"
+        className="relative w-full min-h-[420px] sm:min-h-[470px] lg:min-h-[510px] xl:min-h-[540px] overflow-hidden flex flex-col justify-between"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -184,21 +185,21 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
         })}
 
         {/* Main Hero Copy Container */}
-        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-8 flex-1 flex flex-col justify-center">
+        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-9 lg:pt-11 pb-5 sm:pb-6 flex-1 flex flex-col justify-start">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-4">
+            <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-2.5 sm:mb-3">
               {currentSlide.eyebrow}
             </p>
 
-            <h1 className="font-display text-[clamp(2.25rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white [text-wrap:balance]">
+            <h1 className="font-display text-[clamp(1.85rem,4.4vw,3.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white [text-wrap:balance]">
               {currentSlide.headline}
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+            <p className="mt-3.5 sm:mt-4 text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-xl">
               {currentSlide.subcopy}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => handlePrimaryAction(currentSlide.primaryAction)}
@@ -242,7 +243,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
                         : 'border-white/20 opacity-75 hover:opacity-100 hover:border-white/50'
                     }`}
                   >
-                    <div className="relative h-14 sm:h-16 w-full overflow-hidden">
+                    <div className="relative aspect-[16/9] sm:aspect-[2/1] w-full overflow-hidden">
                       <img
                         src={slide.image}
                         alt=""
@@ -296,45 +297,48 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
       <div className="bg-[#0B1510] border-t border-white/10 py-6 sm:py-8">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {MINI_BANNERS.map((banner) => (
-              <a
-                key={banner.title}
-                href={banner.path}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(banner.path);
-                }}
-                className="group relative h-36 sm:h-40 rounded-xl overflow-hidden border border-white/15 hover:border-[#4ADE80] transition-colors flex items-end"
-              >
-                <img
-                  src={banner.image}
-                  alt={banner.alt}
-                  referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/45 to-black/10" />
-                <div className="relative z-10 p-4 w-full">
-                  <div className="text-sm font-semibold text-white leading-snug flex items-center justify-between gap-2">
-                    <span>{banner.title}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#4ADE80] shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+            {MINI_BANNERS.map((banner, idx) => (
+              <ScrollReveal key={banner.title} variant="up" delayMs={idx * 65}>
+                <a
+                  href={banner.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(banner.path);
+                  }}
+                  className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-white/15 hover:border-[#4ADE80] transition-colors flex items-end"
+                >
+                  <img
+                    src={banner.image}
+                    alt={banner.alt}
+                    referrerPolicy="no-referrer"
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/45 to-black/10" />
+                  <div className="relative z-10 p-4 w-full">
+                    <div className="text-sm font-semibold text-white leading-snug flex items-center justify-between gap-2">
+                      <span>{banner.title}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#4ADE80] shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                    </div>
+                    <p className="text-[11px] text-slate-300 mt-1">{banner.subtitle}</p>
                   </div>
-                  <p className="text-[11px] text-slate-300 mt-1">{banner.subtitle}</p>
-                </div>
-              </a>
+                </a>
+              </ScrollReveal>
             ))}
           </div>
 
           {/* 4-Column Quantitative Proof Strip */}
-          <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {KEY_METRICS.map((metric) => (
-              <div key={metric.value} className="space-y-0.5">
-                <div className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white tabular-nums">
-                  {metric.value}
+          <ScrollReveal variant="up" delayMs={80}>
+            <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {KEY_METRICS.map((metric) => (
+                <div key={metric.value} className="space-y-0.5">
+                  <div className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white tabular-nums">
+                    {metric.value}
+                  </div>
+                  <div className="text-xs sm:text-sm text-slate-300">{metric.label}</div>
                 </div>
-                <div className="text-xs sm:text-sm text-slate-300">{metric.label}</div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

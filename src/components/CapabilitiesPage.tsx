@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect } from 'react';
 import { BUYER_FAQS, ENGINEERING_SPECS, PLANT_GALLERY } from '../data/companyData';
+import { GsmChartSection } from './GsmChartSection';
+import { ScrollReveal } from './ScrollReveal';
 
 interface CapabilitiesPageProps {
   onBackHome: () => void;
@@ -37,23 +39,36 @@ export function CapabilitiesPage({ onBackHome, onOpenContactPage }: Capabilities
 
   return (
     <div className="bg-[#F7F6F2]">
-      {/* Header */}
-      <section className="pt-8 pb-12 sm:pt-12 sm:pb-14 border-b border-[#E2DFD7]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4 mb-6">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#5B635E]">
+      {/* Photographic Hero Banner */}
+      <section className="relative bg-[#0B1912] text-white overflow-hidden">
+        <img
+          src="/src/assets/images/banner_hero_manufacturing_line_1797837277548.jpg"
+          alt="Automated multi-ply rigid board lamination and calendering production line in Greater Noida"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-42"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#07130C]/92 via-[#0B1912]/78 to-[#0B1912]/48"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-300">
               <a
                 href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   onBackHome();
                 }}
-                className="hover:text-[#0F291E] font-medium"
+                className="hover:text-white font-medium transition-colors"
               >
                 Home
               </a>
-              <span aria-hidden="true">/</span>
-              <span className="text-[#0F291E] font-medium">Capabilities</span>
+              <span aria-hidden="true" className="text-slate-500">
+                /
+              </span>
+              <span className="text-[#4ADE80] font-medium">Capabilities</span>
             </nav>
 
             <a
@@ -62,7 +77,7 @@ export function CapabilitiesPage({ onBackHome, onOpenContactPage }: Capabilities
                 e.preventDefault();
                 onBackHome();
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F291E] hover:text-[#15803D]"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4ADE80] hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Back to Home
@@ -70,16 +85,43 @@ export function CapabilitiesPage({ onBackHome, onOpenContactPage }: Capabilities
           </div>
 
           <div className="max-w-3xl">
-            <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-2">
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-2">
               Greater Noida Manufacturing Facility
             </p>
-            <h1 className="font-display text-[clamp(2rem,3.6vw,3.25rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[#0F291E] [text-wrap:balance]">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white [text-wrap:balance] leading-[1.08]">
               Automated Rigid Board Production & Quality Assurance
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-[#4A524D] leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
               Producing 1,500–2,000 metric tonnes per month at Plot No. 47, Ecotech Extension-1,
               Greater Noida with precision inline gauging and custom sheet conversion.
             </p>
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap gap-x-10 gap-y-4">
+            <div>
+              <div className="font-mono text-lg sm:text-xl font-semibold text-white tabular-nums">
+                1,500–2,000 MT
+              </div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#4ADE80]/90">
+                Monthly Capacity
+              </div>
+            </div>
+            <div>
+              <div className="font-mono text-lg sm:text-xl font-semibold text-white tabular-nums">
+                ± 0.05 mm
+              </div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#4ADE80]/90">
+                Thickness Tolerance
+              </div>
+            </div>
+            <div>
+              <div className="font-mono text-lg sm:text-xl font-semibold text-white tabular-nums">
+                1.0 – 4.0 mm
+              </div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#4ADE80]/90">
+                Caliper Range
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -88,24 +130,23 @@ export function CapabilitiesPage({ onBackHome, onOpenContactPage }: Capabilities
       <section className="py-14 sm:py-16 bg-white border-b border-[#E2DFD7]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PLANT_GALLERY.map((item) => (
-              <figure
-                key={item.title}
-                className="rounded-2xl overflow-hidden border border-[#E2DFD7] bg-[#F7F6F2]"
-              >
-                <div className="aspect-[16/10] bg-[#EAE7DF] overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <figcaption className="p-5">
-                  <h2 className="text-lg font-semibold text-[#0F291E]">{item.title}</h2>
-                  <p className="mt-1.5 text-sm text-[#4A524D] leading-relaxed">{item.caption}</p>
-                </figcaption>
-              </figure>
+            {PLANT_GALLERY.map((item, index) => (
+              <ScrollReveal key={item.title} variant="up" delayMs={index * 90}>
+                <figure className="h-full rounded-2xl overflow-hidden border border-[#E2DFD7] bg-[#F7F6F2]">
+                  <div className="aspect-[16/10] bg-[#EAE7DF] overflow-hidden">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="p-5">
+                    <h2 className="text-lg font-semibold text-[#0F291E]">{item.title}</h2>
+                    <p className="mt-1.5 text-sm text-[#4A524D] leading-relaxed">{item.caption}</p>
+                  </figcaption>
+                </figure>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -125,16 +166,18 @@ export function CapabilitiesPage({ onBackHome, onOpenContactPage }: Capabilities
             </div>
 
             <div className="space-y-4">
-              {PROCESS_STEPS.map((s) => (
-                <div key={s.step} className="p-5 rounded-xl bg-white border border-[#E2DFD7]">
-                  <h3 className="text-base font-semibold text-[#0F291E]">{s.step}</h3>
-                  <p className="mt-1.5 text-sm text-[#4A524D] leading-relaxed">{s.detail}</p>
-                </div>
+              {PROCESS_STEPS.map((s, index) => (
+                <ScrollReveal key={s.step} variant="left" delayMs={index * 70}>
+                  <div className="p-5 rounded-xl bg-white border border-[#E2DFD7]">
+                    <h3 className="text-base font-semibold text-[#0F291E]">{s.step}</h3>
+                    <p className="mt-1.5 text-sm text-[#4A524D] leading-relaxed">{s.detail}</p>
+                  </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <ScrollReveal variant="right" delayMs={100} className="lg:col-span-6">
             <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#E2DFD7]">
               <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-2">
                 Mill Standards
@@ -171,9 +214,11 @@ export function CapabilitiesPage({ onBackHome, onOpenContactPage }: Capabilities
                 </button>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
+
+      <GsmChartSection surface="white" />
 
       {/* Buyer FAQ Section */}
       <section className="py-16 sm:py-20 bg-white border-t border-[#E2DFD7]">
@@ -188,11 +233,13 @@ export function CapabilitiesPage({ onBackHome, onOpenContactPage }: Capabilities
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {BUYER_FAQS.map((faq) => (
-              <div key={faq.q} className="p-6 rounded-xl bg-[#F7F6F2] border border-[#E2DFD7]">
-                <h3 className="text-base font-semibold text-[#0F291E]">{faq.q}</h3>
-                <p className="mt-2 text-sm text-[#4A524D] leading-relaxed">{faq.a}</p>
-              </div>
+            {BUYER_FAQS.map((faq, index) => (
+              <ScrollReveal key={faq.q} variant="up" delayMs={(index % 2) * 80}>
+                <div className="h-full p-6 rounded-xl bg-[#F7F6F2] border border-[#E2DFD7]">
+                  <h3 className="text-base font-semibold text-[#0F291E]">{faq.q}</h3>
+                  <p className="mt-2 text-sm text-[#4A524D] leading-relaxed">{faq.a}</p>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

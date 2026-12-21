@@ -20,6 +20,7 @@ export interface BoardGrade {
   applicationImage: string;
   applicationImageAlt: string;
   applications: string[];
+  applicationGallery: { title: string; image: string; alt: string }[];
   highlights: string[];
   /** Visual colors & material properties for 3D procedural rendering */
   layers: {
@@ -56,9 +57,15 @@ export const BOARD_GRADES: BoardGrade[] = [
     defaultThicknessMm: 2.0,
     image: '/src/assets/images/hero_rigid_board_stack_1797426876671.jpg',
     imageAlt: 'Accurate Grey / Grey multilayer recycled rigid board sheets stacked cleanly',
-    applicationImage: '/src/assets/images/stationery_coasters_boards_1797426876855.jpg',
-    applicationImageAlt: 'Hardcover books, photo albums, and puzzle boards crafted from grey rigid board',
+    applicationImage: '/src/assets/images/app_hardcover_book_albums_1797846218779.jpg',
+    applicationImageAlt: 'Hardcover cloth-bound books and archival photo albums crafted from grey rigid board',
     applications: ['Hardcover Book Binding', 'Mobile Phone Boxes', 'Photo Albums', 'File Covers'],
+    applicationGallery: [
+      { title: 'Hardcover Book Binding', image: '/src/assets/images/app_hardcover_book_albums_1797846218779.jpg', alt: 'Hardcover cloth-bound books and slipcases crafted from grey rigid board' },
+      { title: 'Mobile Phone Boxes', image: '/src/assets/images/app_smartphone_electronics_box_1797846217774.jpg', alt: 'Minimalist flagship smartphone rigid paperboard packaging boxes' },
+      { title: 'Photo Albums & Slipcases', image: '/src/assets/images/stationery_coasters_boards_1797426876855.jpg', alt: 'Archival linen photo albums and hardcover stationery made with greyboard' },
+      { title: 'File Covers & Binders', image: '/src/assets/images/app_binders_office_stationery_1797846220090.jpg', alt: 'Hardcover lever-arch file binders and ring folders on warm stone shelf' },
+    ],
     highlights: [
       'Zero-warp lay-flat stability engineered for high-speed grooving and wrapping lines',
       'Clean burr-free rotary die-cutting and V-grooving performance',
@@ -94,9 +101,15 @@ export const BOARD_GRADES: BoardGrade[] = [
     defaultThicknessMm: 2.0,
     image: '/src/assets/images/grey_white_kappa_sheets_1797675859075.jpg',
     imageAlt: 'Accurate White / Grey coated kappa rigid board sheets showing multi-ply edges',
-    applicationImage: '/src/assets/images/luxury_packaging_boxes_1797426876583.jpg',
-    applicationImageAlt: 'Luxury rigid boxes and mobile packaging built with White / Grey kappa board',
+    applicationImage: '/src/assets/images/app_cosmetic_gift_hampers_1797846219490.jpg',
+    applicationImageAlt: 'Magnetic-closure cosmetic and luxury gift hamper rigid boxes built with White / Grey kappa board',
     applications: ['Luxury Gift Boxes', 'Cosmetic Cartons', 'Jigsaw Puzzles', 'Stationery Mounts'],
+    applicationGallery: [
+      { title: 'Luxury Gift Boxes', image: '/src/assets/images/luxury_packaging_boxes_1797426876583.jpg', alt: 'Luxury lid-and-base rigid presentation boxes built from White / Grey board' },
+      { title: 'Cosmetic & Skincare Boxes', image: '/src/assets/images/app_cosmetic_gift_hampers_1797846219490.jpg', alt: 'Pastel cream and forest green magnetic rigid cosmetic boxes' },
+      { title: 'Jigsaw Puzzles', image: '/src/assets/images/app_board_games_puzzles_1797846219976.jpg', alt: 'Thick white-core interlocking jigsaw puzzle pieces and tabletop game box' },
+      { title: 'Stationery Mounts', image: '/src/assets/images/app_binders_office_stationery_1797846220090.jpg', alt: 'Hardcover ring folders and laminated rigid office binders' },
+    ],
     highlights: [
       'Eliminates extra inner-liner pasting on open-lid cosmetic and electronics boxes',
       'High brightness white top sheet supports direct offset or foil finishing',
@@ -132,9 +145,15 @@ export const BOARD_GRADES: BoardGrade[] = [
     defaultThicknessMm: 1.8,
     image: '/src/assets/images/food_grade_packaging_1797426876703.jpg',
     imageAlt: 'Accurate PE Food-Grade lined rigid paperboard confectionery and chocolate boxes',
-    applicationImage: '/src/assets/images/grey_white_kappa_sheets_1797675859075.jpg',
-    applicationImageAlt: 'Food-safe laminated barrier rigid board sheets ready for sweet box conversion',
+    applicationImage: '/src/assets/images/app_sweet_dryfruit_hamper_1797846255855.jpg',
+    applicationImageAlt: 'Grease-resistant PE food-grade lined sweet and dry-fruit hamper rigid box',
     applications: ['Sweet & Mithai Boxes', 'Chocolate Packaging', 'Artisan Bakery Cartons', 'Dry Fruit Hampers'],
+    applicationGallery: [
+      { title: 'Sweet & Mithai Boxes', image: '/src/assets/images/app_sweet_dryfruit_hamper_1797846255855.jpg', alt: 'Open rigid sweet and dry-fruit hamper box with inner divider tray' },
+      { title: 'Chocolate Packaging', image: '/src/assets/images/food_grade_packaging_1797426876703.jpg', alt: 'PE food-grade lined artisan chocolate and confectionery boxes' },
+      { title: 'Artisan Bakery Cartons', image: '/src/assets/images/food_grade_packaging_1797426876703.jpg', alt: 'Food-safe moisture-resistant bakery rigid cartons' },
+      { title: 'Dry Fruit Hampers', image: '/src/assets/images/app_cosmetic_gift_hampers_1797846219490.jpg', alt: 'Rigid festive hamper boxes in cream and natural kraft finish' },
+    ],
     highlights: [
       'Direct food-contact safe PE barrier prevents ghee, oil, and syrup staining',
       'Odor-neutral lamination preserves aroma of sweets and gourmet chocolates',
@@ -171,9 +190,15 @@ export const BOARD_GRADES: BoardGrade[] = [
     defaultThicknessMm: 2.2,
     image: '/src/assets/images/black_kraft_rigid_boards_1797675859610.jpg',
     imageAlt: 'Accurate Black / Grey matte carbon-black rigid boards stacked neatly',
-    applicationImage: '/src/assets/images/luxury_packaging_boxes_1797426876583.jpg',
-    applicationImageAlt: 'Luxury watch and smartphone presentation boxes built from Black / Grey rigid board',
+    applicationImage: '/src/assets/images/app_jewelry_watch_case_1797846217994.jpg',
+    applicationImageAlt: 'Matte black watch presentation box and jewelry cases built from Black / Grey rigid board',
     applications: ['Watch Presentation Cases', 'Jewelry Rigid Boxes', 'Liquor Packaging', 'Premium Electronics'],
+    applicationGallery: [
+      { title: 'Watch Presentation Cases', image: '/src/assets/images/app_jewelry_watch_case_1797846217994.jpg', alt: 'Open matte black watch presentation rigid case showing beveled edges' },
+      { title: 'Jewelry Rigid Boxes', image: '/src/assets/images/app_jewelry_watch_case_1797846217994.jpg', alt: 'Luxury black rigid jewelry boxes with velvet trays' },
+      { title: 'Liquor & Spirits Packaging', image: '/src/assets/images/app_liquor_perfume_box_1797846254663.jpg', alt: 'Tall matte black rigid cylindrical and rectangular spirits boxes' },
+      { title: 'Premium Electronics', image: '/src/assets/images/app_smartphone_electronics_box_1797846217774.jpg', alt: 'Charcoal matte rigid electronics presentation boxes' },
+    ],
     highlights: [
       'Rich matte black interior finish reduces box conversion steps and waste',
       'Clean V-groove fold edges with crisp contrast for gold/silver foil stamping',
@@ -209,9 +234,15 @@ export const BOARD_GRADES: BoardGrade[] = [
     defaultThicknessMm: 2.5,
     image: '/src/assets/images/luxury_packaging_boxes_1797426876583.jpg',
     imageAlt: 'Both Side Black luxury kappa rigid board boxes and electronics packaging',
-    applicationImage: '/src/assets/images/black_kraft_rigid_boards_1797675859610.jpg',
-    applicationImageAlt: 'Precision-cut matte black rigid board stack showing uniform edge tone',
+    applicationImage: '/src/assets/images/app_liquor_perfume_box_1797846254663.jpg',
+    applicationImageAlt: 'Matte carbon-black liquor, perfume, and luxury electronics rigid packaging',
     applications: ['Luxury Apparel Boxes', 'Flagship Smartphone Boxes', 'Archival Portfolios', 'Display Dividers'],
+    applicationGallery: [
+      { title: 'Luxury Apparel & Spirits', image: '/src/assets/images/app_liquor_perfume_box_1797846254663.jpg', alt: 'Deep matte black cylindrical liquor tubes and rigid gift boxes' },
+      { title: 'Flagship Smartphone Boxes', image: '/src/assets/images/app_smartphone_electronics_box_1797846217774.jpg', alt: 'Matte charcoal lid-and-base smartphone rigid box' },
+      { title: 'Watch & Jewelry Cases', image: '/src/assets/images/app_jewelry_watch_case_1797846217994.jpg', alt: 'Double-faced black rigid watch and jewelry boxes' },
+      { title: 'Archival Portfolios', image: '/src/assets/images/app_hardcover_book_albums_1797846218779.jpg', alt: 'Thick matte black hardcover archival slipcases and portfolios' },
+    ],
     highlights: [
       'Deep-dyed core minimizes light edge show-through on die-cut box dividers',
       'Scratch-resistant smooth surface tailored for luxury tech and horology',
@@ -247,9 +278,15 @@ export const BOARD_GRADES: BoardGrade[] = [
     defaultThicknessMm: 2.0,
     image: '/src/assets/images/grey_white_kappa_sheets_1797675859075.jpg',
     imageAlt: 'Both Side Duplex white laminated multilayer rigid boards fanned out',
-    applicationImage: '/src/assets/images/stationery_coasters_boards_1797426876855.jpg',
-    applicationImageAlt: 'Board game pieces, puzzles, and printed stationery made from duplex rigid board',
+    applicationImage: '/src/assets/images/app_board_games_puzzles_1797846219976.jpg',
+    applicationImageAlt: 'Interlocking jigsaw puzzles and tabletop game box crafted from Both Side Duplex board',
     applications: ['Board Games & Puzzles', 'Double-Sided Signage', 'Wedding Invitations', 'Pharma & Retail Boxes'],
+    applicationGallery: [
+      { title: 'Board Games & Puzzles', image: '/src/assets/images/app_board_games_puzzles_1797846219976.jpg', alt: 'Custom tabletop game box and crisp white-core interlocking puzzle pieces' },
+      { title: 'Double-Sided Signage', image: '/src/assets/images/app_invitation_apparel_tags_1797846255467.jpg', alt: 'Thick rigid white duplex retail signage and invitation presentation cards' },
+      { title: 'Wedding Invitations', image: '/src/assets/images/app_invitation_apparel_tags_1797846255467.jpg', alt: 'Rigid wedding invitation presentation box on travertine stone' },
+      { title: 'Cosmetic & Retail Boxes', image: '/src/assets/images/app_cosmetic_gift_hampers_1797846219490.jpg', alt: 'Rigid retail cosmetic packaging built from smooth white duplex board' },
+    ],
     highlights: [
       'Balanced dual-side liner tension keeps large game boards completely flat',
       'Smooth coated faces ready for litho-lamination or direct screen printing',
@@ -285,9 +322,15 @@ export const BOARD_GRADES: BoardGrade[] = [
     defaultThicknessMm: 2.2,
     image: '/src/assets/images/black_kraft_rigid_boards_1797675859610.jpg',
     imageAlt: 'Both Side Kraft natural unbleached rigid paperboard stack',
-    applicationImage: '/src/assets/images/food_grade_packaging_1797426876703.jpg',
-    applicationImageAlt: 'Eco-luxury natural kraft gift hampers and artisan confectionery boxes',
+    applicationImage: '/src/assets/images/app_invitation_apparel_tags_1797846255467.jpg',
+    applicationImageAlt: 'Natural unbleached kraft hangtags, wedding boxes, and eco-luxury rigid hampers',
     applications: ['Eco-Luxury Hampers', 'Artisan Stationery', 'Apparel Hangtags', 'Sustainable E-Commerce'],
+    applicationGallery: [
+      { title: 'Eco-Luxury Hampers', image: '/src/assets/images/app_cosmetic_gift_hampers_1797846219490.jpg', alt: 'Natural kraft and forest green magnetic rigid hamper boxes' },
+      { title: 'Artisan Binders & Files', image: '/src/assets/images/app_binders_office_stationery_1797846220090.jpg', alt: 'Unbleached kraft hardcover lever-arch binders and desk organizers' },
+      { title: 'Apparel Hangtags', image: '/src/assets/images/app_invitation_apparel_tags_1797846255467.jpg', alt: 'Die-cut natural kraft apparel hangtags with cotton twine' },
+      { title: 'Dry Fruit & Kraft Boxes', image: '/src/assets/images/app_sweet_dryfruit_hamper_1797846255855.jpg', alt: 'Sustainable natural kraft rigid confectionery and gift boxes' },
+    ],
     highlights: [
       'Superior tensile and burst strength from long-fiber kraft facing plies',
       '100% plastic-free, biodegradable surface prized by sustainable D2C brands',
@@ -323,9 +366,15 @@ export const BOARD_GRADES: BoardGrade[] = [
     defaultThicknessMm: 2.0,
     image: '/src/assets/images/rigid_coasters_hospitality_1797675860057.jpg',
     imageAlt: 'Die-cut round and rounded-square matte black and kraft rigid board coasters',
-    applicationImage: '/src/assets/images/stationery_coasters_boards_1797426876855.jpg',
-    applicationImageAlt: 'Hospitality rigid board coasters arranged beside archival books and stationery',
+    applicationImage: '/src/assets/images/rigid_coasters_hospitality_1797675860057.jpg',
+    applicationImageAlt: 'Hospitality matte black and kraft die-cut rigid board beverage coasters',
     applications: ['Hospitality & Breweries', 'Corporate Merchandise', 'Café Tableware', 'Custom Print Promos'],
+    applicationGallery: [
+      { title: 'Hospitality & Breweries', image: '/src/assets/images/rigid_coasters_hospitality_1797675860057.jpg', alt: 'Die-cut round and square matte black beverage coasters' },
+      { title: 'Corporate Merchandise', image: '/src/assets/images/app_liquor_perfume_box_1797846254663.jpg', alt: 'Matching kraft and matte black corporate beverage presentation packs' },
+      { title: 'Café Tableware', image: '/src/assets/images/stationery_coasters_boards_1797426876855.jpg', alt: 'Rigid beverage coasters paired with hospitality print collateral' },
+      { title: 'Custom Print Promos', image: '/src/assets/images/app_invitation_apparel_tags_1797846255467.jpg', alt: 'Die-cut custom printed promotional cards and thick rigid tags' },
+    ],
     highlights: [
       'Absorbent multilayer pulp core traps condensation without edge delamination',
       'Clean precision-stamped corners and beveled edges ready for branding',
@@ -357,6 +406,89 @@ export const ENGINEERING_SPECS = [
   { label: 'Sustainability Standard', value: 'FSC Certified · 100% Recyclable', detail: 'Zero-pollution closed-loop process' },
 ];
 
+export const GSM_THICKNESS_STEPS = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0] as const;
+
+export interface OfficialGsmRow {
+  sno: number;
+  mm: number;
+  greyGrey: number | null;
+  greyWhite: number | null;
+  greyPe: number | null;
+  greyBlack: number | null;
+  bundleSheets: string;
+}
+
+export const OFFICIAL_GSM_CHART: OfficialGsmRow[] = [
+  { sno: 1, mm: 1.0, greyGrey: 660, greyWhite: 680, greyPe: 710, greyBlack: 680, bundleSheets: '80 Sheets' },
+  { sno: 2, mm: 1.5, greyGrey: 990, greyWhite: 1020, greyPe: 1065, greyBlack: 1020, bundleSheets: '60 Sheets' },
+  { sno: 3, mm: 2.0, greyGrey: 1320, greyWhite: 1360, greyPe: 1420, greyBlack: 1360, bundleSheets: '50 Sheets' },
+  { sno: 4, mm: 2.5, greyGrey: 1650, greyWhite: 1700, greyPe: null, greyBlack: 1700, bundleSheets: '40 Sheets' },
+  { sno: 5, mm: 3.0, greyGrey: 1980, greyWhite: null, greyPe: null, greyBlack: null, bundleSheets: '30 Sheets' },
+  { sno: 6, mm: 3.5, greyGrey: 2310, greyWhite: null, greyPe: null, greyBlack: null, bundleSheets: '30 Sheets' },
+  { sno: 7, mm: 4.0, greyGrey: 2640, greyWhite: null, greyPe: null, greyBlack: null, bundleSheets: '25 Sheets' },
+];
+
+export const OFFICIAL_GSM_NOTES = {
+  standardSizeNote: 'Standard sizes are 31" × 41" & 25" × 36". Packing of bundles is in Shrink Wrap.',
+  tolerances: [
+    { label: 'GSM Tolerance', value: '± 3%' },
+    { label: 'Thickness Tolerance', value: '± 0.05 mm' },
+    { label: 'Moisture Tolerance', value: '8 ± 2%' },
+  ],
+};
+
+export interface GsmChartGradeSeries {
+  id: 'greyGrey' | 'greyWhite' | 'greyPe' | 'greyBlack';
+  gradeId: string;
+  label: string;
+  fullName: string;
+  rangeLabel: string;
+  gsmRangeLabel: string;
+}
+
+export const GSM_CHART_SERIES: GsmChartGradeSeries[] = [
+  {
+    id: 'greyGrey',
+    gradeId: 'grey-grey',
+    label: 'Grey / Grey',
+    fullName: 'Accurate Grey / Grey Board',
+    rangeLabel: '1.0 – 4.0 mm',
+    gsmRangeLabel: '660 – 2,640 GSM (±3%)',
+  },
+  {
+    id: 'greyWhite',
+    gradeId: 'white-grey',
+    label: 'Grey / White',
+    fullName: 'Accurate White / Grey Board',
+    rangeLabel: '1.0 – 2.5 mm',
+    gsmRangeLabel: '680 – 1,700 GSM (±3%)',
+  },
+  {
+    id: 'greyPe',
+    gradeId: 'pe-food-grey',
+    label: 'Grey / PE',
+    fullName: 'Accurate PE (Food Grade) / Grey',
+    rangeLabel: '1.0 – 2.0 mm',
+    gsmRangeLabel: '710 – 1,420 GSM (±3%)',
+  },
+  {
+    id: 'greyBlack',
+    gradeId: 'black-grey',
+    label: 'Grey / Black',
+    fullName: 'Accurate Black / Grey Board',
+    rangeLabel: '1.0 – 2.5 mm',
+    gsmRangeLabel: '680 – 1,700 GSM (±3%)',
+  },
+];
+
+export function getOfficialGsm(
+  seriesId: GsmChartGradeSeries['id'],
+  thicknessMm: number,
+): number | null {
+  const row = OFFICIAL_GSM_CHART.find((r) => Math.abs(r.mm - thicknessMm) < 0.001);
+  return row ? row[seriesId] : null;
+}
+
 export const INDUSTRIES = [
   {
     title: 'Luxury & Mobile Packaging',
@@ -377,6 +509,216 @@ export const INDUSTRIES = [
     alt: 'Hardcover bound books, archival photo albums, jigsaw puzzles, and matte black rigid coasters',
   },
 ];
+
+export interface IndustrySector {
+  id: string;
+  title: string;
+  shortLabel: string;
+  tagline: string;
+  description: string;
+  applications: string[];
+  recommendedGradeIds: string[];
+  typicalCaliper: string;
+  image: string;
+  alt: string;
+}
+
+export const INDUSTRY_SECTORS: IndustrySector[] = [
+  {
+    id: 'luxury-packaging',
+    title: 'Luxury Rigid Boxes & Gift Packaging',
+    shortLabel: 'Luxury & Gift Boxes',
+    tagline: 'Precision V-grooved kappa boards for flagship unboxing experiences',
+    description:
+      'High-density multilayer boards engineered for sharp 90° edges, zero warpage, and clean magnetic-closure or lid-and-base wrapping across boutique cosmetics, jewelry, perfume, and festive gifting.',
+    applications: ['Cosmetic & Perfume Boxes', 'Jewelry Presentation Cases', 'Festive Gift Hampers', 'Apparel Rigid Boxes'],
+    recommendedGradeIds: ['white-grey', 'black-grey', 'both-black'],
+    typicalCaliper: '1.8 mm – 3.0 mm',
+    image: '/src/assets/images/app_cosmetic_gift_hampers_1797846219490.jpg',
+    alt: 'Luxury pastel cream, forest green, and kraft magnetic-closure cosmetic and gift boxes',
+  },
+  {
+    id: 'mobile-electronics',
+    title: 'Mobile Phones & Consumer Electronics',
+    shortLabel: 'Mobile & Electronics',
+    tagline: 'High edge-crush protection with ultra-flat caliper control',
+    description:
+      'Automated phone-box wrapping lines demand ±0.05 mm thickness consistency. Our calendered grey and matte black rigid boards protect flagship handsets, smartwatches, and audio gear during global transit.',
+    applications: ['Smartphone Boxes', 'Smartwatch Packaging', 'Headphones & Audio Gear', 'Inner Moulded Dividers'],
+    recommendedGradeIds: ['grey-grey', 'white-grey', 'both-black'],
+    typicalCaliper: '1.5 mm – 2.5 mm',
+    image: '/src/assets/images/app_smartphone_electronics_box_1797846217774.jpg',
+    alt: 'Smartphone rigid lid-and-base presentation packaging built from precision greyboard',
+  },
+  {
+    id: 'food-confectionery',
+    title: 'Confectionery, Sweets & Bakery',
+    shortLabel: 'Food & Confectionery',
+    tagline: 'Virgin food-grade PE barrier laminated onto rigid greyboard',
+    description:
+      'Grease- and moisture-resistant polyethylene barrier lamination keeps traditional mithai, gourmet chocolates, dry-fruit hampers, and bakery tarts crisp without oil staining or odor transfer.',
+    applications: ['Sweet & Mithai Boxes', 'Chocolate Gift Boxes', 'Artisan Bakery Cartons', 'Dry Fruit Hampers'],
+    recommendedGradeIds: ['pe-food-grey', 'both-kraft'],
+    typicalCaliper: '1.2 mm – 2.5 mm',
+    image: '/src/assets/images/app_sweet_dryfruit_hamper_1797846255855.jpg',
+    alt: 'Open PE food-grade lined sweet, chocolate, and dry-fruit hamper rigid box',
+  },
+  {
+    id: 'publishing-stationery',
+    title: 'Bookbinding, Albums & Stationery',
+    shortLabel: 'Publishing & Stationery',
+    tagline: 'Lay-flat hardcover stability built for high-speed casing-in lines',
+    description:
+      'Moisture-controlled recycled greyboard prevents cover bowing in humid climates, delivering smooth adhesive bonding for hardcover textbooks, archival wedding albums, diaries, and lever-arch files.',
+    applications: ['Hardcover Book Binding', 'Wedding Photo Albums', 'Ring Binders & Files', 'Luxury Diaries & Slipcases'],
+    recommendedGradeIds: ['grey-grey', 'both-kraft', 'white-grey'],
+    typicalCaliper: '1.5 mm – 3.5 mm',
+    image: '/src/assets/images/app_hardcover_book_albums_1797846218779.jpg',
+    alt: 'Hardcover cloth-bound books and archival linen photo albums crafted from rigid greyboard',
+  },
+  {
+    id: 'games-puzzles',
+    title: 'Board Games, Puzzles & Retail Displays',
+    shortLabel: 'Games & Displays',
+    tagline: 'Balanced dual-sided tension for burr-free jigsaw die-cutting',
+    description:
+      'Both-side white duplex and rigid grey cores hold tight interlocking cuts for tabletop games, jigsaw puzzles, flashcards, POS counter standees, and wedding invitation boxes.',
+    applications: ['Jigsaw Puzzles', 'Foldable Game Boards', 'Double-Sided Signage', 'Rigid Invitation Boxes'],
+    recommendedGradeIds: ['both-duplex', 'white-grey', 'grey-grey'],
+    typicalCaliper: '1.5 mm – 2.8 mm',
+    image: '/src/assets/images/app_board_games_puzzles_1797846219976.jpg',
+    alt: 'Custom tabletop game box beside thick white-core interlocking jigsaw puzzle pieces',
+  },
+  {
+    id: 'hospitality-coasters',
+    title: 'Hospitality, Breweries & Beverage Coasters',
+    shortLabel: 'Hospitality & Coasters',
+    tagline: 'High-absorbency die-cut coasters with crisp beveled edges',
+    description:
+      'Custom die-cut round and rounded-square heavy-caliper coaster boards absorb condensation cleanly without ply delamination—supplied bulk shrink-wrapped for hotels, cafés, breweries, and corporate gifting.',
+    applications: ['Hotel & Resort Coasters', 'Craft Brewery Merchandise', 'Café Tableware', 'Event Promo Coasters'],
+    recommendedGradeIds: ['rigid-coasters', 'both-kraft', 'black-grey'],
+    typicalCaliper: '1.5 mm – 3.0 mm',
+    image: '/src/assets/images/rigid_coasters_hospitality_1797675860057.jpg',
+    alt: 'Die-cut matte black and natural kraft rigid board beverage coasters for hospitality',
+  },
+];
+
+export interface ApplicationShowcaseItem {
+  title: string;
+  category: string;
+  gradeId: string;
+  gradeLabel: string;
+  image: string;
+  alt: string;
+}
+
+export const APPLICATIONS_SHOWCASE: ApplicationShowcaseItem[] = [
+  {
+    title: 'Smartphone & Electronics Boxes',
+    category: 'Electronics',
+    gradeId: 'grey-grey',
+    gradeLabel: 'Grey / Grey',
+    image: '/src/assets/images/app_smartphone_electronics_box_1797846217774.jpg',
+    alt: 'Open lid-and-base rigid smartphone packaging box with sharp 90-degree edges',
+  },
+  {
+    title: 'Watch & Jewelry Rigid Cases',
+    category: 'Luxury',
+    gradeId: 'black-grey',
+    gradeLabel: 'Black / Grey',
+    image: '/src/assets/images/app_jewelry_watch_case_1797846217994.jpg',
+    alt: 'Matte black watch presentation case and rigid jewelry boxes on stone',
+  },
+  {
+    title: 'Cosmetic & Gift Hampers',
+    category: 'Beauty & Gifting',
+    gradeId: 'white-grey',
+    gradeLabel: 'White / Grey',
+    image: '/src/assets/images/app_cosmetic_gift_hampers_1797846219490.jpg',
+    alt: 'Cream, forest green, and kraft magnetic-closure cosmetic gift boxes',
+  },
+  {
+    title: 'Liquor & Perfume Tubes',
+    category: 'Beverage & Luxury',
+    gradeId: 'both-black',
+    gradeLabel: 'Both Side Black',
+    image: '/src/assets/images/app_liquor_perfume_box_1797846254663.jpg',
+    alt: 'Matte black and kraft cylindrical liquor presentation tubes and perfume boxes',
+  },
+  {
+    title: 'Sweet, Mithai & Dry Fruit Boxes',
+    category: 'Food Grade',
+    gradeId: 'pe-food-grey',
+    gradeLabel: 'PE Food Grade',
+    image: '/src/assets/images/app_sweet_dryfruit_hamper_1797846255855.jpg',
+    alt: 'Grease-resistant rigid sweet and dry-fruit gift hamper box with inner tray',
+  },
+  {
+    title: 'Bakery & Chocolate Cartons',
+    category: 'Confectionery',
+    gradeId: 'pe-food-grey',
+    gradeLabel: 'PE Food Grade',
+    image: '/src/assets/images/food_grade_packaging_1797426876703.jpg',
+    alt: 'PE food-grade lined artisan chocolate and bakery rigid boxes',
+  },
+  {
+    title: 'Hardcover Books & Photo Albums',
+    category: 'Publishing',
+    gradeId: 'grey-grey',
+    gradeLabel: 'Grey / Grey',
+    image: '/src/assets/images/app_hardcover_book_albums_1797846218779.jpg',
+    alt: 'Cloth-bound hardcover books, archival wedding albums, and slipcases',
+  },
+  {
+    title: 'Lever-Arch Files & Binders',
+    category: 'Stationery',
+    gradeId: 'both-kraft',
+    gradeLabel: 'Both Side Kraft',
+    image: '/src/assets/images/app_binders_office_stationery_1797846220090.jpg',
+    alt: 'Minimalist hardcover lever-arch file binders and kraft desk organizers',
+  },
+  {
+    title: 'Board Games & Jigsaw Puzzles',
+    category: 'Games',
+    gradeId: 'both-duplex',
+    gradeLabel: 'Both Side Duplex',
+    image: '/src/assets/images/app_board_games_puzzles_1797846219976.jpg',
+    alt: 'Custom tabletop game box and crisp interlocking jigsaw puzzle pieces',
+  },
+  {
+    title: 'Wedding Invitations & Hangtags',
+    category: 'Print & Retail',
+    gradeId: 'both-kraft',
+    gradeLabel: 'Both Side Kraft',
+    image: '/src/assets/images/app_invitation_apparel_tags_1797846255467.jpg',
+    alt: 'Rigid wedding invitation boxes, duplex signage cards, and kraft apparel hangtags',
+  },
+  {
+    title: 'Hospitality & Brewery Coasters',
+    category: 'Hospitality',
+    gradeId: 'rigid-coasters',
+    gradeLabel: 'Coasters',
+    image: '/src/assets/images/rigid_coasters_hospitality_1797675860057.jpg',
+    alt: 'Die-cut round and square matte black and kraft beverage coasters',
+  },
+  {
+    title: 'Rigid Retail Display Boxes',
+    category: 'Retail',
+    gradeId: 'both-black',
+    gradeLabel: 'Both Side Black',
+    image: '/src/assets/images/luxury_packaging_boxes_1797426876583.jpg',
+    alt: 'Assorted luxury rigid presentation boxes wrapped in matte paper',
+  },
+];
+
+export const CERTIFICATIONS = [
+  { name: 'FSC™ C145729', detail: 'The mark of responsible forestry' },
+  { name: 'ISO 9001:2015', detail: 'Certified quality management system' },
+  { name: 'RoHS Compliant', detail: 'Restricted hazardous substance safe' },
+  { name: '100% Recyclable', detail: 'Zero-pollution Waste to Wealth process' },
+];
+
 
 export const PLANT_GALLERY = [
   {
@@ -443,4 +785,36 @@ export const COMPANY_INFO = {
   },
   phones: ['+91-8010966939', '+91-8047309092'],
   emails: ['info@accuratemultilayer.com', 'sales@accuratemultilayer.com'],
+  socialLinks: [
+    {
+      id: 'whatsapp',
+      label: 'Chat on WhatsApp',
+      href: 'https://wa.me/918010966939',
+    },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/accurate-multilayer-papers-llp/',
+    },
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      href: 'https://www.instagram.com/accuratemultilayer/',
+    },
+    {
+      id: 'facebook',
+      label: 'Facebook',
+      href: 'https://www.facebook.com/accuratemultilayer/',
+    },
+    {
+      id: 'youtube',
+      label: 'YouTube',
+      href: 'https://www.youtube.com/@accuratemultilayer',
+    },
+    {
+      id: 'x',
+      label: 'X (Twitter)',
+      href: 'https://x.com/accuratemultilayer',
+    },
+  ],
 };

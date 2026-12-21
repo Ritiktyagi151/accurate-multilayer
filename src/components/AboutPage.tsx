@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect } from 'react';
 import { COMPANY_INFO, INDUSTRIES } from '../data/companyData';
+import { ScrollReveal } from './ScrollReveal';
 
 interface AboutPageProps {
   onBackHome: () => void;
@@ -100,16 +101,16 @@ export function AboutPage({
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden border border-[#E2DFD7] bg-[#EAE7DF] h-72 sm:h-96 lg:h-full">
+            <ScrollReveal variant="right" delayMs={80} className="lg:col-span-6 flex items-center">
+              <div className="w-full aspect-[4/3] lg:aspect-[16/11] rounded-2xl overflow-hidden border border-[#E2DFD7] bg-[#EAE7DF]">
                 <img
                   src="/src/assets/images/recycled_pulp_sustainability_1797675860012.jpg"
                   alt="Recovered paper bales and eco-friendly rigid board lamination at Accurate Multilayer"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -117,18 +118,22 @@ export function AboutPage({
       {/* Vision & Mission */}
       <section className="py-16 sm:py-20 bg-[#0F291E] text-white">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="p-7 rounded-2xl bg-white/5 border border-white/12">
-            <h2 className="text-xl font-semibold text-white mb-3">01. Our Vision</h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              {COMPANY_INFO.vision}
-            </p>
-          </div>
-          <div className="p-7 rounded-2xl bg-white/5 border border-white/12">
-            <h2 className="text-xl font-semibold text-white mb-3">02. Our Mission</h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              {COMPANY_INFO.mission}
-            </p>
-          </div>
+          <ScrollReveal variant="left">
+            <div className="h-full p-7 rounded-2xl bg-white/5 border border-white/12">
+              <h2 className="text-xl font-semibold text-white mb-3">01. Our Vision</h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                {COMPANY_INFO.vision}
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal variant="right" delayMs={90}>
+            <div className="h-full p-7 rounded-2xl bg-white/5 border border-white/12">
+              <h2 className="text-xl font-semibold text-white mb-3">02. Our Mission</h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                {COMPANY_INFO.mission}
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -145,11 +150,13 @@ export function AboutPage({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SUSTAINABILITY_PILLARS.map((p) => (
-              <div key={p.title} className="p-6 rounded-xl bg-[#F7F6F2] border border-[#E2DFD7]">
-                <h3 className="text-lg font-semibold text-[#0F291E]">{p.title}</h3>
-                <p className="mt-2 text-sm text-[#4A524D] leading-relaxed">{p.text}</p>
-              </div>
+            {SUSTAINABILITY_PILLARS.map((p, index) => (
+              <ScrollReveal key={p.title} variant="up" delayMs={index * 90}>
+                <div className="h-full p-6 rounded-xl bg-[#F7F6F2] border border-[#E2DFD7]">
+                  <h3 className="text-lg font-semibold text-[#0F291E]">{p.title}</h3>
+                  <p className="mt-2 text-sm text-[#4A524D] leading-relaxed">{p.text}</p>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -162,25 +169,24 @@ export function AboutPage({
             Sectors Powered by Accurate Boards
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {INDUSTRIES.map((ind) => (
-              <div
-                key={ind.title}
-                className="rounded-xl overflow-hidden bg-white border border-[#E2DFD7]"
-              >
-                <div className="aspect-[4/3] bg-[#EAE7DF]">
-                  <img
-                    src={ind.image}
-                    alt={ind.alt}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
+            {INDUSTRIES.map((ind, index) => (
+              <ScrollReveal key={ind.title} variant="scale" delayMs={(index % 3) * 80}>
+                <div className="h-full rounded-xl overflow-hidden bg-white border border-[#E2DFD7]">
+                  <div className="aspect-[4/3] bg-[#EAE7DF]">
+                    <img
+                      src={ind.image}
+                      alt={ind.alt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-base font-semibold text-[#0F291E]">{ind.title}</h3>
+                    <p className="mt-1 text-sm text-[#4A524D]">{ind.subtitle}</p>
+                  </div>
                 </div>
-                <div className="p-5">
-                  <h3 className="text-base font-semibold text-[#0F291E]">{ind.title}</h3>
-                  <p className="mt-1 text-sm text-[#4A524D]">{ind.subtitle}</p>
-                </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

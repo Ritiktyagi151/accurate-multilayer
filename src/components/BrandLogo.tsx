@@ -3,43 +3,32 @@ interface BrandLogoProps {
 }
 
 /**
- * Preserves the Accurate Multilayer stacked-sheet emblem and crisp wordmark.
+ * Displays the standalone official Accurate Multilayer Papers LLP logo.
  */
 export function BrandLogo({ inverted = false }: BrandLogoProps) {
-  return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none">
-      <svg
-        width="32"
-        height="32"
-        viewBox="0 0 36 36"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        {/* Top precision sheet */}
-        <path
-          d="M18 4L32 10.5L18 17L4 10.5L18 4Z"
-          fill={inverted ? '#4ADE80' : '#15803D'}
+  if (inverted) {
+    return (
+      <span className="inline-flex items-center justify-center bg-white rounded-xl p-2 shrink-0 shadow-xs select-none">
+        <img
+          src="/assets/aistudio/image_72cc4168.png"
+          alt="Accurate Multilayer Papers LLP"
+          width={86}
+          height={84}
+          className="h-[76px] sm:h-[84px] w-auto object-contain block"
         />
-        {/* Middle kraft-core ply */}
-        <path
-          d="M4 16.5L18 23L32 16.5V19.7L18 26.2L4 19.7V16.5Z"
-          fill="#B45309"
-        />
-        {/* Bottom base ply */}
-        <path
-          d="M4 23L18 29.5L32 23V26.2L18 32.7L4 26.2V23Z"
-          fill={inverted ? '#E2E8F0' : '#0F291E'}
-        />
-      </svg>
-      <span
-        className={`font-display text-base sm:text-lg font-bold tracking-tight whitespace-nowrap shrink-0 ${
-          inverted ? 'text-white' : 'text-[#0F291E]'
-        }`}
-      >
-        ACCURATE MULTILAYER
       </span>
+    );
+  }
+
+  return (
+    <span className="inline-flex items-center shrink-0 select-none">
+      <img
+        src="/assets/aistudio/image_72cc4168.png"
+        alt="Accurate Multilayer Papers LLP"
+        width={68}
+        height={66}
+        className="h-[60px] sm:h-[66px] w-auto object-contain mix-blend-multiply shrink-0 block"
+      />
     </span>
   );
 }
