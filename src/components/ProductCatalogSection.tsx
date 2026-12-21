@@ -99,10 +99,10 @@ export function ProductCatalogSection({
             return (
               <article
                 key={grade.id}
-                className={`flex flex-col justify-between rounded-xl overflow-hidden bg-white border transition-colors duration-150 ${
+                className={`group card-lift flex flex-col justify-between rounded-xl overflow-hidden bg-white border ${
                   isSelectedIn3D
                     ? 'border-[#15803D] ring-1 ring-[#15803D]/25'
-                    : 'border-[#E2DFD7] hover:border-[#B9B3A5]'
+                    : 'border-[#E2DFD7] hover:border-[#15803D]/60'
                 }`}
               >
                 {/* Product Photography Slot */}
@@ -113,7 +113,7 @@ export function ProductCatalogSection({
                       e.preventDefault();
                       onOpenProductPage(grade.id);
                     }}
-                    className="block aspect-[4/3] bg-[#EAE7DF] overflow-hidden"
+                    className="block aspect-[4/3] bg-[#EAE7DF] overflow-hidden relative"
                     aria-label={`View ${grade.name} details`}
                   >
                     {!failedImages[grade.id] ? (
@@ -125,7 +125,7 @@ export function ProductCatalogSection({
                         onError={() =>
                           setFailedImages((prev) => ({ ...prev, [grade.id]: true }))
                         }
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center p-4 text-center text-xs font-medium text-[#0F291E]">

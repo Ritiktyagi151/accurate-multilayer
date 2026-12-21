@@ -1,10 +1,117 @@
-import { ArrowDownRight, ArrowRight } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowDownRight, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { RoutePath } from './Navbar';
 
 interface HeroSectionProps {
   onExplore3D: () => void;
   onRequestQuote: () => void;
+  onNavigate: (path: RoutePath) => void;
 }
+
+interface HeroSlide {
+  id: string;
+  eyebrow: string;
+  headline: string;
+  subcopy: string;
+  image: string;
+  thumbLabel: string;
+  alt: string;
+  primaryLabel: string;
+  primaryAction: '3d' | 'products' | 'capabilities' | 'about';
+  secondaryLabel: string;
+}
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'kappa-boards',
+    eyebrow: 'Greater Noida, India · FSC Certified Manufacturing',
+    headline: 'Engineered Multilayer Rigid Boards for Iconic Packaging',
+    subcopy:
+      'High-density, 100% recycled grey, white, kraft, and carbon-black kappa boards calibrated from 1.0 mm to 3.5 mm for zero-warp box conversion.',
+    image: '/src/assets/images/banner_hero_kappa_showcase_1797837279104.jpg',
+    thumbLabel: 'Kappa Boards',
+    alt: 'Fanned stack of multilayer charcoal black, kraft, white, and grey rigid kappa boards on dark basalt stone',
+    primaryLabel: 'Explore 3D Board Specs',
+    primaryAction: '3d',
+    secondaryLabel: 'Request Sample Kit',
+  },
+  {
+    id: 'luxury-packaging',
+    eyebrow: 'Luxury Rigid Box & Electronics Substrate',
+    headline: 'Precision Flatness Built for Sharp 90° Corners',
+    subcopy:
+      'Powering flagship smartphone boxes, watch presentation cases, cosmetics, and luxury hampers across India with ±0.05 mm thickness consistency.',
+    image: '/src/assets/images/banner_hero_luxury_packaging_1797837276838.jpg',
+    thumbLabel: 'Luxury Boxes',
+    alt: 'Luxury rigid gift boxes, emerald watch cases, and matte black smartphone boxes crafted from kappa board',
+    primaryLabel: 'Browse Board Grades',
+    primaryAction: 'products',
+    secondaryLabel: 'Request Quote',
+  },
+  {
+    id: 'automation-mill',
+    eyebrow: '1,500–2,000 MT Monthly Production Capacity',
+    headline: "North India's First Automated Rigid Board Plant",
+    subcopy:
+      'Calendered multi-ply lamination lines and rotary sheeters delivering custom sheet sizes from 550 × 430 mm up to 1600 × 1400 mm on schedule.',
+    image: '/src/assets/images/banner_hero_manufacturing_line_1797837277548.jpg',
+    thumbLabel: 'Automated Mill',
+    alt: 'Automated paperboard calender lamination line and towering pallets of grey rigid boards inside Greater Noida plant',
+    primaryLabel: 'View Plant & QA Lab',
+    primaryAction: 'capabilities',
+    secondaryLabel: 'Book Mill Inquiry',
+  },
+  {
+    id: 'sustainability',
+    eyebrow: 'Zero-Pollution Waste to Wealth Model',
+    headline: '100% Recycled Strength Without Compromise',
+    subcopy:
+      'Transforming recovered paper bales into FSC-certified rigid paperboards inside a closed-loop, eco-friendly facility engineered for modern ESG goals.',
+    image: '/src/assets/images/banner_hero_eco_sustainability_1797837278482.jpg',
+    thumbLabel: 'Eco Recycled',
+    alt: 'Recycled natural kraft paper bales beside smooth white and grey rigid board stacks in sunlit studio',
+    primaryLabel: 'Our Sustainability Story',
+    primaryAction: 'about',
+    secondaryLabel: 'Request Quote',
+  },
+];
+
+const MINI_BANNERS: {
+  title: string;
+  subtitle: string;
+  image: string;
+  alt: string;
+  path: RoutePath;
+}[] = [
+  {
+    title: 'Grey & White Kappa Boards',
+    subtitle: '1.0 – 3.5 mm · Bookbinding & Rigid Boxes',
+    image: '/src/assets/images/grey_white_kappa_sheets_1797675859075.jpg',
+    alt: 'Grey and white laminated rigid kappa board sheets fanned out',
+    path: '/products/white-grey',
+  },
+  {
+    title: 'Food-Grade PE Barrier Boards',
+    subtitle: 'Grease & Oil Resistant · Mithai & Bakery',
+    image: '/src/assets/images/food_grade_packaging_1797426876703.jpg',
+    alt: 'Food-grade PE lined paperboard sweet and chocolate cartons',
+    path: '/products/pe-food-grey',
+  },
+  {
+    title: 'Black, Kraft & Coasters',
+    subtitle: 'Double-Faced Luxury & Die-Cut Hospitality',
+    image: '/src/assets/images/rigid_coasters_hospitality_1797675860057.jpg',
+    alt: 'Thick die-cut matte black and kraft rigid board drink coasters',
+    path: '/products/rigid-coasters',
+  },
+  {
+    title: 'Quality Lab & Dispatch',
+    subtitle: '±0.05 mm Caliper · Shrink-Wrap Pallets',
+    image: '/src/assets/images/quality_testing_lab_1797675860266.jpg',
+    alt: 'Quality technician testing rigid greyboard caliper with digital micrometer',
+    path: '/capabilities',
+  },
+];
 
 const KEY_METRICS = [
   { value: 'Est. 2015', label: "North India's 1st Rigid Board Plant" },
@@ -13,92 +120,221 @@ const KEY_METRICS = [
   { value: '100% Recycled', label: 'FSC Certified · Zero Pollution' },
 ];
 
-export function HeroSection({ onExplore3D, onRequestQuote }: HeroSectionProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSectionProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const currentSlide = HERO_SLIDES[activeIndex];
+
+  const handlePrimaryAction = (action: HeroSlide['primaryAction']) => {
+    if (action === '3d') onExplore3D();
+    else if (action === 'products') onNavigate('/products');
+    else if (action === 'capabilities') onNavigate('/capabilities');
+    else onNavigate('/about');
+  };
+
+  const goPrev = () => {
+    setActiveIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+
+  const goNext = () => {
+    setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
 
   return (
-    <section id="top" className="pt-10 pb-16 sm:pt-14 sm:pb-20 bg-[#F7F6F2]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Balanced 2-Column Hero Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between py-2">
-            <div>
-              <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-4">
-                Greater Noida, India · FSC Certified Manufacturing
-              </p>
-
-              <h1 className="font-display text-[clamp(2.25rem,4vw,3.75rem)] font-bold leading-[1.08] tracking-[-0.028em] text-[#0F291E] [text-wrap:balance]">
-                Engineered Multilayer Rigid Boards for Sustainable Packaging
-              </h1>
-
-              <p className="mt-6 text-base sm:text-lg text-[#454C47] leading-relaxed max-w-xl">
-                Accurate Multilayer Papers LLP manufactures high-strength, 100% recycled rigid
-                kappa boards, food-grade PE boards, and precision die-cut coasters—delivering
-                maximum thickness with minimum weight for global brands.
-              </p>
+    <section id="top" className="bg-[#0B1510]">
+      {/* Full-Bleed Cinematic Hero Banner Slider */}
+      <div
+        className="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[650px] overflow-hidden flex flex-col justify-between"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        {/* Crossfading Full-Bleed Background Images */}
+        {HERO_SLIDES.map((slide, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                isActive ? 'opacity-100 z-0' : 'opacity-0 z-0 pointer-events-none'
+              }`}
+            >
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                referrerPolicy="no-referrer"
+                className={`w-full h-full object-cover object-center ${
+                  isActive && !paused ? 'hero-zoom-active' : ''
+                }`}
+              />
+              {/* Measured editorial scrim for crisp WCAG contrast */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#07100B]/92 via-[#07100B]/62 to-[#07100B]/15" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07100B]/90 via-transparent to-[#07100B]/30" />
             </div>
+          );
+        })}
 
-            <div className="mt-8 pt-2 flex flex-wrap items-center gap-4">
+        {/* Main Hero Copy Container */}
+        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-8 flex-1 flex flex-col justify-center">
+          <div className="max-w-2xl">
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-4">
+              {currentSlide.eyebrow}
+            </p>
+
+            <h1 className="font-display text-[clamp(2.25rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white [text-wrap:balance]">
+              {currentSlide.headline}
+            </h1>
+
+            <p className="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+              {currentSlide.subcopy}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
-                onClick={onExplore3D}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0F291E] hover:bg-[#15803D] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#15803D]"
+                onClick={() => handlePrimaryAction(currentSlide.primaryAction)}
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#07130C] bg-[#4ADE80] hover:bg-white rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                Explore 3D Board Specs
-                <ArrowDownRight className="w-4 h-4" />
+                {currentSlide.primaryLabel}
+                {currentSlide.primaryAction === '3d' ? (
+                  <ArrowDownRight className="w-4 h-4" />
+                ) : (
+                  <ArrowRight className="w-4 h-4" />
+                )}
               </button>
 
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#0F291E] bg-transparent hover:bg-[#EAE7DF] border border-[#C9C4B8] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]"
+                className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80]"
               >
-                Request Sample Kit
+                {currentSlide.secondaryLabel}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
+        </div>
 
-          {/* Right Hero Photography with Stretched Height & Zero-Broken-Image Fallback */}
-          <div className="lg:col-span-6">
-            <div className="relative h-72 sm:h-96 lg:h-full min-h-[360px] rounded-2xl overflow-hidden border border-[#DCD8CE] bg-[#E5E2D9]">
-              {!imgFailed ? (
-                <img
-                  src="/src/assets/images/hero_rigid_board_stack_1797426876671.jpg"
-                  alt="Precision-cut multilayer grey boards, white-lined boards, kraft boards, and black kappa boards"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgFailed(true)}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#E5E2D9] to-[#D6D1C4]">
-                  <span className="font-display text-lg font-semibold text-[#0F291E]">
-                    Multilayer Rigid Board Stack
-                  </span>
-                  <span className="text-sm text-[#454C47] mt-1">
-                    1.0 mm – 3.5 mm Caliper · Greater Noida Plant
-                  </span>
-                </div>
-              )}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-5 sm:p-6">
-                <p className="text-xs font-mono text-[#E2E8F0] tracking-wide">
-                  550 × 430 mm to 1600 × 1400 mm · Custom Sheet Conversion
-                </p>
-              </div>
+        {/* Bottom Visual Thumbnail Banner Switcher + Prev/Next Arrows */}
+        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8">
+          <div className="flex items-end justify-between gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 flex-1 max-w-3xl">
+              {HERO_SLIDES.map((slide, idx) => {
+                const active = idx === activeIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-pressed={active}
+                    className={`group relative overflow-hidden rounded-lg border text-left transition-all cursor-pointer ${
+                      active
+                        ? 'border-[#4ADE80] ring-1 ring-[#4ADE80]/50'
+                        : 'border-white/20 opacity-75 hover:opacity-100 hover:border-white/50'
+                    }`}
+                  >
+                    <div className="relative h-14 sm:h-16 w-full overflow-hidden">
+                      <img
+                        src={slide.image}
+                        alt=""
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <div
+                        className={`absolute inset-0 ${
+                          active ? 'bg-black/35' : 'bg-black/55 group-hover:bg-black/35'
+                        }`}
+                      />
+                      <span className="absolute inset-x-2.5 bottom-2 text-[11px] sm:text-xs font-semibold text-white truncate">
+                        {slide.thumbLabel}
+                      </span>
+                    </div>
+                    {active && !paused && (
+                      <div
+                        key={`prog-${activeIndex}`}
+                        className="h-[2.5px] w-full bg-[#4ADE80] hero-progress-bar"
+                      />
+                    )}
+                    {active && paused && <div className="h-[2.5px] w-full bg-[#4ADE80]" />}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous hero banner"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next hero banner"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Full-Width 4-Column Quantitative Proof Strip */}
-        <div className="mt-10 sm:mt-14 pt-8 border-t border-[#DFDBD0] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {KEY_METRICS.map((metric) => (
-            <div key={metric.value} className="space-y-1">
-              <div className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#0F291E] tabular-nums">
-                {metric.value}
+      {/* 4-Card Visual Category Banner Strip directly beneath main slider */}
+      <div className="bg-[#0B1510] border-t border-white/10 py-6 sm:py-8">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {MINI_BANNERS.map((banner) => (
+              <a
+                key={banner.title}
+                href={banner.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(banner.path);
+                }}
+                className="group relative h-36 sm:h-40 rounded-xl overflow-hidden border border-white/15 hover:border-[#4ADE80] transition-colors flex items-end"
+              >
+                <img
+                  src={banner.image}
+                  alt={banner.alt}
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/45 to-black/10" />
+                <div className="relative z-10 p-4 w-full">
+                  <div className="text-sm font-semibold text-white leading-snug flex items-center justify-between gap-2">
+                    <span>{banner.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#4ADE80] shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+                  </div>
+                  <p className="text-[11px] text-slate-300 mt-1">{banner.subtitle}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          {/* 4-Column Quantitative Proof Strip */}
+          <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {KEY_METRICS.map((metric) => (
+              <div key={metric.value} className="space-y-0.5">
+                <div className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white tabular-nums">
+                  {metric.value}
+                </div>
+                <div className="text-xs sm:text-sm text-slate-300">{metric.label}</div>
               </div>
-              <div className="text-sm text-[#525954]">{metric.label}</div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

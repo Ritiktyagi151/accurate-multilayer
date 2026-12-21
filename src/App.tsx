@@ -17,6 +17,7 @@ import { ProductCatalogSection } from './components/ProductCatalogSection';
 import { ProductDetailPage } from './components/ProductDetailPage';
 import { ProductsDirectoryPage } from './components/ProductsDirectoryPage';
 import { QuoteContactSection } from './components/QuoteContactSection';
+import { ShowcaseBanners } from './components/ShowcaseBanners';
 import { BOARD_GRADES, BUYER_FAQS, COMPANY_INFO } from './data/companyData';
 import { applyRouteSeo } from './utils/seo';
 
@@ -202,7 +203,7 @@ export default function App() {
       description:
         "North India's pioneer manufacturer of 100% recycled rigid boards, kappa boards, PE food-grade boards, and rigid coasters. Explore 3D specs & request quotes.",
       path: '/',
-      ogImage: '/src/assets/images/hero_rigid_board_stack_1797426876671.jpg',
+      ogImage: '/src/assets/images/banner_hero_kappa_showcase_1797837279104.jpg',
     });
   }, [currentPath, matchedProduct]);
 
@@ -263,6 +264,7 @@ export default function App() {
             <HeroSection
               onExplore3D={() => scrollToSection('visualizer')}
               onRequestQuote={() => navigate('/contact')}
+              onNavigate={navigate}
             />
 
             <ProductCatalogSection
@@ -271,6 +273,8 @@ export default function App() {
               onOpenProductPage={(id) => navigate(`/products/${id}`)}
               onViewAllProducts={() => navigate('/products')}
             />
+
+            <ShowcaseBanners onNavigate={navigate} />
 
             <BoardVisualizer3D
               selectedGradeId={selectedGradeId}
