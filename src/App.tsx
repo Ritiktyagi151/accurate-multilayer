@@ -13,6 +13,7 @@ import { CapabilitiesPage } from './components/CapabilitiesPage';
 import { CareersPage } from './components/CareersPage';
 import { ContactPage } from './components/ContactPage';
 import { ExhibitionsPage } from './components/ExhibitionsPage';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { GsmChartPage } from './components/GsmChartPage';
 import { GsmChartSection } from './components/GsmChartSection';
@@ -473,6 +474,8 @@ export default function App() {
         preselectedGradeName={quotePreset.gradeName}
         preselectedThickness={quotePreset.thickness}
       />
+
+      <FloatingWhatsApp />
     </div>
   );
 }

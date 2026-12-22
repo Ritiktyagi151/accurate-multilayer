@@ -1136,7 +1136,7 @@ export function Navbar({
                 }`}
               >
                 <span className="relative z-10">{t.nav.requestQuote}</span>
-                <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                <ArrowRight className="cta-motion-arrow relative z-10 w-4 h-4 transition-transform duration-200" />
               </button>
 
               <button
@@ -1543,9 +1543,10 @@ export function Navbar({
               setMobileProductsOpen(false);
               onOpenQuoteModal();
             }}
-            className="block text-center w-full mt-2 px-4 py-3 text-sm font-semibold text-white bg-[#0F291E] hover:bg-[#15803D] rounded-lg transition-colors cursor-pointer"
+            className="cta-motion-btn cta-motion-light flex items-center justify-center gap-2 w-full mt-2 px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-[#0F291E] to-[#076AB1] hover:from-[#076AB1] hover:to-[#15803D] rounded-lg cursor-pointer"
           >
-            {t.nav.requestQuote}
+            <span className="relative z-10">{t.nav.requestQuote}</span>
+            <ArrowRight className="cta-motion-arrow relative z-10 w-4 h-4" />
           </button>
         </div>
       )}
