@@ -16,7 +16,6 @@ import { ExhibitionsPage } from './components/ExhibitionsPage';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { GsmChartPage } from './components/GsmChartPage';
-import { GsmChartSection } from './components/GsmChartSection';
 import { HeroSection } from './components/HeroSection';
 import { IndustriesPage } from './components/IndustriesPage';
 import { Navbar, RoutePath } from './components/Navbar';
@@ -439,12 +438,6 @@ export default function App() {
               selectedGradeId={selectedGradeId}
               onSelectGrade={setSelectedGradeId}
               onRequestSampleQuote={handleRequestSampleQuote}
-            />
-
-            <GsmChartSection
-              surface="white"
-              initialGradeId={selectedGradeId}
-              onRequestQuote={openQuoteModal}
             />
 
             <CapabilitiesAndIndustries

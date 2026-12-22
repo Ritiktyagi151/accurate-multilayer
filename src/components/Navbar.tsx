@@ -5,14 +5,17 @@ import {
   Factory,
   FileSpreadsheet,
   Layers,
+  Mail,
+  MapPin,
   Menu,
+  Phone,
   Search,
   Sparkles,
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LANGUAGE_OPTIONS, useLanguage } from '../context/LanguageContext';
-import { BOARD_GRADES, INDUSTRY_SECTORS } from '../data/companyData';
+import { BOARD_GRADES, COMPANY_INFO, INDUSTRY_SECTORS } from '../data/companyData';
 import { COUNTRIES } from '../data/countries';
 import {
   getSearchResults,
@@ -332,57 +335,116 @@ export function Navbar({
       }`}
     >
       <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 h-[80px] lg:h-[98px] flex items-center gap-2 sm:gap-4 lg:gap-8">
-        {/* Zone 1: Full-Height Standalone Official Brand Logo */}
+        {/* Zone 1: Full-Height Standalone Official Transparent PNG Brand Logo */}
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className={`inline-flex items-center shrink-0 rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1] ${
-            isTransparent ? 'bg-white/95 px-2.5 py-1 shadow-md' : 'py-1'
-          }`}
+          className="inline-flex items-center shrink-0 rounded-xl py-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1]"
           aria-label="Accurate Multilayer Papers LLP Home"
         >
-          <BrandLogo />
+          <BrandLogo inverted={isTransparent} />
         </a>
 
         {/* Two-Tier Right Navigation Stack (38px Top Bar + 60px Main Nav = 98px Balanced Height) */}
         <div className="flex-1 min-w-0 h-full flex flex-col justify-center lg:justify-between">
-          {/* Tier 1: Top Utility Bar — Exhibitions & Events, Blog, Careers + Country Flag & Search */}
+          {/* Tier 1: Top Utility Bar — Left: Contact Details | Right: Exhibitions, Blog, Careers, Country Flag & Search */}
           <div
             className={`hidden lg:flex h-[38px] items-center justify-between gap-4 border-b transition-colors duration-200 ${
               isTransparent ? 'border-white/18' : 'border-[#E6E2D8]'
             }`}
           >
-            <nav
-              className={`flex items-center gap-6 text-[12.5px] font-medium ${
-                isTransparent ? 'text-white/90' : 'text-[#4A524D]'
+            {/* Left Quick Company Details (Phone, Sales Email, Plant Location) */}
+            <div
+              className={`flex items-center gap-4 min-w-0 text-[12px] font-medium ${
+                isTransparent ? 'text-white/85' : 'text-[#4A524D]'
               }`}
-              aria-label="Company & Media Navigation"
             >
-              {TOP_NAV_ITEMS.map((item) => {
-                const active = isActive(item.path);
-                return (
+              <a
+                href={`tel:${COMPANY_INFO.phones[0].replace(/[^+\d]/g, '')}`}
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+                  isTransparent ? 'hover:text-white' : 'hover:text-[#076AB1]'
+                } ${inlineSearchOpen ? 'hidden xl:inline-flex' : 'inline-flex'}`}
+              >
+                <Phone
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    isTransparent ? 'text-[#4ADE80]' : 'text-[#15803D]'
+                  }`}
+                />
+                <span className="font-mono text-[11.5px] tabular-nums">
+                  {COMPANY_INFO.phones[0]}
+                </span>
+              </a>
+
+              {!inlineSearchOpen && (
+                <>
                   <a
-                    key={item.path}
-                    href={item.path}
-                    onClick={(e) => handleLinkClick(e, item.path)}
-                    aria-current={active ? 'page' : undefined}
-                    className={`whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#076AB1] rounded-xs ${
-                      active
-                        ? isTransparent
-                          ? 'text-[#4ADE80] font-semibold'
-                          : 'text-[#076AB1] font-semibold'
-                        : isTransparent
-                          ? 'hover:text-white'
-                          : 'hover:text-[#076AB1]'
+                    href={`mailto:${COMPANY_INFO.emails[1]}`}
+                    className={`hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+                      isTransparent ? 'hover:text-white' : 'hover:text-[#076AB1]'
                     }`}
                   >
-                    {t.nav[item.key]}
+                    <Mail
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isTransparent ? 'text-[#4ADE80]' : 'text-[#076AB1]'
+                      }`}
+                    />
+                    <span>{COMPANY_INFO.emails[1]}</span>
                   </a>
-                );
-              })}
-            </nav>
 
-            <div className="flex items-center gap-2 shrink-0">
+                  <span
+                    className={`hidden 2xl:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                      isTransparent ? 'text-white/75' : 'text-[#5B635E]'
+                    }`}
+                  >
+                    <MapPin
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isTransparent ? 'text-[#4ADE80]' : 'text-[#15803D]'
+                      }`}
+                    />
+                    <span>Greater Noida, India · FSC™</span>
+                  </span>
+                </>
+              )}
+            </div>
+
+            {/* Right Utility Links + Divider + Country Selector & Search */}
+            <div className="flex items-center gap-4 xl:gap-5 shrink-0">
+              <nav
+                className={`flex items-center gap-5 xl:gap-6 text-[12.5px] font-medium ${
+                  isTransparent ? 'text-white/90' : 'text-[#4A524D]'
+                }`}
+                aria-label="Company & Media Navigation"
+              >
+                {TOP_NAV_ITEMS.map((item) => {
+                  const active = isActive(item.path);
+                  return (
+                    <a
+                      key={item.path}
+                      href={item.path}
+                      onClick={(e) => handleLinkClick(e, item.path)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#076AB1] rounded-xs ${
+                        active
+                          ? isTransparent
+                            ? 'text-[#4ADE80] font-semibold'
+                            : 'text-[#076AB1] font-semibold'
+                          : isTransparent
+                            ? 'hover:text-white'
+                            : 'hover:text-[#076AB1]'
+                      }`}
+                    >
+                      {t.nav[item.key]}
+                    </a>
+                  );
+                })}
+              </nav>
+
+              <span
+                className={`h-3.5 w-px shrink-0 ${isTransparent ? 'bg-white/25' : 'bg-[#D8D3C8]'}`}
+                aria-hidden="true"
+              />
+
+              <div className="flex items-center gap-2 shrink-0">
               {/* Desktop Country & Language Selector with Flags */}
               <div ref={langMenuRef} className="relative">
                 <button
@@ -714,6 +776,7 @@ export function Navbar({
                   </div>
                 )}
               </div>
+            </div>
             </div>
           </div>
 
@@ -1521,6 +1584,28 @@ export function Navbar({
                 </div>
               </div>
             )}
+          </div>
+
+          {/* Mobile Quick Company Details */}
+          <div className="pt-2.5 mt-2 border-t border-[#E2DFD7] space-y-2 text-xs text-[#3F4541]">
+            <a
+              href={`tel:${COMPANY_INFO.phones[0].replace(/[^+\d]/g, '')}`}
+              className="flex items-center gap-2 px-2 py-1 hover:text-[#076AB1]"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
+              <span className="font-mono font-medium">{COMPANY_INFO.phones[0]}</span>
+            </a>
+            <a
+              href={`mailto:${COMPANY_INFO.emails[1]}`}
+              className="flex items-center gap-2 px-2 py-1 hover:text-[#076AB1]"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
+              <span className="truncate">{COMPANY_INFO.emails[1]}</span>
+            </a>
+            <div className="flex items-center gap-2 px-2 py-1 text-[#5B635E]">
+              <MapPin className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
+              <span>Greater Noida, India · FSC™ C145729</span>
+            </div>
           </div>
 
           <button

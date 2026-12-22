@@ -85,7 +85,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
               aria-label="Accurate Multilayer Papers LLP Home"
               className="inline-block"
             >
-              <BrandLogo inverted />
+              <BrandLogo inverted size="footer" />
             </a>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               North India’s pioneer manufacturer of 100% recycled multilayer rigid kappa boards,

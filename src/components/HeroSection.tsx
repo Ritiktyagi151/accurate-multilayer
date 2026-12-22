@@ -176,9 +176,9 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
                   isActive && !paused ? 'hero-zoom-active' : ''
                 }`}
               />
-              {/* Measured editorial scrim for crisp WCAG contrast */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#07100B]/92 via-[#07100B]/62 to-[#07100B]/15" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07100B]/90 via-transparent to-[#07100B]/30" />
+              {/* Lighter editorial scrim so hero photography shines clearly */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#07100B]/58 via-[#07100B]/30 to-[#07100B]/5" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07100B]/55 via-transparent to-[#07100B]/18" />
             </div>
           );
         })}
@@ -253,7 +253,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
                       />
                       <div
                         className={`absolute inset-0 ${
-                          active ? 'bg-black/35' : 'bg-black/55 group-hover:bg-black/35'
+                          active ? 'bg-black/15' : 'bg-black/32 group-hover:bg-black/15'
                         }`}
                       />
                       <span className="absolute inset-x-2.5 bottom-2 text-[11px] sm:text-xs font-semibold text-white truncate">
@@ -316,7 +316,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
                     referrerPolicy="no-referrer"
                     className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/45 to-black/10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/62 via-black/22 to-transparent" />
                   <div className="relative z-10 p-4 w-full">
                     <div className="text-sm font-semibold text-white leading-snug flex items-center justify-between gap-2">
                       <span>{banner.title}</span>
