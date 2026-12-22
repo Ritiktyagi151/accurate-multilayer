@@ -150,7 +150,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
     <section id="top" className="bg-[#0B1510]">
       {/* Full-Bleed Cinematic Hero Banner Slider */}
       <div
-        className="relative w-full h-[720px] sm:h-[590px] lg:h-[600px] xl:h-[640px] overflow-hidden flex flex-col justify-between"
+        className="relative w-full h-[800px] sm:h-[660px] lg:h-[700px] xl:h-[720px] overflow-hidden flex flex-col justify-between"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -184,7 +184,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
         })}
 
         {/* Main Hero Copy Container */}
-        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-9 lg:pt-10 pb-5 flex-1 flex flex-col justify-start">
+        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-[118px] sm:pt-[124px] lg:pt-[138px] pb-5 flex-1 flex flex-col justify-start">
           <div className="max-w-2xl">
             <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-2.5">
               {currentCopy.eyebrow}

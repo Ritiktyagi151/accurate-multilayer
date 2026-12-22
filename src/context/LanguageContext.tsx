@@ -26,6 +26,9 @@ interface TranslationBundle {
     capabilities: string;
     gsmChart: string;
     contact: string;
+    exhibitions: string;
+    blog: string;
+    careers: string;
     search: string;
     searchMobile: string;
     requestQuote: string;
@@ -111,6 +114,9 @@ const EN: TranslationBundle = {
     capabilities: 'Capabilities',
     gsmChart: 'GSM Chart',
     contact: 'Contact',
+    exhibitions: 'Exhibitions & Events',
+    blog: 'Blog',
+    careers: 'Careers',
     search: 'Search',
     searchMobile: 'Search Products & GSM',
     requestQuote: 'Request Quote',
@@ -235,6 +241,9 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       capabilities: 'क्षमताएं',
       gsmChart: 'GSM चार्ट',
       contact: 'संपर्क करें',
+      exhibitions: 'प्रदर्शनी और इवेंट्स',
+      blog: 'ब्लॉग',
+      careers: 'करियर',
       search: 'खोजें',
       searchMobile: 'प्रोडक्ट्स और GSM खोजें',
       requestQuote: 'कोटेशन लें',

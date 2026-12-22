@@ -33,7 +33,7 @@ export function ContactPage({
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 sm:pt-36 sm:pb-16">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-300">
               <a

@@ -1,8 +1,25 @@
-import { ArrowRight, Check, ChevronDown, ChevronRight, Menu, Search, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Factory,
+  FileSpreadsheet,
+  Layers,
+  Menu,
+  Search,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LANGUAGE_OPTIONS, useLanguage } from '../context/LanguageContext';
 import { BOARD_GRADES, INDUSTRY_SECTORS } from '../data/companyData';
 import { COUNTRIES } from '../data/countries';
+import {
+  getSearchResults,
+  QUICK_SEARCHES,
+  SearchResult,
+  SearchResultGroup,
+} from '../data/searchIndex';
 import { BrandLogo } from './BrandLogo';
 import { CountryFlag } from './CountryFlag';
 
@@ -14,6 +31,9 @@ export type RoutePath =
   | `/industries#${string}`
   | '/capabilities'
   | '/gsm-chart'
+  | '/exhibitions'
+  | '/blog'
+  | '/careers'
   | '/about'
   | '/contact';
 
@@ -24,8 +44,24 @@ interface NavbarProps {
   currentPath: string;
   onNavigate: (path: RoutePath) => void;
   onOpenQuoteModal: () => void;
-  onOpenSearch: () => void;
+  searchFocusSignal?: number;
 }
+
+function SearchGroupIcon({ group }: { group: SearchResultGroup }) {
+  if (group === 'Products') return <Layers className="w-3.5 h-3.5 text-[#15803D]" />;
+  if (group === 'Industries') return <Factory className="w-3.5 h-3.5 text-[#15803D]" />;
+  if (group === 'Applications') return <Sparkles className="w-3.5 h-3.5 text-[#15803D]" />;
+  return <FileSpreadsheet className="w-3.5 h-3.5 text-[#15803D]" />;
+}
+
+const TOP_NAV_ITEMS: {
+  key: 'exhibitions' | 'blog' | 'careers';
+  path: RoutePath;
+}[] = [
+  { key: 'exhibitions', path: '/exhibitions' },
+  { key: 'blog', path: '/blog' },
+  { key: 'careers', path: '/careers' },
+];
 
 const NAV_ITEMS: {
   key: 'home' | 'about' | 'products' | 'industries' | 'capabilities' | 'gsmChart' | 'contact';
@@ -68,7 +104,12 @@ const DROPDOWN_LABELS: Record<string, string> = {
   'both-black': 'Both Side Black',
 };
 
-export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch }: NavbarProps) {
+export function Navbar({
+  currentPath,
+  onNavigate,
+  onOpenQuoteModal,
+  searchFocusSignal = 0,
+}: NavbarProps) {
   const { language, setLanguage, country, setCountry, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
@@ -78,9 +119,33 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
   const [countryQuery, setCountryQuery] = useState('');
   const [openMenu, setOpenMenu] = useState<OpenMenuType>(null);
   const [activeCategory, setActiveCategory] = useState<MainProductCategory>('accurate-board');
+  const [scrolled, setScrolled] = useState(false);
+  const [inlineSearchOpen, setInlineSearchOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeSearchIndex, setActiveSearchIndex] = useState(0);
   const closeTimerRef = useRef<number | null>(null);
   const langMenuRef = useRef<HTMLDivElement | null>(null);
   const countrySearchRef = useRef<HTMLInputElement | null>(null);
+  const inlineSearchWrapRef = useRef<HTMLDivElement | null>(null);
+  const inlineSearchInputRef = useRef<HTMLInputElement | null>(null);
+  const mobileSearchWrapRef = useRef<HTMLDivElement | null>(null);
+  const mobileSearchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const isDarkHeroRoute =
+    currentPath === '/' ||
+    currentPath === '/industries' ||
+    currentPath === '/capabilities' ||
+    currentPath === '/contact' ||
+    currentPath === '/gsm-chart' ||
+    currentPath === '/exhibitions' ||
+    currentPath === '/blog' ||
+    currentPath === '/careers';
+
+  // Keep navbar transparency intact even when hovering Products / Industries dropdowns
+  const isTransparent = isDarkHeroRoute && !scrolled && !mobileOpen && !mobileSearchOpen;
+
+  const searchResults = useMemo(() => getSearchResults(searchQuery, 8), [searchQuery]);
 
   const filteredCountries = useMemo(() => {
     const q = countryQuery.trim().toLowerCase();
@@ -139,12 +204,21 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
       if (e.key === 'Escape') {
         setOpenMenu(null);
         setLangMenuOpen(false);
+        setInlineSearchOpen(false);
+        setMobileSearchOpen(false);
         setMobileOpen(false);
       }
     };
     const onPointerDown = (e: MouseEvent) => {
-      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (langMenuRef.current && !langMenuRef.current.contains(target)) {
         setLangMenuOpen(false);
+      }
+      if (inlineSearchWrapRef.current && !inlineSearchWrapRef.current.contains(target)) {
+        setInlineSearchOpen(false);
+      }
+      if (mobileSearchWrapRef.current && !mobileSearchWrapRef.current.contains(target)) {
+        setMobileSearchOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -159,6 +233,15 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
   }, []);
 
   useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     if (!langMenuOpen) {
       setCountryQuery('');
       return;
@@ -166,6 +249,70 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
     const timer = window.setTimeout(() => countrySearchRef.current?.focus(), 20);
     return () => window.clearTimeout(timer);
   }, [langMenuOpen]);
+
+  useEffect(() => {
+    setActiveSearchIndex(0);
+  }, [searchQuery]);
+
+  useEffect(() => {
+    if (!inlineSearchOpen) return;
+    const timer = window.setTimeout(() => inlineSearchInputRef.current?.focus(), 20);
+    return () => window.clearTimeout(timer);
+  }, [inlineSearchOpen]);
+
+  useEffect(() => {
+    if (!mobileSearchOpen) return;
+    const timer = window.setTimeout(() => mobileSearchInputRef.current?.focus(), 20);
+    return () => window.clearTimeout(timer);
+  }, [mobileSearchOpen]);
+
+  useEffect(() => {
+    if (searchFocusSignal === 0) return;
+    setOpenMenu(null);
+    setLangMenuOpen(false);
+    if (window.innerWidth >= 1024) {
+      setInlineSearchOpen(true);
+    } else {
+      setMobileOpen(false);
+      setMobileSearchOpen(true);
+    }
+  }, [searchFocusSignal]);
+
+  const handleSelectSearchResult = (result: SearchResult) => {
+    setInlineSearchOpen(false);
+    setMobileSearchOpen(false);
+    setMobileOpen(false);
+    setSearchQuery('');
+    setActiveSearchIndex(0);
+    onNavigate(result.path as RoutePath);
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      setInlineSearchOpen(false);
+      setMobileSearchOpen(false);
+      return;
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveSearchIndex((prev) =>
+        searchResults.length > 0 ? (prev + 1) % searchResults.length : 0,
+      );
+      return;
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveSearchIndex((prev) =>
+        searchResults.length > 0 ? (prev - 1 + searchResults.length) % searchResults.length : 0,
+      );
+      return;
+    }
+    if (e.key === 'Enter' && searchResults[activeSearchIndex]) {
+      e.preventDefault();
+      handleSelectSearchResult(searchResults[activeSearchIndex]);
+    }
+  };
 
   const handleLinkClick = (e: React.MouseEvent, path: RoutePath) => {
     e.preventDefault();
@@ -177,23 +324,408 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F7F6F2]/96 border-b border-[#E2DFD7]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[76px] sm:h-[82px] flex items-center justify-between gap-8">
-        {/* Zone 1: Standalone Official Brand Logo */}
+    <header
+      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+        isTransparent
+          ? 'bg-gradient-to-b from-[#07100B]/70 via-[#07100B]/28 to-transparent border-b border-transparent'
+          : 'bg-white/88 backdrop-blur-md border-b border-[#E2DFD7]/85 shadow-sm'
+      }`}
+    >
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[80px] lg:h-[98px] flex items-center gap-4 lg:gap-8">
+        {/* Zone 1: Full-Height Standalone Official Brand Logo */}
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="inline-flex items-center py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-md"
+          className={`inline-flex items-center shrink-0 rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1] ${
+            isTransparent ? 'bg-white/95 px-2.5 py-1 shadow-md' : 'py-1'
+          }`}
           aria-label="Accurate Multilayer Papers LLP Home"
         >
           <BrandLogo />
         </a>
 
-        {/* Zone 2: Single-line SEO Anchor Navigation Links with Products & Industries Hover Dropdowns */}
-        <nav
-          className="hidden lg:flex items-center gap-3.5 xl:gap-6 text-sm font-medium text-[#3F4541]"
-          aria-label="Primary Navigation"
-        >
+        {/* Two-Tier Right Navigation Stack (38px Top Bar + 60px Main Nav = 98px Balanced Height) */}
+        <div className="flex-1 min-w-0 h-full flex flex-col justify-center lg:justify-between">
+          {/* Tier 1: Top Utility Bar — Exhibitions & Events, Blog, Careers + Country Flag & Search */}
+          <div
+            className={`hidden lg:flex h-[38px] items-center justify-between gap-4 border-b transition-colors duration-200 ${
+              isTransparent ? 'border-white/18' : 'border-[#E6E2D8]'
+            }`}
+          >
+            <nav
+              className={`flex items-center gap-6 text-[12.5px] font-medium ${
+                isTransparent ? 'text-white/90' : 'text-[#4A524D]'
+              }`}
+              aria-label="Company & Media Navigation"
+            >
+              {TOP_NAV_ITEMS.map((item) => {
+                const active = isActive(item.path);
+                return (
+                  <a
+                    key={item.path}
+                    href={item.path}
+                    onClick={(e) => handleLinkClick(e, item.path)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#076AB1] rounded-xs ${
+                      active
+                        ? isTransparent
+                          ? 'text-[#4ADE80] font-semibold'
+                          : 'text-[#076AB1] font-semibold'
+                        : isTransparent
+                          ? 'hover:text-white'
+                          : 'hover:text-[#076AB1]'
+                    }`}
+                  >
+                    {t.nav[item.key]}
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center gap-2 shrink-0">
+              {/* Desktop Country & Language Selector with Flags */}
+              <div ref={langMenuRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setLangMenuOpen((open) => !open)}
+                  aria-haspopup="listbox"
+                  aria-expanded={langMenuOpen}
+                  aria-label={`${t.nav.selectCountry}: ${country.name}`}
+                  title={`${country.name} (${country.code.toUpperCase()})`}
+                  className={`inline-flex items-center gap-1.5 h-[26px] px-2.5 text-[11.5px] font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1] ${
+                    isTransparent
+                      ? 'text-white bg-white/14 hover:bg-white/24 border-white/28'
+                      : 'text-[#0F291E] bg-[#F7F6F2] hover:border-[#076AB1] border-[#DCD8CE]'
+                  }`}
+                >
+                  <CountryFlag
+                    code={country.code}
+                    emoji={country.emoji}
+                    alt={country.name}
+                    className="w-[16px] h-[12px]"
+                  />
+                  <span className="uppercase tracking-wide">{country.code}</span>
+                  <ChevronDown
+                    className={`w-2.5 h-2.5 transition-transform duration-150 ${
+                      isTransparent ? 'text-white/80' : 'text-[#5B635E]'
+                    } ${langMenuOpen ? 'rotate-180' : ''}`}
+                  />
+                </button>
+
+                {langMenuOpen && (
+                  <div
+                    role="dialog"
+                    aria-label={t.nav.selectCountry}
+                    className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white rounded-xl border border-[#DCD8CE] shadow-2xl shadow-[#0F291E]/14 overflow-hidden z-50"
+                  >
+                    <div className="p-2.5 bg-[#FAF9F6] border-b border-[#ECE8DF]">
+                      <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#5B635E]">
+                          {t.nav.language}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0F291E]">
+                          <CountryFlag
+                            code={country.code}
+                            emoji={country.emoji}
+                            className="w-4 h-3"
+                          />
+                          <span className="truncate max-w-[140px]">{country.name}</span>
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {LANGUAGE_OPTIONS.map((opt) => {
+                          const isLangActive = language === opt.code;
+                          return (
+                            <button
+                              key={opt.code}
+                              type="button"
+                              onClick={() => setLanguage(opt.code)}
+                              className={`py-1.5 px-2.5 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
+                                isLangActive
+                                  ? 'bg-[#076AB1] text-white border-[#076AB1]'
+                                  : 'bg-white text-[#3F4541] border-[#DCD8CE] hover:border-[#076AB1]'
+                              }`}
+                            >
+                              {opt.nativeLabel}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="p-2 border-b border-[#ECE8DF]">
+                      <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#F7F6F2] border border-[#E2DFD7] focus-within:border-[#076AB1]">
+                        <Search className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
+                        <input
+                          ref={countrySearchRef}
+                          type="search"
+                          value={countryQuery}
+                          onChange={(e) => setCountryQuery(e.target.value)}
+                          placeholder={t.nav.searchCountry}
+                          className="w-full text-xs text-[#0F291E] placeholder:text-[#7C857F] bg-transparent focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="max-h-72 overflow-y-auto py-1.5">
+                      {filteredCountries.length === 0 ? (
+                        <div className="px-4 py-6 text-center text-xs text-[#5B635E]">
+                          {t.nav.noCountryFound}
+                        </div>
+                      ) : (
+                        <>
+                          {popularCountries.length > 0 && (
+                            <div className="pb-1.5 mb-1.5 border-b border-[#F0EDE6]">
+                              <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[#646D67]">
+                                {t.nav.popularCountries}
+                              </div>
+                              {popularCountries.map((c) => {
+                                const isSelected = c.code === country.code;
+                                return (
+                                  <button
+                                    key={`pop-${c.code}`}
+                                    type="button"
+                                    onClick={() => {
+                                      setCountry(c.code);
+                                      setLangMenuOpen(false);
+                                    }}
+                                    className={`w-full px-3 py-1.5 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer ${
+                                      isSelected
+                                        ? 'bg-[#EFF6FC] text-[#076AB1] font-semibold'
+                                        : 'text-[#1A1D1B] hover:bg-[#F7F6F2]'
+                                    }`}
+                                  >
+                                    <CountryFlag code={c.code} emoji={c.emoji} />
+                                    <span className="flex-1 truncate">{c.name}</span>
+                                    <span className="text-[10px] text-[#646D67] truncate max-w-[85px]">
+                                      {c.languageLabel}
+                                    </span>
+                                    {isSelected && (
+                                      <Check className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
+                                    )}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+
+                          {!countryQuery.trim() && (
+                            <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[#646D67]">
+                              {t.nav.allCountries} ({otherCountries.length})
+                            </div>
+                          )}
+                          {otherCountries.map((c) => {
+                            const isSelected = c.code === country.code;
+                            return (
+                              <button
+                                key={c.code}
+                                type="button"
+                                onClick={() => {
+                                  setCountry(c.code);
+                                  setLangMenuOpen(false);
+                                }}
+                                className={`w-full px-3 py-1.5 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-[#EFF6FC] text-[#076AB1] font-semibold'
+                                    : 'text-[#1A1D1B] hover:bg-[#F7F6F2]'
+                                }`}
+                              >
+                                <CountryFlag code={c.code} emoji={c.emoji} />
+                                <span className="flex-1 truncate">{c.name}</span>
+                                <span className="text-[10px] text-[#646D67] truncate max-w-[85px]">
+                                  {c.languageLabel}
+                                </span>
+                                {isSelected && (
+                                  <Check className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Inline Expandable Desktop Search (no modal popup) */}
+              <div ref={inlineSearchWrapRef} className="relative">
+                {!inlineSearchOpen ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLangMenuOpen(false);
+                      setOpenMenu(null);
+                      setInlineSearchOpen(true);
+                    }}
+                    className={`inline-flex items-center gap-1.5 h-[26px] px-2.5 text-[11.5px] font-medium border rounded-md transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1] ${
+                      isTransparent
+                        ? 'text-white bg-white/14 hover:bg-white/24 border-white/28'
+                        : 'text-[#3F4541] bg-[#F7F6F2] hover:border-[#076AB1] hover:text-[#076AB1] border-[#DCD8CE]'
+                    }`}
+                    aria-label={t.nav.search}
+                    aria-expanded={false}
+                    title="Search (Ctrl+K)"
+                  >
+                    <Search
+                      className={`w-3.5 h-3.5 ${isTransparent ? 'text-[#4ADE80]' : 'text-[#076AB1]'}`}
+                    />
+                    <span>{t.nav.search}</span>
+                  </button>
+                ) : (
+                  <div
+                    className={`flex items-center gap-1.5 h-[28px] w-[260px] xl:w-[300px] px-2.5 rounded-md border transition-all ${
+                      isTransparent
+                        ? 'bg-[#07130C]/65 backdrop-blur-md border-white/40 focus-within:border-[#4ADE80]'
+                        : 'bg-white border-[#076AB1] ring-2 ring-[#076AB1]/15'
+                    }`}
+                  >
+                    <Search
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isTransparent ? 'text-[#4ADE80]' : 'text-[#076AB1]'
+                      }`}
+                    />
+                    <input
+                      ref={inlineSearchInputRef}
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      onKeyDown={handleSearchKeyDown}
+                      placeholder={t.search.placeholder}
+                      aria-label={t.search.placeholder}
+                      className={`flex-1 min-w-0 text-[12px] bg-transparent focus:outline-none ${
+                        isTransparent
+                          ? 'text-white placeholder:text-white/60'
+                          : 'text-[#0F291E] placeholder:text-[#7C857F]'
+                      }`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (searchQuery) {
+                          setSearchQuery('');
+                          inlineSearchInputRef.current?.focus();
+                        } else {
+                          setInlineSearchOpen(false);
+                        }
+                      }}
+                      aria-label={searchQuery ? 'Clear search' : 'Close search'}
+                      className={`p-0.5 rounded transition-colors cursor-pointer shrink-0 ${
+                        isTransparent
+                          ? 'text-white/75 hover:text-white'
+                          : 'text-[#5B635E] hover:text-[#0F291E]'
+                      }`}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+
+                {/* Live Inline Search Results Dropdown directly beneath input */}
+                {inlineSearchOpen && (
+                  <div
+                    role="listbox"
+                    aria-label="Search suggestions"
+                    className="absolute right-0 top-full mt-2 w-[360px] xl:w-[400px] bg-white rounded-xl border border-[#DCD8CE] shadow-2xl shadow-[#07130C]/20 overflow-hidden z-50"
+                  >
+                    {!searchQuery.trim() && (
+                      <div className="px-3 py-2.5 bg-[#FAF9F6] border-b border-[#EFECE4] flex flex-wrap items-center gap-1.5">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#646D67] mr-0.5">
+                          {t.search.quickLabel}
+                        </span>
+                        {QUICK_SEARCHES.map((term) => (
+                          <button
+                            key={term}
+                            type="button"
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={() => {
+                              setSearchQuery(term);
+                              inlineSearchInputRef.current?.focus();
+                            }}
+                            className="px-2 py-0.5 text-[11px] font-medium text-[#0F291E] bg-white hover:bg-[#EFF6FC] border border-[#DFDBD0] hover:border-[#076AB1] rounded transition-colors cursor-pointer"
+                          >
+                            {term}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="max-h-80 overflow-y-auto p-1.5">
+                      {searchResults.length === 0 ? (
+                        <div className="py-6 px-3 text-center">
+                          <p className="text-xs font-medium text-[#0F291E]">
+                            {t.search.noResults} &ldquo;{searchQuery}&rdquo;
+                          </p>
+                          <p className="text-[11px] text-[#646D67] mt-1">{t.search.tryHint}</p>
+                        </div>
+                      ) : (
+                        <div className="space-y-0.5">
+                          {searchResults.map((item, idx) => {
+                            const activeItem = idx === activeSearchIndex;
+                            return (
+                              <button
+                                key={item.id}
+                                type="button"
+                                role="option"
+                                aria-selected={activeItem}
+                                onMouseEnter={() => setActiveSearchIndex(idx)}
+                                onMouseDown={(e) => e.preventDefault()}
+                                onClick={() => handleSelectSearchResult(item)}
+                                className={`w-full text-left flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition-colors cursor-pointer ${
+                                  activeItem ? 'bg-[#EEF6F0]' : 'hover:bg-[#F7F6F2]'
+                                }`}
+                              >
+                                {item.thumbnail ? (
+                                  <img
+                                    src={item.thumbnail}
+                                    alt=""
+                                    referrerPolicy="no-referrer"
+                                    className="w-9 h-7 rounded object-cover shrink-0 bg-[#EAE7DF] border border-black/10"
+                                  />
+                                ) : (
+                                  <div className="w-9 h-7 rounded bg-[#F2EFE8] flex items-center justify-center shrink-0">
+                                    <SearchGroupIcon group={item.group} />
+                                  </div>
+                                )}
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-xs font-semibold text-[#0F291E] truncate">
+                                      {item.title}
+                                    </span>
+                                    <span className="text-[9px] font-mono uppercase tracking-wider text-[#15803D] shrink-0">
+                                      {item.group}
+                                    </span>
+                                  </div>
+                                  <div className="text-[11px] text-[#5B635E] truncate">
+                                    {item.subtitle}
+                                  </div>
+                                </div>
+                                <ArrowRight
+                                  className={`w-3.5 h-3.5 shrink-0 ${
+                                    activeItem ? 'text-[#15803D]' : 'text-[#9BA39D]'
+                                  }`}
+                                />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Tier 2: Main Navigation Bar (60px desktop / full 80px on mobile) */}
+          <div className="flex items-center justify-end lg:justify-between gap-4 h-[60px]">
+            {/* Primary SEO Navigation Links with Mega Dropdowns */}
+            <nav
+              className={`hidden lg:flex items-center gap-5 xl:gap-7 text-[14.5px] font-medium transition-colors duration-200 ${
+                isTransparent ? 'text-white/95' : 'text-[#3F4541]'
+              }`}
+              aria-label="Primary Navigation"
+            >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.path);
 
@@ -215,209 +747,199 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                     aria-current={active ? 'page' : undefined}
                     className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1] rounded-sm ${
                       active || isOpen
-                        ? 'text-[#0F291E] font-semibold border-[#076AB1]'
-                        : 'border-transparent hover:text-[#076AB1] hover:border-[#076AB1]'
+                        ? isTransparent
+                          ? 'text-white font-semibold border-[#4ADE80]'
+                          : 'text-[#0F291E] font-semibold border-[#076AB1]'
+                        : isTransparent
+                          ? 'border-transparent hover:text-[#4ADE80] hover:border-[#4ADE80]'
+                          : 'border-transparent hover:text-[#076AB1] hover:border-[#076AB1]'
                     }`}
                   >
                     {t.nav[item.key]}
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                        isOpen ? 'rotate-180 text-[#15803D]' : ''
+                        isOpen
+                          ? isTransparent
+                            ? 'rotate-180 text-[#4ADE80]'
+                            : 'rotate-180 text-[#076AB1]'
+                          : ''
                       }`}
                     />
                   </a>
 
-                  {/* 2-Column Cascading Products Mega Dropdown */}
+                  {/* Redesigned Visual Card Gallery Mega-Dropdown for Products */}
                   {isOpen && (
                     <div
                       role="menu"
                       aria-label="Products Categories Menu"
-                      className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[740px] max-w-[calc(100vw-2rem)] z-50"
+                      className="fixed left-1/2 -translate-x-1/2 top-[80px] lg:top-[98px] pt-2 w-[880px] max-w-[calc(100vw-2rem)] z-50"
                     >
-                      <div className="bg-white rounded-2xl border border-[#DCD8CE] shadow-2xl shadow-[#0F291E]/14 overflow-hidden">
-                        <div className="grid grid-cols-12">
-                          {/* Left Rail: Main Categories */}
-                          <div className="col-span-4 bg-[#F6F5F0] border-r border-[#E6E2D8] p-3 flex flex-col justify-between">
-                            <div className="space-y-1.5">
-                              <div className="px-3 pt-1 pb-1.5 text-[11px] font-mono uppercase tracking-wider text-[#646D67]">
-                                Main Categories
-                              </div>
+                      <div className="bg-white/98 backdrop-blur-xl rounded-2xl border border-[#DCD8CE] shadow-2xl shadow-[#07130C]/20 overflow-hidden">
+                        {/* Subtle Brand Gradient Accent Bar */}
+                        <div
+                          className="h-1 bg-gradient-to-r from-[#076AB1] via-[#15803D] to-[#4ADE80]"
+                          aria-hidden="true"
+                        />
 
-                              <button
-                                type="button"
-                                onMouseEnter={() => setActiveCategory('accurate-board')}
-                                onFocus={() => setActiveCategory('accurate-board')}
-                                onClick={() => setActiveCategory('accurate-board')}
-                                className={`w-full text-left px-3 py-3 rounded-xl flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                                  activeCategory === 'accurate-board'
-                                    ? 'bg-white text-[#0F291E] shadow-sm border border-[#DCD8CE]'
-                                    : 'text-[#3F4541] border border-transparent hover:bg-white/60 hover:text-[#0F291E]'
-                                }`}
-                              >
-                                <div className="min-w-0">
-                                  <div className="text-sm font-semibold leading-snug">
-                                    Accurate Board
-                                  </div>
-                                  <div className="text-[11px] text-[#5B635E] mt-0.5">
-                                    7 Sheet Grades · 1.0–3.5 mm
-                                  </div>
-                                </div>
-                                <ChevronRight
-                                  className={`w-4 h-4 shrink-0 transition-colors ${
-                                    activeCategory === 'accurate-board'
-                                      ? 'text-[#15803D]'
-                                      : 'text-[#9AA19C]'
-                                  }`}
-                                />
-                              </button>
-
-                              <button
-                                type="button"
-                                onMouseEnter={() => setActiveCategory('rigid-coaster')}
-                                onFocus={() => setActiveCategory('rigid-coaster')}
-                                onClick={() => setActiveCategory('rigid-coaster')}
-                                className={`w-full text-left px-3 py-3 rounded-xl flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                                  activeCategory === 'rigid-coaster'
-                                    ? 'bg-white text-[#0F291E] shadow-sm border border-[#DCD8CE]'
-                                    : 'text-[#3F4541] border border-transparent hover:bg-white/60 hover:text-[#0F291E]'
-                                }`}
-                              >
-                                <div className="min-w-0">
-                                  <div className="text-sm font-semibold leading-snug">
-                                    Rigid Board Coaster
-                                  </div>
-                                  <div className="text-[11px] text-[#5B635E] mt-0.5">
-                                    Die-Cut · 1.5–3.0 mm
-                                  </div>
-                                </div>
-                                <ChevronRight
-                                  className={`w-4 h-4 shrink-0 transition-colors ${
-                                    activeCategory === 'rigid-coaster'
-                                      ? 'text-[#15803D]'
-                                      : 'text-[#9AA19C]'
-                                  }`}
-                                />
-                              </button>
-                            </div>
-
-                            <div className="mt-4 pt-3 border-t border-[#E4E0D5] px-2">
-                              <a
-                                href="/products"
-                                onClick={(e) => handleLinkClick(e, '/products')}
-                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803D] hover:text-[#0F291E] transition-colors whitespace-nowrap"
-                              >
-                                Compare All 8 Grades
-                                <ArrowRight className="w-3.5 h-3.5" />
-                              </a>
-                            </div>
+                        {/* Top Segmented Tab Bar */}
+                        <div className="px-5 py-3.5 bg-[#FAF9F6] border-b border-[#ECE8DF] flex items-center justify-between gap-4">
+                          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#EAE7DF]">
+                            <button
+                              type="button"
+                              onMouseEnter={() => setActiveCategory('accurate-board')}
+                              onFocus={() => setActiveCategory('accurate-board')}
+                              onClick={() => setActiveCategory('accurate-board')}
+                              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                                activeCategory === 'accurate-board'
+                                  ? 'bg-white text-[#0F291E] shadow-xs'
+                                  : 'text-[#4A524D] hover:text-[#0F291E]'
+                              }`}
+                            >
+                              Accurate Board (7)
+                            </button>
+                            <button
+                              type="button"
+                              onMouseEnter={() => setActiveCategory('rigid-coaster')}
+                              onFocus={() => setActiveCategory('rigid-coaster')}
+                              onClick={() => setActiveCategory('rigid-coaster')}
+                              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                                activeCategory === 'rigid-coaster'
+                                  ? 'bg-white text-[#0F291E] shadow-xs'
+                                  : 'text-[#4A524D] hover:text-[#0F291E]'
+                              }`}
+                            >
+                              Rigid Board Coasters (1)
+                            </button>
                           </div>
 
-                          {/* Right Panel: Sub-Products for Active Main Category */}
-                          <div className="col-span-8 p-4 bg-white">
-                            {activeCategory === 'accurate-board' ? (
-                              <div>
-                                <div className="px-2 pb-2.5 flex items-center justify-between border-b border-[#F0EDE6] mb-2">
-                                  <span className="text-xs font-semibold text-[#0F291E]">
-                                    Accurate Board Series
-                                  </span>
-                                  <span className="text-[11px] font-mono text-[#646D67]">
-                                    31&quot;×41&quot; · 25&quot;×36&quot; · Custom Sizes
-                                  </span>
-                                </div>
+                          <a
+                            href="/products"
+                            onClick={(e) => handleLinkClick(e, '/products')}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#076AB1] hover:text-[#0F291E] transition-colors whitespace-nowrap"
+                          >
+                            {t.nav.compareAllGrades}
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
 
-                                <div className="grid grid-cols-2 gap-1.5">
-                                  {ACCURATE_BOARD_GRADES.map((grade) => {
-                                    const isCurrent = currentPath === `/products/${grade.id}`;
-                                    return (
-                                      <a
-                                        key={grade.id}
-                                        role="menuitem"
-                                        href={`/products/${grade.id}`}
-                                        onClick={(e) => handleLinkClick(e, `/products/${grade.id}`)}
-                                        className={`group flex items-center gap-3 p-2 rounded-xl transition-colors ${
-                                          isCurrent
-                                            ? 'bg-[#EEF6F0] border border-[#15803D]/25'
-                                            : 'border border-transparent hover:bg-[#F6F5F0]'
-                                        }`}
-                                      >
-                                        <img
-                                          src={grade.image}
-                                          alt={grade.imageAlt}
-                                          referrerPolicy="no-referrer"
-                                          className="w-11 h-9 rounded-lg object-cover shrink-0 bg-[#EAE7DF] border border-black/10"
-                                        />
-                                        <div className="min-w-0 flex-1">
-                                          <div className="text-[13px] font-semibold text-[#0F291E] group-hover:text-[#15803D] transition-colors truncate">
-                                            {DROPDOWN_LABELS[grade.id] ?? grade.shortName}
-                                          </div>
-                                          <div className="flex items-center gap-1.5 mt-0.5">
-                                            <span
-                                              className="w-2 h-2 rounded-full border border-black/20 shrink-0"
-                                              style={{ backgroundColor: grade.layers.topColor }}
-                                            />
-                                            <span className="text-[11px] font-mono text-[#5B635E] truncate tabular-nums">
-                                              {grade.thicknessRange}
-                                            </span>
-                                          </div>
-                                        </div>
-                                      </a>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            ) : (
-                              <div className="flex flex-col h-full justify-between">
-                                <div>
-                                  <div className="pb-2.5 flex items-center justify-between border-b border-[#F0EDE6] mb-3">
-                                    <span className="text-xs font-semibold text-[#0F291E]">
-                                      Rigid Board Coaster
-                                    </span>
-                                    <span className="text-[11px] font-mono text-[#646D67]">
-                                      {COASTER_GRADE.thicknessRange} · High Absorbency
-                                    </span>
-                                  </div>
-
+                        {/* Visual Card Grid Body */}
+                        <div className="p-5 bg-white">
+                          {activeCategory === 'accurate-board' ? (
+                            <div className="grid grid-cols-4 gap-3.5">
+                              {ACCURATE_BOARD_GRADES.map((grade) => {
+                                const isCurrent = currentPath === `/products/${grade.id}`;
+                                return (
                                   <a
+                                    key={grade.id}
                                     role="menuitem"
-                                    href={`/products/${COASTER_GRADE.id}`}
-                                    onClick={(e) =>
-                                      handleLinkClick(e, `/products/${COASTER_GRADE.id}`)
-                                    }
-                                    className="group block rounded-xl overflow-hidden border border-[#E6E2D8] hover:border-[#15803D] transition-colors"
+                                    href={`/products/${grade.id}`}
+                                    onClick={(e) => handleLinkClick(e, `/products/${grade.id}`)}
+                                    className={`group flex flex-col rounded-xl overflow-hidden border transition-all duration-200 ${
+                                      isCurrent
+                                        ? 'border-[#076AB1] bg-[#EFF6FC]/60 ring-1 ring-[#076AB1]/25'
+                                        : 'border-[#E6E2D8] bg-[#FAF9F6] hover:bg-white hover:border-[#076AB1] hover:shadow-md'
+                                    }`}
                                   >
-                                    <div className="aspect-[16/7] bg-[#EAE7DF] overflow-hidden">
+                                    <div className="relative aspect-[16/10] bg-[#EAE7DF] overflow-hidden">
                                       <img
-                                        src={COASTER_GRADE.image}
-                                        alt={COASTER_GRADE.imageAlt}
+                                        src={grade.image}
+                                        alt={grade.imageAlt}
                                         referrerPolicy="no-referrer"
-                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                       />
-                                    </div>
-                                    <div className="p-3.5 bg-[#FAF9F6]">
-                                      <div className="flex items-center justify-between gap-2">
-                                        <span className="text-sm font-semibold text-[#0F291E] group-hover:text-[#15803D] transition-colors">
-                                          {COASTER_GRADE.name}
-                                        </span>
-                                        <ArrowRight className="w-4 h-4 text-[#15803D] shrink-0 transition-transform group-hover:translate-x-1" />
+                                      <div className="absolute top-2 right-2 flex items-center -space-x-1 bg-white/90 rounded-full px-1.5 py-1 shadow-xs">
+                                        <span
+                                          className="w-2.5 h-2.5 rounded-full border border-black/20"
+                                          style={{ backgroundColor: grade.layers.topColor }}
+                                        />
+                                        <span
+                                          className="w-2.5 h-2.5 rounded-full border border-black/20"
+                                          style={{ backgroundColor: grade.layers.coreColor }}
+                                        />
+                                        <span
+                                          className="w-2.5 h-2.5 rounded-full border border-black/20"
+                                          style={{ backgroundColor: grade.layers.bottomColor }}
+                                        />
                                       </div>
-                                      <p className="mt-1 text-xs text-[#4A524D] leading-relaxed">
-                                        {COASTER_GRADE.description}
-                                      </p>
-                                      <div className="mt-2.5 text-[11px] font-mono text-[#5B635E]">
-                                        Sizes: {COASTER_GRADE.standardSizes}
+                                    </div>
+                                    <div className="p-2.5 flex-1 flex flex-col justify-between">
+                                      <div className="text-[13px] font-semibold text-[#0F291E] group-hover:text-[#076AB1] transition-colors truncate">
+                                        {DROPDOWN_LABELS[grade.id] ?? grade.shortName}
+                                      </div>
+                                      <div className="mt-1 flex items-center justify-between text-[11px] font-mono text-[#5B635E] tabular-nums">
+                                        <span>{grade.thicknessRange}</span>
+                                        <ArrowRight className="w-3 h-3 text-[#076AB1] opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
                                       </div>
                                     </div>
                                   </a>
+                                );
+                              })}
+
+                              {/* 8th Slot: Quick Full Catalog & GSM Chart Card */}
+                              <a
+                                href="/gsm-chart"
+                                onClick={(e) => handleLinkClick(e, '/gsm-chart')}
+                                className="group flex flex-col justify-between rounded-xl p-4 bg-[#0F291E] text-white border border-[#0F291E] hover:bg-[#076AB1] hover:border-[#076AB1] transition-colors"
+                              >
+                                <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
+                                  <FileSpreadsheet className="w-4 h-4 text-[#4ADE80] group-hover:text-white" />
                                 </div>
+                                <div>
+                                  <div className="text-sm font-semibold leading-snug">
+                                    Official GSM Chart
+                                  </div>
+                                  <div className="text-[11px] text-slate-300 group-hover:text-white/90 mt-1">
+                                    1.0 – 4.0 mm specs & bundle counts
+                                  </div>
+                                  <div className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#4ADE80] group-hover:text-white">
+                                    View Chart <ArrowRight className="w-3 h-3" />
+                                  </div>
+                                </div>
+                              </a>
+                            </div>
+                          ) : (
+                            <a
+                              role="menuitem"
+                              href={`/products/${COASTER_GRADE.id}`}
+                              onClick={(e) => handleLinkClick(e, `/products/${COASTER_GRADE.id}`)}
+                              className="group grid grid-cols-12 gap-6 rounded-xl overflow-hidden border border-[#E6E2D8] bg-[#FAF9F6] hover:border-[#076AB1] hover:bg-white transition-all p-3"
+                            >
+                              <div className="col-span-5 aspect-[16/10] rounded-lg overflow-hidden bg-[#EAE7DF]">
+                                <img
+                                  src={COASTER_GRADE.image}
+                                  alt={COASTER_GRADE.imageAlt}
+                                  referrerPolicy="no-referrer"
+                                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                />
                               </div>
-                            )}
-                          </div>
+                              <div className="col-span-7 flex flex-col justify-center py-2 pr-3">
+                                <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#076AB1] mb-1.5">
+                                  <Sparkles className="w-3.5 h-3.5" />
+                                  Converted Hospitality Product
+                                </div>
+                                <div className="text-lg font-bold text-[#0F291E] group-hover:text-[#076AB1] transition-colors">
+                                  {COASTER_GRADE.name}
+                                </div>
+                                <p className="mt-2 text-xs text-[#4A524D] leading-relaxed">
+                                  {COASTER_GRADE.description}
+                                </p>
+                                <div className="mt-4 flex flex-wrap items-center gap-4 text-[11px] font-mono text-[#5B635E]">
+                                  <span>{COASTER_GRADE.thicknessRange}</span>
+                                  <span>·</span>
+                                  <span>{COASTER_GRADE.standardSizes}</span>
+                                </div>
+                                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803D] group-hover:text-[#076AB1]">
+                                  Explore Coaster Specs <ArrowRight className="w-3.5 h-3.5" />
+                                </span>
+                              </div>
+                            </a>
+                          )}
                         </div>
 
-                        {/* Dropdown Bottom Utility Bar */}
-                        <div className="bg-[#0F291E] px-5 py-3 flex items-center justify-between gap-4">
-                          <span className="text-xs text-slate-200">
-                            Need custom sheet cutting (550×430 to 1600×1400 mm)?
+                        {/* Bottom Utility Bar */}
+                        <div className="bg-[#0B1912] px-5 py-3 flex items-center justify-between gap-4">
+                          <span className="text-xs text-slate-300">
+                            Standard 31&quot;×41&quot; &amp; 25&quot;×36&quot; · Custom cutting 550×430 to 1600×1400 mm
                           </span>
                           <button
                             type="button"
@@ -425,9 +947,10 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                               setOpenMenu(null);
                               onOpenQuoteModal();
                             }}
-                            className="text-xs font-semibold text-[#4ADE80] hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4ADE80] hover:text-white transition-colors whitespace-nowrap cursor-pointer"
                           >
-                            Request Sample Kit →
+                            {t.nav.requestSampleKit}
+                            <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </div>
@@ -455,40 +978,54 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                     aria-current={active ? 'page' : undefined}
                     className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1] rounded-sm ${
                       active || isOpen
-                        ? 'text-[#0F291E] font-semibold border-[#076AB1]'
-                        : 'border-transparent hover:text-[#076AB1] hover:border-[#076AB1]'
+                        ? isTransparent
+                          ? 'text-white font-semibold border-[#4ADE80]'
+                          : 'text-[#0F291E] font-semibold border-[#076AB1]'
+                        : isTransparent
+                          ? 'border-transparent hover:text-[#4ADE80] hover:border-[#4ADE80]'
+                          : 'border-transparent hover:text-[#076AB1] hover:border-[#076AB1]'
                     }`}
                   >
                     {t.nav[item.key]}
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                        isOpen ? 'rotate-180 text-[#15803D]' : ''
+                        isOpen
+                          ? isTransparent
+                            ? 'rotate-180 text-[#4ADE80]'
+                            : 'rotate-180 text-[#076AB1]'
+                          : ''
                       }`}
                     />
                   </a>
 
+                  {/* Redesigned 3-Column Editorial Photo Grid Mega-Dropdown for Industries */}
                   {isOpen && (
                     <div
                       role="menu"
                       aria-label="Industries We Serve Menu"
-                      className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[640px] max-w-[calc(100vw-2rem)] z-50"
+                      className="fixed left-1/2 -translate-x-1/2 top-[80px] lg:top-[98px] pt-2 w-[780px] max-w-[calc(100vw-2rem)] z-50"
                     >
-                      <div className="bg-white rounded-2xl border border-[#DCD8CE] shadow-2xl shadow-[#0F291E]/14 overflow-hidden">
-                        <div className="px-5 py-3 border-b border-[#F0EDE6] flex items-center justify-between bg-[#FAF9F6]">
+                      <div className="bg-white/98 backdrop-blur-xl rounded-2xl border border-[#DCD8CE] shadow-2xl shadow-[#07130C]/20 overflow-hidden">
+                        <div
+                          className="h-1 bg-gradient-to-r from-[#076AB1] via-[#15803D] to-[#4ADE80]"
+                          aria-hidden="true"
+                        />
+
+                        <div className="px-5 py-3.5 border-b border-[#ECE8DF] flex items-center justify-between bg-[#FAF9F6]">
                           <span className="text-xs font-semibold text-[#0F291E]">
-                            Industries We Serve
+                            Industries We Serve · 6 Key Sectors
                           </span>
                           <a
                             href="/industries"
                             onClick={(e) => handleLinkClick(e, '/industries')}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#15803D] hover:text-[#0F291E] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#076AB1] hover:text-[#0F291E] transition-colors"
                           >
-                            Explore All Sectors
+                            {t.nav.exploreAllSectors}
                             <ArrowRight className="w-3.5 h-3.5" />
                           </a>
                         </div>
 
-                        <div className="p-3 grid grid-cols-2 gap-1.5">
+                        <div className="p-4 grid grid-cols-3 gap-3">
                           {INDUSTRY_SECTORS.map((sector) => (
                             <a
                               key={sector.id}
@@ -497,19 +1034,21 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                               onClick={(e) =>
                                 handleLinkClick(e, `/industries#industry-${sector.id}`)
                               }
-                              className="group flex items-center gap-3 p-2.5 rounded-xl border border-transparent hover:bg-[#F6F5F0] transition-colors"
+                              className="group relative aspect-[16/10] rounded-xl overflow-hidden border border-[#E2DFD7] hover:border-[#076AB1] transition-all flex items-end"
                             >
                               <img
                                 src={sector.image}
                                 alt={sector.alt}
                                 referrerPolicy="no-referrer"
-                                className="w-12 h-10 rounded-lg object-cover shrink-0 bg-[#EAE7DF] border border-black/10"
+                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                               />
-                              <div className="min-w-0 flex-1">
-                                <div className="text-[13px] font-semibold text-[#0F291E] group-hover:text-[#15803D] transition-colors truncate">
-                                  {sector.shortLabel}
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#07130C]/92 via-[#07130C]/35 to-transparent" />
+                              <div className="relative z-10 p-3 w-full">
+                                <div className="text-[13px] font-semibold text-white leading-tight flex items-center justify-between gap-1.5">
+                                  <span className="truncate">{sector.shortLabel}</span>
+                                  <ArrowRight className="w-3.5 h-3.5 text-[#4ADE80] shrink-0 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
                                 </div>
-                                <div className="text-[11px] font-mono text-[#5B635E] truncate mt-0.5">
+                                <div className="text-[10px] font-mono text-[#4ADE80] mt-0.5 truncate">
                                   {sector.typicalCaliper}
                                 </div>
                               </div>
@@ -517,8 +1056,8 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                           ))}
                         </div>
 
-                        <div className="bg-[#0F291E] px-5 py-2.5 flex items-center justify-between gap-4">
-                          <span className="text-xs text-slate-200">
+                        <div className="bg-[#0B1912] px-5 py-3 flex items-center justify-between gap-4">
+                          <span className="text-xs text-slate-300">
                             FSC™ C145729 · ISO 9001:2015 · RoHS Compliant
                           </span>
                           <button
@@ -527,9 +1066,10 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                               setOpenMenu(null);
                               onOpenQuoteModal();
                             }}
-                            className="text-xs font-semibold text-[#4ADE80] hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4ADE80] hover:text-white transition-colors whitespace-nowrap cursor-pointer"
                           >
-                            Get Industry Quote →
+                            {t.nav.getIndustryQuote}
+                            <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </div>
@@ -547,8 +1087,12 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                 aria-current={active ? 'page' : undefined}
                 className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1] rounded-sm ${
                   active
-                    ? 'text-[#0F291E] font-semibold border-[#076AB1]'
-                    : 'border-transparent hover:text-[#076AB1] hover:border-[#076AB1]'
+                    ? isTransparent
+                      ? 'text-white font-semibold border-[#4ADE80]'
+                      : 'text-[#0F291E] font-semibold border-[#076AB1]'
+                    : isTransparent
+                      ? 'border-transparent hover:text-[#4ADE80] hover:border-[#4ADE80]'
+                      : 'border-transparent hover:text-[#076AB1] hover:border-[#076AB1]'
                 }`}
               >
                 {t.nav[item.key]}
@@ -557,202 +1101,148 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
           })}
         </nav>
 
-        {/* Zone 3: Language Selector, Search Trigger, Primary Action & Mobile Menu */}
-        <div className="flex items-center gap-2 shrink-0">
-          {/* Desktop & Tablet Country & Language Selector with Flags */}
-          <div ref={langMenuRef} className="relative hidden sm:block">
-            <button
-              type="button"
-              onClick={() => setLangMenuOpen((open) => !open)}
-              aria-haspopup="listbox"
-              aria-expanded={langMenuOpen}
-              aria-label={`${t.nav.selectCountry}: ${country.name}`}
-              title={`${country.name} (${country.code.toUpperCase()})`}
-              className="inline-flex items-center gap-1.5 h-9 px-2 xl:px-2.5 text-xs font-semibold text-[#0F291E] bg-white hover:border-[#076AB1] border border-[#DCD8CE] rounded-lg transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1]"
-            >
-              <CountryFlag
-                code={country.code}
-                emoji={country.emoji}
-                alt={country.name}
-                className="w-[18px] h-[13px]"
-              />
-              <span className="uppercase tracking-wide">{country.code}</span>
-              <ChevronDown
-                className={`w-3 h-3 text-[#5B635E] transition-transform duration-150 ${
-                  langMenuOpen ? 'rotate-180' : ''
+            {/* Right Actions: Request Quote + Mobile Search/Hamburger */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setMobileSearchOpen((prev) => !prev);
+                }}
+                className={`lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1] ${
+                  isTransparent
+                    ? 'text-white bg-white/12 hover:bg-white/22 border-white/25'
+                    : 'text-[#3F4541] bg-white hover:border-[#076AB1] border-[#DCD8CE]'
                 }`}
-              />
-            </button>
-
-            {langMenuOpen && (
-              <div
-                role="dialog"
-                aria-label={t.nav.selectCountry}
-                className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white rounded-xl border border-[#DCD8CE] shadow-2xl shadow-[#0F291E]/14 overflow-hidden z-50"
+                aria-label={t.nav.search}
+                aria-expanded={mobileSearchOpen}
               >
-                {/* Quick Language Toggle (English / Hindi) */}
-                <div className="p-2.5 bg-[#FAF9F6] border-b border-[#ECE8DF]">
-                  <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#5B635E]">
-                      {t.nav.language}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0F291E]">
-                      <CountryFlag
-                        code={country.code}
-                        emoji={country.emoji}
-                        className="w-4 h-3"
-                      />
-                      <span className="truncate max-w-[140px]">{country.name}</span>
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {LANGUAGE_OPTIONS.map((opt) => {
-                      const isLangActive = language === opt.code;
-                      return (
-                        <button
-                          key={opt.code}
-                          type="button"
-                          onClick={() => setLanguage(opt.code)}
-                          className={`py-1.5 px-2.5 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
-                            isLangActive
-                              ? 'bg-[#076AB1] text-white border-[#076AB1]'
-                              : 'bg-white text-[#3F4541] border-[#DCD8CE] hover:border-[#076AB1]'
-                          }`}
-                        >
-                          {opt.nativeLabel}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                {mobileSearchOpen ? (
+                  <X className="w-4 h-4" />
+                ) : (
+                  <Search
+                    className={`w-4 h-4 ${isTransparent ? 'text-[#4ADE80]' : 'text-[#076AB1]'}`}
+                  />
+                )}
+              </button>
 
-                {/* Search Input */}
-                <div className="p-2 border-b border-[#ECE8DF]">
-                  <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#F7F6F2] border border-[#E2DFD7] focus-within:border-[#076AB1]">
-                    <Search className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
-                    <input
-                      ref={countrySearchRef}
-                      type="search"
-                      value={countryQuery}
-                      onChange={(e) => setCountryQuery(e.target.value)}
-                      placeholder={t.nav.searchCountry}
-                      className="w-full text-xs text-[#0F291E] placeholder:text-[#7C857F] bg-transparent focus:outline-none"
-                    />
-                  </div>
-                </div>
+              <button
+                type="button"
+                onClick={onOpenQuoteModal}
+                className={`group cta-motion-btn hidden sm:inline-flex items-center justify-center gap-2 px-5 h-[40px] text-[13.5px] font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#4ADE80] ${
+                  isTransparent
+                    ? 'cta-motion-dark text-[#07130C] bg-[#4ADE80] hover:bg-white'
+                    : 'cta-motion-light text-white bg-gradient-to-r from-[#0F291E] to-[#076AB1] hover:from-[#076AB1] hover:to-[#15803D]'
+                }`}
+              >
+                <span className="relative z-10">{t.nav.requestQuote}</span>
+                <ArrowRight className="relative z-10 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
 
-                {/* Scrollable Countries List with Flags */}
-                <div className="max-h-72 overflow-y-auto py-1.5">
-                  {filteredCountries.length === 0 ? (
-                    <div className="px-4 py-6 text-center text-xs text-[#5B635E]">
-                      {t.nav.noCountryFound}
-                    </div>
-                  ) : (
-                    <>
-                      {popularCountries.length > 0 && (
-                        <div className="pb-1.5 mb-1.5 border-b border-[#F0EDE6]">
-                          <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[#646D67]">
-                            {t.nav.popularCountries}
-                          </div>
-                          {popularCountries.map((c) => {
-                            const isSelected = c.code === country.code;
-                            return (
-                              <button
-                                key={`pop-${c.code}`}
-                                type="button"
-                                onClick={() => {
-                                  setCountry(c.code);
-                                  setLangMenuOpen(false);
-                                }}
-                                className={`w-full px-3 py-1.5 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer ${
-                                  isSelected
-                                    ? 'bg-[#EFF6FC] text-[#076AB1] font-semibold'
-                                    : 'text-[#1A1D1B] hover:bg-[#F7F6F2]'
-                                }`}
-                              >
-                                <CountryFlag code={c.code} emoji={c.emoji} />
-                                <span className="flex-1 truncate">{c.name}</span>
-                                <span className="text-[10px] text-[#646D67] truncate max-w-[85px]">
-                                  {c.languageLabel}
-                                </span>
-                                {isSelected && (
-                                  <Check className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
-                                )}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-
-                      {!countryQuery.trim() && (
-                        <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[#646D67]">
-                          {t.nav.allCountries} ({otherCountries.length})
-                        </div>
-                      )}
-                      {otherCountries.map((c) => {
-                        const isSelected = c.code === country.code;
-                        return (
-                          <button
-                            key={c.code}
-                            type="button"
-                            onClick={() => {
-                              setCountry(c.code);
-                              setLangMenuOpen(false);
-                            }}
-                            className={`w-full px-3 py-1.5 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer ${
-                              isSelected
-                                ? 'bg-[#EFF6FC] text-[#076AB1] font-semibold'
-                                : 'text-[#1A1D1B] hover:bg-[#F7F6F2]'
-                            }`}
-                          >
-                            <CountryFlag code={c.code} emoji={c.emoji} />
-                            <span className="flex-1 truncate">{c.name}</span>
-                            <span className="text-[10px] text-[#646D67] truncate max-w-[85px]">
-                              {c.languageLabel}
-                            </span>
-                            {isSelected && (
-                              <Check className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </>
-                  )}
-                </div>
-              </div>
-            )}
+              <button
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80] ${
+                  isTransparent
+                    ? 'text-white hover:bg-white/15'
+                    : 'text-[#0F291E] hover:bg-[#EAE7DF]'
+                }`}
+                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={mobileOpen}
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
           </div>
-
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            className="inline-flex items-center gap-2 h-9 px-2.5 xl:px-3 text-xs font-medium text-[#3F4541] bg-white hover:border-[#076AB1] hover:text-[#076AB1] border border-[#DCD8CE] rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1]"
-            aria-label={t.nav.search}
-            title="Search (Ctrl+K)"
-          >
-            <Search className="w-4 h-4 text-[#076AB1]" />
-            <span className="hidden xl:inline">{t.nav.search}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenQuoteModal}
-            className="hidden sm:inline-flex items-center justify-center px-3.5 xl:px-4 py-2 text-sm font-semibold text-white bg-[#0F291E] hover:bg-[#15803D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#15803D]"
-          >
-            {t.nav.requestQuote}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#0F291E] hover:bg-[#EAE7DF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
       </div>
+
+      {/* Inline Mobile & Tablet Search Bar attached directly below header */}
+      {mobileSearchOpen && !mobileOpen && (
+        <div
+          ref={mobileSearchWrapRef}
+          className="lg:hidden bg-white border-t border-[#E2DFD7] shadow-xl"
+        >
+          <div className="px-4 py-3 flex items-center gap-2 border-b border-[#ECE8DF]">
+            <Search className="w-4 h-4 text-[#076AB1] shrink-0" />
+            <input
+              ref={mobileSearchInputRef}
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={handleSearchKeyDown}
+              placeholder={t.search.placeholder}
+              aria-label={t.search.placeholder}
+              className="flex-1 min-w-0 text-sm text-[#0F291E] placeholder:text-[#7C857F] bg-transparent focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                if (searchQuery) {
+                  setSearchQuery('');
+                  mobileSearchInputRef.current?.focus();
+                } else {
+                  setMobileSearchOpen(false);
+                }
+              }}
+              aria-label={searchQuery ? 'Clear search' : 'Close search'}
+              className="p-1 text-[#5B635E] hover:text-[#0F291E] cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          {!searchQuery.trim() && (
+            <div className="px-4 py-2 bg-[#FAF9F6] border-b border-[#EFECE4] flex flex-wrap items-center gap-1.5">
+              {QUICK_SEARCHES.map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => setSearchQuery(term)}
+                  className="px-2 py-0.5 text-[11px] font-medium text-[#0F291E] bg-white border border-[#DFDBD0] rounded cursor-pointer"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="max-h-72 overflow-y-auto p-2">
+            {searchResults.length === 0 ? (
+              <p className="py-5 text-center text-xs text-[#5B635E]">
+                {t.search.noResults} &ldquo;{searchQuery}&rdquo;
+              </p>
+            ) : (
+              searchResults.map((item) => (
+                <button
+                  key={`mob-res-${item.id}`}
+                  type="button"
+                  onClick={() => handleSelectSearchResult(item)}
+                  className="w-full text-left flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-[#F7F6F2] cursor-pointer"
+                >
+                  {item.thumbnail ? (
+                    <img
+                      src={item.thumbnail}
+                      alt=""
+                      referrerPolicy="no-referrer"
+                      className="w-9 h-7 rounded object-cover shrink-0 bg-[#EAE7DF]"
+                    />
+                  ) : (
+                    <div className="w-9 h-7 rounded bg-[#F2EFE8] flex items-center justify-center shrink-0">
+                      <SearchGroupIcon group={item.group} />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-semibold text-[#0F291E] truncate">
+                      {item.title}
+                    </div>
+                    <div className="text-[11px] text-[#5B635E] truncate">{item.subtitle}</div>
+                  </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#9BA39D] shrink-0" />
+                </button>
+              ))
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Mobile & Tablet Navigation Drawer */}
       {mobileOpen && (
@@ -921,6 +1411,28 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
             );
           })}
 
+          {/* Mobile Company & Media Links (Exhibitions & Events, Blog, Careers) */}
+          <div className="pt-2 mt-2 border-t border-[#E2DFD7] space-y-1">
+            {TOP_NAV_ITEMS.map((item) => {
+              const active = isActive(item.path);
+              return (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  onClick={(e) => handleLinkClick(e, item.path)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`block px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                    active
+                      ? 'bg-white text-[#076AB1] font-semibold'
+                      : 'text-[#3F4541] hover:bg-[#EAE7DF]'
+                  }`}
+                >
+                  {t.nav[item.key]}
+                </a>
+              );
+            })}
+          </div>
+
           {/* Mobile Country & Language Switcher with Flags */}
           <div className="pt-2.5 mt-2 border-t border-[#E2DFD7] space-y-2">
             <button
@@ -1017,7 +1529,7 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
               setMobileOpen(false);
               setMobileProductsOpen(false);
               setMobileIndustriesOpen(false);
-              onOpenSearch();
+              setMobileSearchOpen(true);
             }}
             className="flex items-center justify-center gap-2 w-full mt-2 px-4 py-2.5 text-sm font-medium text-[#0F291E] bg-white border border-[#DCD8CE] hover:bg-[#EAE7DF] rounded-lg transition-colors cursor-pointer"
           >

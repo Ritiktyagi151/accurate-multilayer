@@ -2,7 +2,6 @@ import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 import { BOARD_GRADES, COMPANY_INFO } from '../data/companyData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { SocialLinks } from './SocialLinks';
 
 interface QuoteContactSectionProps {
   preselectedGradeName?: string;
@@ -138,13 +137,6 @@ export function QuoteContactSection({
                     </a>
                   ))}
                 </div>
-              </div>
-
-              <div className="pt-2">
-                <p className="text-xs font-mono uppercase tracking-[0.12em] text-[#5B635E] mb-3">
-                  Connect on Social
-                </p>
-                <SocialLinks />
               </div>
             </div>
           </div>

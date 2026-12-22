@@ -25,9 +25,9 @@ export function BrandLogo({ inverted = false }: BrandLogoProps) {
       <img
         src="/assets/aistudio/image_72cc4168.png"
         alt="Accurate Multilayer Papers LLP"
-        width={68}
-        height={66}
-        className="h-[60px] sm:h-[66px] w-auto object-contain mix-blend-multiply shrink-0 block"
+        width={78}
+        height={76}
+        className="h-[62px] lg:h-[76px] w-auto object-contain mix-blend-multiply shrink-0 block"
       />
     </span>
   );

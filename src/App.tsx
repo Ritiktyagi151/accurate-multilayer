@@ -6,10 +6,13 @@
 import { useEffect, useState } from 'react';
 import { AboutPage } from './components/AboutPage';
 import { AboutSustainabilitySection } from './components/AboutSustainabilitySection';
+import { BlogPage } from './components/BlogPage';
 import { BoardVisualizer3D } from './components/BoardVisualizer3D';
 import { CapabilitiesAndIndustries } from './components/CapabilitiesAndIndustries';
 import { CapabilitiesPage } from './components/CapabilitiesPage';
+import { CareersPage } from './components/CareersPage';
 import { ContactPage } from './components/ContactPage';
+import { ExhibitionsPage } from './components/ExhibitionsPage';
 import { Footer } from './components/Footer';
 import { GsmChartPage } from './components/GsmChartPage';
 import { GsmChartSection } from './components/GsmChartSection';
@@ -23,7 +26,6 @@ import { QuoteContactSection } from './components/QuoteContactSection';
 import { QuoteModal } from './components/QuoteModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ShowcaseBanners } from './components/ShowcaseBanners';
-import { SiteSearchModal } from './components/SiteSearchModal';
 import { BOARD_GRADES, BUYER_FAQS, COMPANY_INFO } from './data/companyData';
 import { applyRouteSeo } from './utils/seo';
 import { scheduleVisitTracking } from './utils/visitorTracker';
@@ -40,7 +42,7 @@ export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(normalizePath);
   const [selectedGradeId, setSelectedGradeId] = useState<string>(BOARD_GRADES[0].id);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchFocusSignal, setSearchFocusSignal] = useState(0);
   const [quotePreset, setQuotePreset] = useState<{
     gradeName?: string;
     thickness?: number;
@@ -64,12 +66,12 @@ export default function App() {
     return scheduleVisitTracking();
   }, []);
 
-  // Global keyboard shortcut (Ctrl+K / Cmd+K) for instant search
+  // Global keyboard shortcut (Ctrl+K / Cmd+K) focuses the inline navbar search
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setSearchOpen((prev) => !prev);
+        setSearchFocusSignal((prev) => prev + 1);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -227,6 +229,39 @@ export default function App() {
       return;
     }
 
+    if (currentPath === '/exhibitions') {
+      applyRouteSeo({
+        title: 'Exhibitions & Events | Accurate Multilayer Papers LLP',
+        description:
+          'Meet Accurate Multilayer Papers at Paperex, PrintPack India, PackPlus, and private Greater Noida plant briefings.',
+        path: '/exhibitions',
+        ogImage: '/src/assets/images/banner_hero_kappa_showcase_1797837279104.jpg',
+      });
+      return;
+    }
+
+    if (currentPath === '/blog') {
+      applyRouteSeo({
+        title: 'Blog & Packaging Insights | Accurate Multilayer Papers LLP',
+        description:
+          'Technical guides on rigid kappa board thickness, moisture balance, PE food-grade barriers, and FSC-certified recycling.',
+        path: '/blog',
+        ogImage: '/src/assets/images/banner_hero_eco_sustainability_1797837278482.jpg',
+      });
+      return;
+    }
+
+    if (currentPath === '/careers') {
+      applyRouteSeo({
+        title: 'Careers | Accurate Multilayer Papers LLP',
+        description:
+          'Join our automated rigid board manufacturing, quality engineering, logistics, and B2B sales teams in Greater Noida and Delhi NCR.',
+        path: '/careers',
+        ogImage: '/src/assets/images/manufacturing_plant_facility_1797426874296.jpg',
+      });
+      return;
+    }
+
     if (currentPath === '/about') {
       applyRouteSeo({
         title: 'About & Sustainability (Est. 2015) | Accurate Multilayer',
@@ -310,10 +345,23 @@ export default function App() {
         currentPath={currentPath}
         onNavigate={navigate}
         onOpenQuoteModal={() => openQuoteModal()}
-        onOpenSearch={() => setSearchOpen(true)}
+        searchFocusSignal={searchFocusSignal}
       />
 
-      <main className="flex-1">
+      <main
+        className={`flex-1 ${
+          currentPath === '/' ||
+          currentPath === '/industries' ||
+          currentPath === '/capabilities' ||
+          currentPath === '/contact' ||
+          currentPath === '/gsm-chart' ||
+          currentPath === '/exhibitions' ||
+          currentPath === '/blog' ||
+          currentPath === '/careers'
+            ? ''
+            : 'pt-[80px] lg:pt-[98px]'
+        }`}
+      >
         {matchedProduct ? (
           <ProductDetailPage
             grade={matchedProduct}
@@ -345,6 +393,18 @@ export default function App() {
             onOpenProductsDirectory={() => navigate('/products')}
             onRequestQuote={openQuoteModal}
           />
+        ) : currentPath === '/exhibitions' ? (
+          <ExhibitionsPage
+            onBackHome={() => navigate('/')}
+            onRequestQuote={() => openQuoteModal()}
+          />
+        ) : currentPath === '/blog' ? (
+          <BlogPage
+            onBackHome={() => navigate('/')}
+            onNavigateGsm={() => navigate('/gsm-chart')}
+          />
+        ) : currentPath === '/careers' ? (
+          <CareersPage onBackHome={() => navigate('/')} />
         ) : currentPath === '/about' ? (
           <AboutPage
             onBackHome={() => navigate('/')}
@@ -412,12 +472,6 @@ export default function App() {
         onClose={() => setQuoteModalOpen(false)}
         preselectedGradeName={quotePreset.gradeName}
         preselectedThickness={quotePreset.thickness}
-      />
-
-      <SiteSearchModal
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onNavigate={navigate}
       />
     </div>
   );

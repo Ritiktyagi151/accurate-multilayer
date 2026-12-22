@@ -54,7 +54,7 @@ export function IndustriesPage({
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#07130C]/95 via-[#0B1912]/80 to-[#0B1912]/55" />
 
-        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 sm:pt-36 sm:pb-16">
           <button
             type="button"
             onClick={onBackHome}
