@@ -1,3 +1,4 @@
+import { BLOG_POSTS } from './blogData';
 import {
   APPLICATIONS_SHOWCASE,
   BOARD_GRADES,
@@ -170,6 +171,18 @@ function buildSearchIndex(): SearchResult[] {
       keywords: 'careers jobs hiring vacancy apply resume employment greater noida plant sales qa',
     },
   );
+
+  for (const post of BLOG_POSTS) {
+    items.push({
+      id: `blog-${post.id}`,
+      group: 'GSM & Pages',
+      title: post.title,
+      subtitle: `${post.category} · ${post.readTime}`,
+      path: `/blog/${post.id}`,
+      keywords: [post.title, post.category, post.excerpt, post.author].join(' ').toLowerCase(),
+      thumbnail: post.image,
+    });
+  }
 
   for (const faq of BUYER_FAQS) {
     items.push({

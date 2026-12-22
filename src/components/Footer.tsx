@@ -75,7 +75,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
       </div>
 
       {/* Main 4-Column Footer Grid */}
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-5 sm:pt-12 sm:pb-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Column 1: Brand & Overview */}
           <div className="lg:col-span-4 space-y-4">
@@ -91,22 +91,6 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
               North India’s pioneer manufacturer of 100% recycled multilayer rigid kappa boards,
               food-grade PE boards, and die-cut hospitality coasters since {COMPANY_INFO.established}.
             </p>
-            <div className="pt-2 text-xs text-slate-300 font-mono leading-relaxed">
-              FSC Certified · 1,500–2,000 MT/mo · Zero-Pollution Process
-            </div>
-
-            <div className="pt-2 flex flex-wrap gap-4 text-sm">
-              {COMPANY_INFO.phones.map((num) => (
-                <a
-                  key={num}
-                  href={`tel:${num.replace(/[^+\d]/g, '')}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-200 hover:text-[#4ADE80] transition-colors whitespace-nowrap"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#4ADE80]" />
-                  {num}
-                </a>
-              ))}
-            </div>
 
             <div className="pt-3">
               <div className="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400 mb-2.5">
@@ -190,6 +174,16 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
             </div>
 
             <div className="pt-1 space-y-1.5">
+              {COMPANY_INFO.phones.map((num) => (
+                <a
+                  key={num}
+                  href={`tel:${num.replace(/[^+\d]/g, '')}`}
+                  className="flex items-center gap-2 font-mono text-xs text-slate-200 hover:text-[#4ADE80] transition-colors whitespace-nowrap"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
+                  <span>{num}</span>
+                </a>
+              ))}
               {COMPANY_INFO.emails.map((addr) => (
                 <a
                   key={addr}
@@ -205,9 +199,9 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
         </div>
 
         {/* Certifications Strip (RoHS, 100% Recyclable, ISO 9001:2015 & FSC C145729) */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="mt-7 pt-5 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="max-w-md">
-            <h3 className="text-xs font-mono uppercase tracking-[0.12em] text-[#4ADE80] mb-1.5">
+            <h3 className="text-xs font-mono uppercase tracking-[0.12em] text-[#4ADE80] mb-1">
               {t.footer.certifications}
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
@@ -221,7 +215,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
 
       {/* Bottom Legal Strip */}
       <div className="border-t border-white/10 bg-[#050B08]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-20 sm:pb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-20 sm:py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="text-slate-400">
               © {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.

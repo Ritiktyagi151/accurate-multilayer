@@ -1,5 +1,17 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { COUNTRIES, CountryOption, SupportedLang } from '../data/countries';
+import { DICT_AR, DICT_DE, DICT_ES, DICT_FR, DICT_JA, DICT_ZH } from '../i18n/dictGlobal';
+import { DICT_HI } from '../i18n/dictHi';
+import { DICT_HI_EXTRA } from '../i18n/dictHiExtra';
+import { applyDomLanguage, registerLanguageDict } from '../i18n/domTranslator';
+
+registerLanguageDict('hi', { ...DICT_HI, ...DICT_HI_EXTRA });
+registerLanguageDict('es', DICT_ES);
+registerLanguageDict('fr', DICT_FR);
+registerLanguageDict('de', DICT_DE);
+registerLanguageDict('ar', DICT_AR);
+registerLanguageDict('zh', DICT_ZH);
+registerLanguageDict('ja', DICT_JA);
 
 export type Language = SupportedLang;
 
@@ -376,6 +388,13 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       noCountryFound: 'No se encontró ningún país',
       popularCountries: 'Países populares',
       allCountries: 'Todos los países',
+      exhibitions: 'Ferias y Eventos',
+      blog: 'Blog',
+      careers: 'Carreras',
+      compareAllGrades: 'Comparar los 8 grados',
+      exploreAllSectors: 'Explorar todos los sectores',
+      requestSampleKit: 'Solicitar muestras',
+      getIndustryQuote: 'Cotizar para su sector',
     },
     products: {
       ...EN.products,
@@ -417,6 +436,13 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       noCountryFound: 'Aucun pays trouvé',
       popularCountries: 'Pays populaires',
       allCountries: 'Tous les pays',
+      exhibitions: 'Salons & Événements',
+      blog: 'Blog',
+      careers: 'Carrières',
+      compareAllGrades: 'Comparer les 8 grades',
+      exploreAllSectors: 'Explorer tous les secteurs',
+      requestSampleKit: "Demander un kit d'échantillons",
+      getIndustryQuote: 'Devis sectoriel',
     },
     products: {
       ...EN.products,
@@ -458,6 +484,13 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       noCountryFound: 'Kein Land gefunden',
       popularCountries: 'Beliebte Länder',
       allCountries: 'Alle Länder',
+      exhibitions: 'Messen & Events',
+      blog: 'Blog',
+      careers: 'Karriere',
+      compareAllGrades: 'Alle 8 Sorten vergleichen',
+      exploreAllSectors: 'Alle Branchen ansehen',
+      requestSampleKit: 'Musterkit anfordern',
+      getIndustryQuote: 'Branchenangebot anfordern',
     },
     products: {
       ...EN.products,
@@ -499,6 +532,13 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       noCountryFound: 'لم يتم العثور على دولة',
       popularCountries: 'الدول الشائعة',
       allCountries: 'جميع الدول',
+      exhibitions: 'المعارض والفعاليات',
+      blog: 'المدونة',
+      careers: 'الوظائف',
+      compareAllGrades: 'مقارنة الدرجات الـ 8',
+      exploreAllSectors: 'استكشاف جميع القطاعات',
+      requestSampleKit: 'اطلب عينة',
+      getIndustryQuote: 'عرض سعر للقطاع',
     },
     products: {
       ...EN.products,
@@ -540,6 +580,13 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       noCountryFound: '未找到匹配的国家',
       popularCountries: '常用国家',
       allCountries: '所有国家',
+      exhibitions: '展会与活动',
+      blog: '行业资讯',
+      careers: '加入我们',
+      compareAllGrades: '对比全部 8 种规格',
+      exploreAllSectors: '浏览全部行业',
+      requestSampleKit: '申请样品包',
+      getIndustryQuote: '获取行业报价',
     },
     products: {
       ...EN.products,
@@ -581,6 +628,13 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       noCountryFound: '該当する国が見つかりません',
       popularCountries: '人気の国',
       allCountries: 'すべての国',
+      exhibitions: '展示会・イベント',
+      blog: 'ブログ',
+      careers: '採用情報',
+      compareAllGrades: '全8グレードを比較',
+      exploreAllSectors: '全分野を見る',
+      requestSampleKit: 'サンプルキット請求',
+      getIndustryQuote: '業界別見積依頼',
     },
     products: {
       ...EN.products,
@@ -664,13 +718,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       // Ignore storage errors
     }
     // Keep user's Hindi preference when selecting India; otherwise map country to its language
-    if (found.code !== 'in') {
+    if (found.code !== 'in' || language !== 'hi') {
       setLanguage(found.lang);
     }
   };
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    applyDomLanguage(language);
   }, [language]);
 
   return (

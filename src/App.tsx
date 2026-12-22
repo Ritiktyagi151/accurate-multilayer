@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import { AboutPage } from './components/AboutPage';
 import { AboutSustainabilitySection } from './components/AboutSustainabilitySection';
+import { BlogDetailPage } from './components/BlogDetailPage';
 import { BlogPage } from './components/BlogPage';
 import { BoardVisualizer3D } from './components/BoardVisualizer3D';
 import { CapabilitiesAndIndustries } from './components/CapabilitiesAndIndustries';
@@ -26,6 +27,7 @@ import { QuoteContactSection } from './components/QuoteContactSection';
 import { QuoteModal } from './components/QuoteModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ShowcaseBanners } from './components/ShowcaseBanners';
+import { BLOG_POSTS } from './data/blogData';
 import { BOARD_GRADES, BUYER_FAQS, COMPANY_INFO } from './data/companyData';
 import { applyRouteSeo } from './utils/seo';
 import { scheduleVisitTracking } from './utils/visitorTracker';
@@ -109,9 +111,33 @@ export default function App() {
     ? BOARD_GRADES.find((g) => g.id === productMatch[1]) ?? null
     : null;
 
+  const blogMatch = currentPath.match(/^\/blog\/([a-z0-9-]+)$/i);
+  const matchedPost = blogMatch
+    ? BLOG_POSTS.find((p) => p.id === blogMatch[1]) ?? null
+    : null;
+
   // Dynamic SEO metadata + Schema.org JSON-LD per page
   useEffect(() => {
     const origin = window.location.origin;
+
+    if (matchedPost) {
+      applyRouteSeo({
+        title: `${matchedPost.title} | Accurate Multilayer Blog`,
+        description: matchedPost.excerpt,
+        path: `/blog/${matchedPost.id}`,
+        ogImage: matchedPost.image,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: matchedPost.title,
+          description: matchedPost.excerpt,
+          image: `${origin}${matchedPost.image}`,
+          author: { '@type': 'Organization', name: matchedPost.author },
+          publisher: { '@type': 'Organization', name: COMPANY_INFO.legalName },
+        },
+      });
+      return;
+    }
 
     if (matchedProduct) {
       applyRouteSeo({
@@ -313,7 +339,7 @@ export default function App() {
       path: '/',
       ogImage: '/src/assets/images/banner_hero_kappa_showcase_1797837279104.jpg',
     });
-  }, [currentPath, matchedProduct]);
+  }, [currentPath, matchedProduct, matchedPost]);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -357,6 +383,7 @@ export default function App() {
           currentPath === '/gsm-chart' ||
           currentPath === '/exhibitions' ||
           currentPath === '/blog' ||
+          currentPath.startsWith('/blog/') ||
           currentPath === '/careers'
             ? ''
             : 'pt-[80px] lg:pt-[98px]'
@@ -398,10 +425,21 @@ export default function App() {
             onBackHome={() => navigate('/')}
             onRequestQuote={() => openQuoteModal()}
           />
+        ) : matchedPost ? (
+          <BlogDetailPage
+            post={matchedPost}
+            onBackHome={() => navigate('/')}
+            onBackToBlog={() => navigate('/blog')}
+            onOpenPost={(postId) => navigate(`/blog/${postId}`)}
+            onOpenProduct={(gradeId) => navigate(`/products/${gradeId}`)}
+            onNavigateGsm={() => navigate('/gsm-chart')}
+            onRequestQuote={(gradeName) => openQuoteModal(gradeName)}
+          />
         ) : currentPath === '/blog' ? (
           <BlogPage
             onBackHome={() => navigate('/')}
             onNavigateGsm={() => navigate('/gsm-chart')}
+            onOpenPost={(postId) => navigate(`/blog/${postId}`)}
           />
         ) : currentPath === '/careers' ? (
           <CareersPage onBackHome={() => navigate('/')} />

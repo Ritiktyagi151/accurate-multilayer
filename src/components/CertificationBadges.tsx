@@ -17,12 +17,12 @@ export function CertificationBadges({ layout = 'footer', className = '' }: Certi
       } ${className}`}
     >
       {/* RoHS Compliant + 100% Recyclable + ISO 9001:2015 */}
-      <div className="bg-white rounded-xl px-3 py-2 shadow-sm border border-white/15 inline-flex items-center justify-center max-w-full shrink-0">
+      <div className="bg-white rounded-xl px-2.5 py-1.5 shadow-sm border border-white/15 inline-flex items-center justify-center max-w-full shrink-0">
         <img
           src="/src/assets/images/cert_badges_strip.png"
           alt="RoHS Compliant, 100% Recyclable, and ISO 9001:2015 Certified"
           referrerPolicy="no-referrer"
-          className="h-12 sm:h-[64px] max-w-full w-auto object-contain rounded-md select-none"
+          className="h-10 sm:h-[52px] max-w-full w-auto object-contain rounded-md select-none"
         />
       </div>
 
@@ -32,7 +32,7 @@ export function CertificationBadges({ layout = 'footer', className = '' }: Certi
           src="/src/assets/images/cert_fsc_badge.png"
           alt="FSC C145729 — The mark of responsible forestry"
           referrerPolicy="no-referrer"
-          className="h-[104px] sm:h-[126px] w-auto object-contain rounded-lg select-none"
+          className="h-[88px] sm:h-[98px] w-auto object-contain rounded-lg select-none"
         />
       </div>
     </div>

@@ -36,6 +36,7 @@ export type RoutePath =
   | '/gsm-chart'
   | '/exhibitions'
   | '/blog'
+  | `/blog/${string}`
   | '/careers'
   | '/about'
   | '/contact';
@@ -143,6 +144,7 @@ export function Navbar({
     currentPath === '/gsm-chart' ||
     currentPath === '/exhibitions' ||
     currentPath === '/blog' ||
+    currentPath.startsWith('/blog/') ||
     currentPath === '/careers';
 
   // Keep navbar transparency intact even when hovering Products / Industries dropdowns
