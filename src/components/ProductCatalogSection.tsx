@@ -1,5 +1,6 @@
 import { ArrowRight, Box } from 'lucide-react';
 import { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { BOARD_GRADES, BoardCategory } from '../data/companyData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { ScrollReveal } from './ScrollReveal';
@@ -24,6 +25,7 @@ export function ProductCatalogSection({
   onOpenProductPage,
   onViewAllProducts,
 }: ProductCatalogSectionProps) {
+  const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<'all' | BoardCategory>('all');
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
@@ -43,10 +45,10 @@ export function ProductCatalogSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
             <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-2">
-              Accurate Board Portfolio
+              {t.products.eyebrow}
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F291E] [text-wrap:balance]">
-              Precision Rigid Boards for Every Structural Demand
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-[#0F291E] [text-wrap:balance]">
+              {t.products.heading}
             </h2>
           </div>
 
@@ -72,7 +74,7 @@ export function ProductCatalogSection({
                         : 'text-[#4A524D] hover:text-[#0F291E]'
                     }`}
                   >
-                    {f.label}
+                    {t.products.filters[f.id]}
                   </button>
                 );
               })}
@@ -87,7 +89,7 @@ export function ProductCatalogSection({
                 }}
                 className="text-xs font-semibold text-[#15803D] hover:text-[#0F291E] transition-colors whitespace-nowrap"
               >
-                Compare All Specs →
+                {t.products.compareAllSpecs}
               </a>
             )}
           </div>
@@ -188,7 +190,7 @@ export function ProductCatalogSection({
                       }}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F291E] hover:text-[#15803D] transition-colors whitespace-nowrap"
                     >
-                      View Details
+                      {t.products.viewDetails}
                       <ArrowRight className="w-3.5 h-3.5 text-[#15803D] transition-transform group-hover:translate-x-0.5" />
                     </a>
 

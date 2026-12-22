@@ -73,7 +73,7 @@ export function ShowcaseBanners({ onNavigate }: ShowcaseBannersProps) {
                 <p className="text-xs font-mono uppercase tracking-wider text-[#4ADE80] mb-2">
                   Luxury & Electronics
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight [text-wrap:balance]">
                   Kappa Boards Built for Flagship Unboxing
                 </h2>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-[#4ADE80] transition-colors">
@@ -102,7 +102,7 @@ export function ShowcaseBanners({ onNavigate }: ShowcaseBannersProps) {
                 <p className="text-xs font-mono uppercase tracking-wider text-[#FBBF24] mb-2">
                   Pan-India & Export Dispatch
                 </p>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight [text-wrap:balance]">
                   Custom Sheet Sizes, Moisture-Guarded Pallets
                 </h2>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-[#4ADE80] transition-colors">

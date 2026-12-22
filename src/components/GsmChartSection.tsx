@@ -1,5 +1,6 @@
 import { ArrowRight, Package } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import {
   GSM_CHART_SERIES,
   GsmChartGradeSeries,
@@ -26,6 +27,7 @@ export function GsmChartSection({
   onRequestQuote,
   showHeading = true,
 }: GsmChartSectionProps) {
+  const { t } = useLanguage();
   const defaultSeries =
     GSM_CHART_SERIES.find((s) => s.gradeId === initialGradeId)?.id ?? 'greyGrey';
 
@@ -60,14 +62,13 @@ export function GsmChartSection({
             {showHeading ? (
               <div className="max-w-2xl">
                 <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-2">
-                  Standard Mill Reference · 1.0 – 4.0 mm
+                  {t.gsm.eyebrow}
                 </p>
-                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#0F291E] [text-wrap:balance]">
-                  GSM Chart & Bundle Packaging
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-[#0F291E] [text-wrap:balance]">
+                  {t.gsm.heading}
                 </h2>
                 <p className="mt-2.5 text-sm sm:text-base text-[#4A524D] leading-relaxed">
-                  Official thickness-to-GSM specifications and shrink-wrap bundle sheet counts for
-                  our core rigid board grades.
+                  {t.gsm.subheading}
                 </p>
               </div>
             ) : (
@@ -97,7 +98,7 @@ export function GsmChartSection({
                     : 'text-[#4A524D] hover:text-[#0F291E]'
                 }`}
               >
-                Official Table
+                {t.gsm.tableTab}
               </button>
               <button
                 type="button"
@@ -110,7 +111,7 @@ export function GsmChartSection({
                     : 'text-[#4A524D] hover:text-[#0F291E]'
                 }`}
               >
-                Visual Chart
+                {t.gsm.chartTab}
               </button>
             </div>
           </div>
@@ -199,7 +200,7 @@ export function GsmChartSection({
                 <div className="space-y-1">
                   <p className="text-sm text-[#3F4541]">{OFFICIAL_GSM_NOTES.standardSizeNote}</p>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#0F291E] pt-1">
-                    Standard International Tolerances
+                    {t.gsm.tolerancesTitle}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-[#4A524D]">
                     {OFFICIAL_GSM_NOTES.tolerances.map((tol) => (

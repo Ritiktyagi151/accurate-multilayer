@@ -34,7 +34,7 @@ export function AboutSustainabilitySection({
             <p className="text-xs font-mono uppercase tracking-wider text-[#4ADE80] mb-3">
               About Accurate Multilayer · Est. {COMPANY_INFO.established}
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-white [text-wrap:balance]">
               {COMPANY_INFO.plantHeadline}
             </h2>
             <p className="mt-5 text-base text-slate-300 leading-relaxed">

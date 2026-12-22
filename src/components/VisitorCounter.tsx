@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { fetchVisitorCount } from '../utils/visitorTracker';
 
 const numberFormatter = new Intl.NumberFormat('en-US');
 
 export function VisitorCounter() {
+  const { t } = useLanguage();
   const [total, setTotal] = useState<number | null>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -27,7 +29,7 @@ export function VisitorCounter() {
       aria-live="polite"
     >
       <span className="text-xs font-medium uppercase tracking-[0.08em] text-[#5B635E]">
-        Website Visitors
+        {t.visitorCounter.label}
       </span>
       <span className="font-mono text-lg font-semibold text-[#0F291E] tabular-nums min-w-[3ch] text-right">
         {!loaded ? '…' : total !== null ? numberFormatter.format(total) : '—'}

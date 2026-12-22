@@ -1,7 +1,10 @@
-import { ArrowRight, ChevronDown, ChevronRight, Menu, Search, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, Menu, Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { LANGUAGE_OPTIONS, useLanguage } from '../context/LanguageContext';
 import { BOARD_GRADES, INDUSTRY_SECTORS } from '../data/companyData';
+import { COUNTRIES } from '../data/countries';
 import { BrandLogo } from './BrandLogo';
+import { CountryFlag } from './CountryFlag';
 
 export type RoutePath =
   | '/'
@@ -25,17 +28,17 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS: {
-  label: string;
+  key: 'home' | 'about' | 'products' | 'industries' | 'capabilities' | 'gsmChart' | 'contact';
   path: RoutePath;
   dropdownType?: 'products' | 'industries';
 }[] = [
-  { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
-  { label: 'Products', path: '/products', dropdownType: 'products' },
-  { label: 'Industries', path: '/industries', dropdownType: 'industries' },
-  { label: 'Capabilities', path: '/capabilities' },
-  { label: 'GSM Chart', path: '/gsm-chart' },
-  { label: 'Contact', path: '/contact' },
+  { key: 'home', path: '/' },
+  { key: 'about', path: '/about' },
+  { key: 'products', path: '/products', dropdownType: 'products' },
+  { key: 'industries', path: '/industries', dropdownType: 'industries' },
+  { key: 'capabilities', path: '/capabilities' },
+  { key: 'gsmChart', path: '/gsm-chart' },
+  { key: 'contact', path: '/contact' },
 ];
 
 // Exact hierarchy from Accurate Multilayer official catalog
@@ -66,12 +69,39 @@ const DROPDOWN_LABELS: Record<string, string> = {
 };
 
 export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch }: NavbarProps) {
+  const { language, setLanguage, country, setCountry, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false);
+  const [mobileCountriesOpen, setMobileCountriesOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [countryQuery, setCountryQuery] = useState('');
   const [openMenu, setOpenMenu] = useState<OpenMenuType>(null);
   const [activeCategory, setActiveCategory] = useState<MainProductCategory>('accurate-board');
   const closeTimerRef = useRef<number | null>(null);
+  const langMenuRef = useRef<HTMLDivElement | null>(null);
+  const countrySearchRef = useRef<HTMLInputElement | null>(null);
+
+  const filteredCountries = useMemo(() => {
+    const q = countryQuery.trim().toLowerCase();
+    if (!q) return COUNTRIES;
+    return COUNTRIES.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.code.toLowerCase().includes(q) ||
+        c.languageLabel.toLowerCase().includes(q),
+    );
+  }, [countryQuery]);
+
+  const popularCountries = useMemo(
+    () => (countryQuery.trim() ? [] : filteredCountries.filter((c) => c.featured)),
+    [countryQuery, filteredCountries],
+  );
+
+  const otherCountries = useMemo(
+    () => (countryQuery.trim() ? filteredCountries : filteredCountries.filter((c) => !c.featured)),
+    [countryQuery, filteredCountries],
+  );
 
   const isActive = (path: RoutePath) => {
     const cleanPath = path.split('#')[0];
@@ -108,17 +138,34 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpenMenu(null);
+        setLangMenuOpen(false);
         setMobileOpen(false);
       }
     };
+    const onPointerDown = (e: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('mousedown', onPointerDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('mousedown', onPointerDown);
       if (closeTimerRef.current !== null) {
         window.clearTimeout(closeTimerRef.current);
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!langMenuOpen) {
+      setCountryQuery('');
+      return;
+    }
+    const timer = window.setTimeout(() => countrySearchRef.current?.focus(), 20);
+    return () => window.clearTimeout(timer);
+  }, [langMenuOpen]);
 
   const handleLinkClick = (e: React.MouseEvent, path: RoutePath) => {
     e.preventDefault();
@@ -144,7 +191,7 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
 
         {/* Zone 2: Single-line SEO Anchor Navigation Links with Products & Industries Hover Dropdowns */}
         <nav
-          className="hidden lg:flex items-center gap-4 xl:gap-7 text-sm font-medium text-[#3F4541]"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-6 text-sm font-medium text-[#3F4541]"
           aria-label="Primary Navigation"
         >
           {NAV_ITEMS.map((item) => {
@@ -172,7 +219,7 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                         : 'border-transparent hover:text-[#076AB1] hover:border-[#076AB1]'
                     }`}
                   >
-                    {item.label}
+                    {t.nav[item.key]}
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-150 ${
                         isOpen ? 'rotate-180 text-[#15803D]' : ''
@@ -412,7 +459,7 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                         : 'border-transparent hover:text-[#076AB1] hover:border-[#076AB1]'
                     }`}
                   >
-                    {item.label}
+                    {t.nav[item.key]}
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-150 ${
                         isOpen ? 'rotate-180 text-[#15803D]' : ''
@@ -504,31 +551,195 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                     : 'border-transparent hover:text-[#076AB1] hover:border-[#076AB1]'
                 }`}
               >
-                {item.label}
+                {t.nav[item.key]}
               </a>
             );
           })}
         </nav>
 
-        {/* Zone 3: Search Trigger, Primary Action & Mobile Menu */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Zone 3: Language Selector, Search Trigger, Primary Action & Mobile Menu */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Desktop & Tablet Country & Language Selector with Flags */}
+          <div ref={langMenuRef} className="relative hidden sm:block">
+            <button
+              type="button"
+              onClick={() => setLangMenuOpen((open) => !open)}
+              aria-haspopup="listbox"
+              aria-expanded={langMenuOpen}
+              aria-label={`${t.nav.selectCountry}: ${country.name}`}
+              title={`${country.name} (${country.code.toUpperCase()})`}
+              className="inline-flex items-center gap-1.5 h-9 px-2 xl:px-2.5 text-xs font-semibold text-[#0F291E] bg-white hover:border-[#076AB1] border border-[#DCD8CE] rounded-lg transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1]"
+            >
+              <CountryFlag
+                code={country.code}
+                emoji={country.emoji}
+                alt={country.name}
+                className="w-[18px] h-[13px]"
+              />
+              <span className="uppercase tracking-wide">{country.code}</span>
+              <ChevronDown
+                className={`w-3 h-3 text-[#5B635E] transition-transform duration-150 ${
+                  langMenuOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {langMenuOpen && (
+              <div
+                role="dialog"
+                aria-label={t.nav.selectCountry}
+                className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white rounded-xl border border-[#DCD8CE] shadow-2xl shadow-[#0F291E]/14 overflow-hidden z-50"
+              >
+                {/* Quick Language Toggle (English / Hindi) */}
+                <div className="p-2.5 bg-[#FAF9F6] border-b border-[#ECE8DF]">
+                  <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#5B635E]">
+                      {t.nav.language}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0F291E]">
+                      <CountryFlag
+                        code={country.code}
+                        emoji={country.emoji}
+                        className="w-4 h-3"
+                      />
+                      <span className="truncate max-w-[140px]">{country.name}</span>
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {LANGUAGE_OPTIONS.map((opt) => {
+                      const isLangActive = language === opt.code;
+                      return (
+                        <button
+                          key={opt.code}
+                          type="button"
+                          onClick={() => setLanguage(opt.code)}
+                          className={`py-1.5 px-2.5 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
+                            isLangActive
+                              ? 'bg-[#076AB1] text-white border-[#076AB1]'
+                              : 'bg-white text-[#3F4541] border-[#DCD8CE] hover:border-[#076AB1]'
+                          }`}
+                        >
+                          {opt.nativeLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Search Input */}
+                <div className="p-2 border-b border-[#ECE8DF]">
+                  <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#F7F6F2] border border-[#E2DFD7] focus-within:border-[#076AB1]">
+                    <Search className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
+                    <input
+                      ref={countrySearchRef}
+                      type="search"
+                      value={countryQuery}
+                      onChange={(e) => setCountryQuery(e.target.value)}
+                      placeholder={t.nav.searchCountry}
+                      className="w-full text-xs text-[#0F291E] placeholder:text-[#7C857F] bg-transparent focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Scrollable Countries List with Flags */}
+                <div className="max-h-72 overflow-y-auto py-1.5">
+                  {filteredCountries.length === 0 ? (
+                    <div className="px-4 py-6 text-center text-xs text-[#5B635E]">
+                      {t.nav.noCountryFound}
+                    </div>
+                  ) : (
+                    <>
+                      {popularCountries.length > 0 && (
+                        <div className="pb-1.5 mb-1.5 border-b border-[#F0EDE6]">
+                          <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[#646D67]">
+                            {t.nav.popularCountries}
+                          </div>
+                          {popularCountries.map((c) => {
+                            const isSelected = c.code === country.code;
+                            return (
+                              <button
+                                key={`pop-${c.code}`}
+                                type="button"
+                                onClick={() => {
+                                  setCountry(c.code);
+                                  setLangMenuOpen(false);
+                                }}
+                                className={`w-full px-3 py-1.5 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-[#EFF6FC] text-[#076AB1] font-semibold'
+                                    : 'text-[#1A1D1B] hover:bg-[#F7F6F2]'
+                                }`}
+                              >
+                                <CountryFlag code={c.code} emoji={c.emoji} />
+                                <span className="flex-1 truncate">{c.name}</span>
+                                <span className="text-[10px] text-[#646D67] truncate max-w-[85px]">
+                                  {c.languageLabel}
+                                </span>
+                                {isSelected && (
+                                  <Check className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {!countryQuery.trim() && (
+                        <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[#646D67]">
+                          {t.nav.allCountries} ({otherCountries.length})
+                        </div>
+                      )}
+                      {otherCountries.map((c) => {
+                        const isSelected = c.code === country.code;
+                        return (
+                          <button
+                            key={c.code}
+                            type="button"
+                            onClick={() => {
+                              setCountry(c.code);
+                              setLangMenuOpen(false);
+                            }}
+                            className={`w-full px-3 py-1.5 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#EFF6FC] text-[#076AB1] font-semibold'
+                                : 'text-[#1A1D1B] hover:bg-[#F7F6F2]'
+                            }`}
+                          >
+                            <CountryFlag code={c.code} emoji={c.emoji} />
+                            <span className="flex-1 truncate">{c.name}</span>
+                            <span className="text-[10px] text-[#646D67] truncate max-w-[85px]">
+                              {c.languageLabel}
+                            </span>
+                            {isSelected && (
+                              <Check className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={onOpenSearch}
             className="inline-flex items-center gap-2 h-9 px-2.5 xl:px-3 text-xs font-medium text-[#3F4541] bg-white hover:border-[#076AB1] hover:text-[#076AB1] border border-[#DCD8CE] rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#076AB1]"
-            aria-label="Search website"
+            aria-label={t.nav.search}
             title="Search (Ctrl+K)"
           >
             <Search className="w-4 h-4 text-[#076AB1]" />
-            <span className="hidden xl:inline">Search</span>
+            <span className="hidden xl:inline">{t.nav.search}</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenQuoteModal}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#0F291E] hover:bg-[#15803D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#15803D]"
+            className="hidden sm:inline-flex items-center justify-center px-3.5 xl:px-4 py-2 text-sm font-semibold text-white bg-[#0F291E] hover:bg-[#15803D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#15803D]"
           >
-            Request Quote
+            {t.nav.requestQuote}
           </button>
 
           <button
@@ -563,7 +774,7 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                           : 'text-[#1A1D1B] hover:bg-[#EAE7DF]'
                       }`}
                     >
-                      {item.label}
+                      {t.nav[item.key]}
                     </a>
                     <button
                       type="button"
@@ -648,7 +859,7 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                           : 'text-[#1A1D1B] hover:bg-[#EAE7DF]'
                       }`}
                     >
-                      {item.label}
+                      {t.nav[item.key]}
                     </a>
                     <button
                       type="button"
@@ -705,10 +916,101 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
                     : 'text-[#1A1D1B] hover:bg-[#EAE7DF]'
                 }`}
               >
-                {item.label}
+                {t.nav[item.key]}
               </a>
             );
           })}
+
+          {/* Mobile Country & Language Switcher with Flags */}
+          <div className="pt-2.5 mt-2 border-t border-[#E2DFD7] space-y-2">
+            <button
+              type="button"
+              onClick={() => setMobileCountriesOpen((o) => !o)}
+              className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-white border border-[#DCD8CE] text-xs font-semibold text-[#0F291E] cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2 min-w-0">
+                <CountryFlag code={country.code} emoji={country.emoji} />
+                <span className="truncate">{country.name}</span>
+                <span className="text-[10px] font-mono uppercase text-[#646D67]">
+                  ({country.code})
+                </span>
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#5B635E] transition-transform duration-150 shrink-0 ${
+                  mobileCountriesOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            <div className="grid grid-cols-2 gap-2">
+              {LANGUAGE_OPTIONS.map((opt) => {
+                const isSelected = opt.code === language;
+                return (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    onClick={() => setLanguage(opt.code)}
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#076AB1] text-white border-[#076AB1]'
+                        : 'bg-white text-[#3F4541] border-[#DCD8CE] hover:bg-[#EAE7DF]'
+                    }`}
+                  >
+                    {opt.nativeLabel}
+                  </button>
+                );
+              })}
+            </div>
+
+            {mobileCountriesOpen && (
+              <div className="rounded-lg bg-white border border-[#DCD8CE] overflow-hidden">
+                <div className="p-2 border-b border-[#ECE8DF]">
+                  <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-[#F7F6F2] border border-[#E2DFD7]">
+                    <Search className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
+                    <input
+                      type="search"
+                      value={countryQuery}
+                      onChange={(e) => setCountryQuery(e.target.value)}
+                      placeholder={t.nav.searchCountry}
+                      className="w-full text-xs text-[#0F291E] placeholder:text-[#7C857F] bg-transparent focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <div className="max-h-56 overflow-y-auto py-1">
+                  {filteredCountries.length === 0 ? (
+                    <div className="px-3 py-4 text-center text-xs text-[#5B635E]">
+                      {t.nav.noCountryFound}
+                    </div>
+                  ) : (
+                    filteredCountries.map((c) => {
+                      const isSelected = c.code === country.code;
+                      return (
+                        <button
+                          key={`mob-${c.code}`}
+                          type="button"
+                          onClick={() => {
+                            setCountry(c.code);
+                            setMobileCountriesOpen(false);
+                            setCountryQuery('');
+                          }}
+                          className={`w-full px-3 py-2 text-left text-xs flex items-center gap-2.5 cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#EFF6FC] text-[#076AB1] font-semibold'
+                              : 'text-[#1A1D1B] hover:bg-[#F7F6F2]'
+                          }`}
+                        >
+                          <CountryFlag code={c.code} emoji={c.emoji} />
+                          <span className="flex-1 truncate">{c.name}</span>
+                          {isSelected && <Check className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />}
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={() => {
@@ -719,8 +1021,8 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
             }}
             className="flex items-center justify-center gap-2 w-full mt-2 px-4 py-2.5 text-sm font-medium text-[#0F291E] bg-white border border-[#DCD8CE] hover:bg-[#EAE7DF] rounded-lg transition-colors cursor-pointer"
           >
-            <Search className="w-4 h-4" />
-            Search Products & GSM
+            <Search className="w-4 h-4 text-[#076AB1]" />
+            {t.nav.searchMobile}
           </button>
           <button
             type="button"
@@ -731,7 +1033,7 @@ export function Navbar({ currentPath, onNavigate, onOpenQuoteModal, onOpenSearch
             }}
             className="block text-center w-full mt-2 px-4 py-3 text-sm font-semibold text-white bg-[#0F291E] hover:bg-[#15803D] rounded-lg transition-colors cursor-pointer"
           >
-            Request Quote
+            {t.nav.requestQuote}
           </button>
         </div>
       )}

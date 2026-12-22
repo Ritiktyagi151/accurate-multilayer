@@ -72,7 +72,7 @@ export function QuoteContactSection({
               <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-2">
                 Direct Mill Supply
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F291E] [text-wrap:balance]">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-[#0F291E] [text-wrap:balance]">
                 Request Pricing or a Board Swatch Kit
               </h2>
               <p className="mt-4 text-sm sm:text-base text-[#4A524D] leading-relaxed">

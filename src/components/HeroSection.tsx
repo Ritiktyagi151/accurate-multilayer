@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { RoutePath } from './Navbar';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -114,14 +115,8 @@ const MINI_BANNERS: {
   },
 ];
 
-const KEY_METRICS = [
-  { value: 'Est. 2015', label: "North India's 1st Rigid Board Plant" },
-  { value: '1,500–2,000 MT', label: 'Monthly Production Capacity' },
-  { value: '1.0 – 3.5 mm', label: 'Calibrated Multi-Ply Thickness' },
-  { value: '100% Recycled', label: 'FSC Certified · Zero Pollution' },
-];
-
 export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSectionProps) {
+  const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -134,6 +129,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
   }, [paused]);
 
   const currentSlide = HERO_SLIDES[activeIndex];
+  const currentCopy = t.hero.slides[activeIndex] ?? t.hero.slides[0];
 
   const handlePrimaryAction = (action: HeroSlide['primaryAction']) => {
     if (action === '3d') onExplore3D();
@@ -154,7 +150,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
     <section id="top" className="bg-[#0B1510]">
       {/* Full-Bleed Cinematic Hero Banner Slider */}
       <div
-        className="relative w-full h-[650px] sm:h-[520px] lg:h-[550px] xl:h-[570px] overflow-hidden flex flex-col justify-between"
+        className="relative w-full h-[720px] sm:h-[590px] lg:h-[600px] xl:h-[640px] overflow-hidden flex flex-col justify-between"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -172,6 +168,9 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
               <img
                 src={slide.image}
                 alt={slide.alt}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                fetchPriority={idx === 0 ? 'high' : 'low'}
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className={`w-full h-full object-cover object-center ${
                   isActive && !paused ? 'hero-zoom-active' : ''
@@ -185,27 +184,27 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
         })}
 
         {/* Main Hero Copy Container */}
-        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-9 lg:pt-11 pb-5 sm:pb-6 flex-1 flex flex-col justify-start">
+        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-9 lg:pt-10 pb-5 flex-1 flex flex-col justify-start">
           <div className="max-w-2xl">
-            <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-2.5 sm:mb-3">
-              {currentSlide.eyebrow}
+            <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-2.5">
+              {currentCopy.eyebrow}
             </p>
 
-            <h1 className="font-display text-[clamp(1.85rem,4.4vw,3.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white [text-wrap:balance]">
-              {currentSlide.headline}
+            <h1 className="font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.025em] text-white [text-wrap:balance]">
+              {currentCopy.headline}
             </h1>
 
-            <p className="mt-3.5 sm:mt-4 text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-xl">
-              {currentSlide.subcopy}
+            <p className="mt-3.5 text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-xl">
+              {currentCopy.subcopy}
             </p>
 
-            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => handlePrimaryAction(currentSlide.primaryAction)}
                 className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#07130C] bg-[#4ADE80] hover:bg-white rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                {currentSlide.primaryLabel}
+                {currentCopy.primaryLabel}
                 {currentSlide.primaryAction === '3d' ? (
                   <ArrowDownRight className="w-4 h-4" />
                 ) : (
@@ -218,7 +217,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
                 onClick={onRequestQuote}
                 className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80]"
               >
-                {currentSlide.secondaryLabel}
+                {currentCopy.secondaryLabel}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -226,7 +225,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
         </div>
 
         {/* Bottom Visual Thumbnail Banner Switcher + Prev/Next Arrows */}
-        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8">
+        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-7 shrink-0">
           <div className="flex items-end justify-between gap-4">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 flex-1 max-w-3xl">
               {HERO_SLIDES.map((slide, idx) => {
@@ -247,6 +246,8 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
                       <img
                         src={slide.image}
                         alt=""
+                        loading="eager"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
@@ -256,7 +257,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
                         }`}
                       />
                       <span className="absolute inset-x-2.5 bottom-2 text-[11px] sm:text-xs font-semibold text-white truncate">
-                        {slide.thumbLabel}
+                        {t.hero.slides[idx]?.thumbLabel ?? slide.thumbLabel}
                       </span>
                     </div>
                     {active && !paused && (
@@ -310,6 +311,8 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
                   <img
                     src={banner.image}
                     alt={banner.alt}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
@@ -329,7 +332,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
           {/* 4-Column Quantitative Proof Strip */}
           <ScrollReveal variant="up" delayMs={80}>
             <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
-              {KEY_METRICS.map((metric) => (
+              {t.hero.metrics.map((metric) => (
                 <div key={metric.value} className="space-y-0.5">
                   <div className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white tabular-nums">
                     {metric.value}

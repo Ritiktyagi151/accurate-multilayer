@@ -1,4 +1,5 @@
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { BOARD_GRADES, COMPANY_INFO } from '../data/companyData';
 import { BrandLogo } from './BrandLogo';
 import { CertificationBadges } from './CertificationBadges';
@@ -10,17 +11,18 @@ interface FooterProps {
   onOpenQuoteModal: () => void;
 }
 
-const COMPANY_LINKS: { label: string; path: RoutePath }[] = [
-  { label: 'Home', path: '/' },
-  { label: 'All Products', path: '/products' },
-  { label: 'Industries We Serve', path: '/industries' },
-  { label: 'Manufacturing & QA', path: '/capabilities' },
-  { label: 'GSM Chart', path: '/gsm-chart' },
-  { label: 'About & Sustainability', path: '/about' },
-  { label: 'Contact & RFQ', path: '/contact' },
-];
-
 export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
+  const { t } = useLanguage();
+  const companyLinks: { label: string; path: RoutePath }[] = [
+    { label: t.footer.links.home, path: '/' },
+    { label: t.footer.links.allProducts, path: '/products' },
+    { label: t.footer.links.industries, path: '/industries' },
+    { label: t.footer.links.capabilities, path: '/capabilities' },
+    { label: t.footer.links.gsmChart, path: '/gsm-chart' },
+    { label: t.footer.links.about, path: '/about' },
+    { label: t.footer.links.contact, path: '/contact' },
+  ];
+
   const go = (e: React.MouseEvent, path: RoutePath) => {
     e.preventDefault();
     onNavigate(path);
@@ -44,15 +46,12 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
         <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-xl">
             <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-2">
-              Direct Mill Supply · Greater Noida
+              {t.footer.ctaEyebrow}
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white [text-wrap:balance]">
-              Ready for Custom Sheet Sizes or a Board Sample Kit?
+              {t.footer.ctaHeading}
             </h2>
-            <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-              Get mill-direct pricing for 1.0 mm to 3.5 mm rigid boards with ±0.05 mm thickness
-              precision and moisture-guarded shrink-wrap dispatch.
-            </p>
+            <p className="mt-2 text-sm text-slate-300 leading-relaxed">{t.footer.ctaSubcopy}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -61,7 +60,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
               onClick={onOpenQuoteModal}
               className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#07130C] bg-[#4ADE80] hover:bg-white rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
-              Request Quote
+              {t.nav.requestQuote}
               <ArrowRight className="w-4 h-4" />
             </button>
             <a
@@ -69,7 +68,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
               onClick={(e) => go(e, '/products')}
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg transition-colors whitespace-nowrap"
             >
-              Compare Grades
+              {t.footer.compareGrades}
             </a>
           </div>
         </div>
@@ -111,7 +110,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
 
             <div className="pt-3">
               <div className="text-[11px] font-mono uppercase tracking-[0.12em] text-slate-400 mb-2.5">
-                Follow & Connect
+                {t.footer.followConnect}
               </div>
               <SocialLinks inverted />
             </div>
@@ -120,7 +119,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
           {/* Column 2: All 8 Product Pages */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-mono uppercase tracking-[0.12em] text-white mb-4">
-              Product Grades
+              {t.footer.productGrades}
             </h3>
             <ul className="space-y-2.5 text-sm">
               {BOARD_GRADES.map((grade) => (
@@ -143,10 +142,10 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
           {/* Column 3: Company Navigation */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-mono uppercase tracking-[0.12em] text-white mb-4">
-              Company
+              {t.footer.company}
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {COMPANY_LINKS.map((link) => (
+              {companyLinks.map((link) => (
                 <li key={link.path}>
                   <a
                     href={link.path}
@@ -163,7 +162,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
           {/* Column 4: Locations & Email */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-mono uppercase tracking-[0.12em] text-white">
-              Plant & Offices
+              {t.footer.plantOffices}
             </h3>
 
             <div className="flex items-start gap-2.5 text-xs text-slate-400 leading-relaxed">
@@ -209,7 +208,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-md">
             <h3 className="text-xs font-mono uppercase tracking-[0.12em] text-[#4ADE80] mb-1.5">
-              Certifications & Compliance
+              {t.footer.certifications}
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
               Verified responsible forestry, quality management, and 100% recyclable rigid board

@@ -488,7 +488,7 @@ export function BoardVisualizer3D({
             <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-1.5">
               Interactive 3D Studio
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white [text-wrap:balance]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-white [text-wrap:balance]">
               Inspect Multilayer Board Architecture
             </h2>
           </div>

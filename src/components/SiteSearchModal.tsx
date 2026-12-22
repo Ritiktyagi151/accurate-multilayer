@@ -1,5 +1,6 @@
 import { ArrowRight, FileSpreadsheet, Factory, Layers, Search, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import {
   APPLICATIONS_SHOWCASE,
   BOARD_GRADES,
@@ -175,6 +176,7 @@ function GroupIcon({ group }: { group: SearchResult['group'] }) {
 }
 
 export function SiteSearchModal({ isOpen, onClose, onNavigate }: SiteSearchModalProps) {
+  const { t } = useLanguage();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -258,9 +260,9 @@ export function SiteSearchModal({ isOpen, onClose, onNavigate }: SiteSearchModal
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search board grades, GSM (e.g. 1320), thickness, or applications..."
+            placeholder={t.search.placeholder}
             className="flex-1 text-sm sm:text-base text-[#0F291E] placeholder:text-[#7C857F] bg-transparent focus:outline-none"
-            aria-label="Search products, GSM specs, industries, and pages"
+            aria-label={t.search.placeholder}
           />
           <button
             type="button"
@@ -276,7 +278,7 @@ export function SiteSearchModal({ isOpen, onClose, onNavigate }: SiteSearchModal
         {!query.trim() && (
           <div className="px-4 sm:px-5 py-3 bg-[#FAF9F6] border-b border-[#EFECE4] flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#646D67]">
-              Quick:
+              {t.search.quickLabel}
             </span>
             {QUICK_SEARCHES.map((term) => (
               <button
@@ -296,11 +298,9 @@ export function SiteSearchModal({ isOpen, onClose, onNavigate }: SiteSearchModal
           {results.length === 0 ? (
             <div className="py-12 px-4 text-center">
               <p className="text-sm font-medium text-[#0F291E]">
-                No results found for &ldquo;{query}&rdquo;
+                {t.search.noResults} &ldquo;{query}&rdquo;
               </p>
-              <p className="text-xs text-[#646D67] mt-1">
-                Try searching for Grey / Grey, PE Food Grade, Black, Coasters, or 2.0 mm.
-              </p>
+              <p className="text-xs text-[#646D67] mt-1">{t.search.tryHint}</p>
             </div>
           ) : (
             <div className="space-y-1">

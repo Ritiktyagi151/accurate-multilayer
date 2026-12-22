@@ -74,7 +74,7 @@ async function getCollections() {
       mongoClient = client;
 
       const explicitDbName = process.env.MONGODB_DB_NAME?.trim();
-      const db = explicitDbName ? client.db(explicitDbName) : client.db();
+      const db = explicitDbName ? client.db(explicitDbName) : client.db('accurate_multilayer');
 
       const counters = db.collection<CounterDoc>('site_counters');
       const sessions = db.collection<SessionDoc>('visitor_sessions');
@@ -297,7 +297,7 @@ app.post('/api/visitors/track', trackRateLimit, async (req, res) => {
     // Extra anti-burst check when no valid session cookie was sent yet
     if (isNewSession && !hasValidCookie) {
       const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
-      const burstKey = `burst:${sha256(`${clientIp}|${userAgent}`)}`;
+      const burstKey = `burst:${sha256(`${clientIp}|${userAgent}`, BURST_SALT)}`;
       try {
         await store.sessions.insertOne({
           _id: burstKey,
@@ -350,11 +350,22 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir, { index: false }));
+    app.use(
+      express.static(distDir, {
+        index: false,
+        maxAge: '7d',
+        setHeaders: (res, filePath) => {
+          if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      }),
+    );
 
     const indexPath = path.join(distDir, 'index.html');
     app.get('*', (_req, res) => {
       if (fs.existsSync(indexPath)) {
+        res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(indexPath);
       } else {
         res.status(404).send('Build not found. Run npm run build first.');
