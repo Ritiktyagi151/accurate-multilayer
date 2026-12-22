@@ -91,14 +91,14 @@ export function QuoteModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-[#DCD8CE] shadow-2xl">
+      <div className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-white border border-[#DCD8CE] shadow-2xl">
         {/* Modal Header */}
-        <div className="sticky top-0 z-10 bg-white border-b border-[#E6E2D8] px-6 py-4 flex items-center justify-between gap-4">
+        <div className="sticky top-0 z-10 bg-white border-b border-[#E6E2D8] px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-4">
           <div>
             <p className="text-[11px] font-mono uppercase tracking-wider text-[#15803D]">
               Direct Mill Pricing · Greater Noida
             </p>
-            <h2 id="quote-modal-title" className="font-display text-xl font-bold text-[#0F291E]">
+            <h2 id="quote-modal-title" className="font-display text-lg sm:text-xl font-bold text-[#0F291E]">
               Request a Manufacturing Quote
             </h2>
           </div>
@@ -114,7 +114,7 @@ export function QuoteModal({
         </div>
 
         {/* Modal Body */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {submitted ? (
             <div className="py-8 text-center space-y-4">
               <CheckCircle2 className="w-12 h-12 text-[#15803D] mx-auto" />
@@ -162,7 +162,7 @@ export function QuoteModal({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Rajesh Sharma"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                   />
                 </div>
                 <div>
@@ -179,7 +179,7 @@ export function QuoteModal({
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Apex Packaging Pvt. Ltd."
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                   />
                 </div>
               </div>
@@ -199,7 +199,7 @@ export function QuoteModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="procurement@company.com"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                   />
                 </div>
                 <div>
@@ -216,7 +216,7 @@ export function QuoteModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98100 00000"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                   />
                 </div>
               </div>
@@ -233,7 +233,7 @@ export function QuoteModal({
                     id="modal-rfq-grade"
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
-                    className="w-full px-3 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                    className="w-full px-3 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                   >
                     {BOARD_GRADES.map((g) => (
                       <option key={g.id} value={g.name}>
@@ -253,7 +253,7 @@ export function QuoteModal({
                     id="modal-rfq-thickness"
                     value={thickness}
                     onChange={(e) => setThickness(e.target.value)}
-                    className="w-full px-3 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                    className="w-full px-3 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                   >
                     {[
                       '1.0 mm',
@@ -283,7 +283,7 @@ export function QuoteModal({
                     id="modal-rfq-size"
                     value={sheetSize}
                     onChange={(e) => setSheetSize(e.target.value)}
-                    className="w-full px-3 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                    className="w-full px-3 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                   >
                     <option value='31" × 41" (Standard)'>31&quot; × 41&quot; (Standard)</option>
                     <option value='25" × 36" (Standard)'>25&quot; × 36&quot; (Standard)</option>
@@ -307,7 +307,7 @@ export function QuoteModal({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Share estimated tonnage, custom size in mm, or swatch kit request..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                  className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                 />
               </div>
 

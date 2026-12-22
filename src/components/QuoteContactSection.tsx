@@ -190,7 +190,7 @@ export function QuoteContactSection({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Rajesh Sharma"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                        className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                       />
                     </div>
                     <div>
@@ -204,7 +204,7 @@ export function QuoteContactSection({
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Apex Packaging Pvt. Ltd."
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                        className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                       />
                     </div>
                   </div>
@@ -221,7 +221,7 @@ export function QuoteContactSection({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="procurement@company.com"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                        className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                       />
                     </div>
                     <div>
@@ -235,7 +235,7 @@ export function QuoteContactSection({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98100 00000"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                        className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                       />
                     </div>
                   </div>
@@ -249,7 +249,7 @@ export function QuoteContactSection({
                         id="rfq-grade"
                         value={grade}
                         onChange={(e) => setGrade(e.target.value)}
-                        className="w-full px-3 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                        className="w-full px-3 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                       >
                         {BOARD_GRADES.map((g) => (
                           <option key={g.id} value={g.name}>
@@ -266,7 +266,7 @@ export function QuoteContactSection({
                         id="rfq-thickness"
                         value={thickness}
                         onChange={(e) => setThickness(e.target.value)}
-                        className="w-full px-3 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                        className="w-full px-3 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                       >
                         {['1.0 mm', '1.2 mm', '1.5 mm', '1.8 mm', '2.0 mm', '2.2 mm', '2.5 mm', '3.0 mm', '3.5 mm'].map(
                           (t) => (
@@ -285,7 +285,7 @@ export function QuoteContactSection({
                         id="rfq-size"
                         value={sheetSize}
                         onChange={(e) => setSheetSize(e.target.value)}
-                        className="w-full px-3 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                        className="w-full px-3 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                       >
                         <option value='31" × 41" (Standard)'>31&quot; × 41&quot; (Standard)</option>
                         <option value='25" × 36" (Standard)'>25&quot; × 36&quot; (Standard)</option>
@@ -306,7 +306,7 @@ export function QuoteContactSection({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Specify monthly tonnage, custom deckle/cut size in mm, or sample swatch kit request..."
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
+                      className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#F7F6F2] border border-[#DCD8CE] rounded-lg focus:outline-none focus:border-[#15803D]"
                     />
                   </div>
 

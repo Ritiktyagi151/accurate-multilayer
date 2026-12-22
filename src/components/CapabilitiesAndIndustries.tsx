@@ -96,8 +96,10 @@ export function CapabilitiesAndIndustries({
               <div
                 key={kpi.label}
                 className={`py-5 sm:py-7 pr-3 sm:pr-4 ${
-                  i > 0 ? 'lg:pl-8 lg:border-l lg:border-white/15' : ''
-                } ${i % 2 === 1 ? 'pl-3 sm:pl-4 border-l border-white/15 lg:pl-8' : ''}`}
+                  i < 2 ? 'border-b border-white/10 lg:border-b-0' : ''
+                } ${i > 0 ? 'lg:pl-8 lg:border-l lg:border-white/15' : ''} ${
+                  i % 2 === 1 ? 'pl-3 sm:pl-4 border-l border-white/15 lg:pl-8' : ''
+                }`}
               >
                 <div className="font-mono text-lg sm:text-2xl lg:text-3xl font-semibold text-white tabular-nums tracking-tight break-words">
                   {kpi.value}

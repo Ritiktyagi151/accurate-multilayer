@@ -150,7 +150,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
     <section id="top" className="bg-[#0B1510]">
       {/* Full-Bleed Cinematic Hero Banner Slider */}
       <div
-        className="relative w-full h-[800px] sm:h-[660px] lg:h-[700px] xl:h-[720px] overflow-hidden flex flex-col justify-between"
+        className="relative w-full min-h-[640px] sm:h-[660px] lg:h-[700px] xl:h-[720px] overflow-hidden flex flex-col justify-between"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -184,13 +184,13 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
         })}
 
         {/* Main Hero Copy Container */}
-        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-[118px] sm:pt-[124px] lg:pt-[138px] pb-5 flex-1 flex flex-col justify-start">
+        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-[104px] sm:pt-[124px] lg:pt-[138px] pb-5 flex-1 flex flex-col justify-start">
           <div className="max-w-2xl">
             <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] text-[#4ADE80] mb-2.5">
               {currentCopy.eyebrow}
             </p>
 
-            <h1 className="font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.025em] text-white [text-wrap:balance]">
+            <h1 className="font-display text-[clamp(1.7rem,3.4vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.025em] text-white [text-wrap:balance]">
               {currentCopy.headline}
             </h1>
 
@@ -198,11 +198,11 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
               {currentCopy.subcopy}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3.5">
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
               <button
                 type="button"
                 onClick={() => handlePrimaryAction(currentSlide.primaryAction)}
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#07130C] bg-[#4ADE80] hover:bg-white rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold text-[#07130C] bg-[#4ADE80] hover:bg-white rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {currentCopy.primaryLabel}
                 {currentSlide.primaryAction === '3d' ? (
@@ -215,7 +215,7 @@ export function HeroSection({ onExplore3D, onRequestQuote, onNavigate }: HeroSec
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80]"
+                className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80]"
               >
                 {currentCopy.secondaryLabel}
                 <ArrowRight className="w-4 h-4" />

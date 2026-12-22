@@ -221,7 +221,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
 
       {/* Bottom Legal Strip */}
       <div className="border-t border-white/10 bg-[#050B08]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-20 sm:pb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="text-slate-400">
               © {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.

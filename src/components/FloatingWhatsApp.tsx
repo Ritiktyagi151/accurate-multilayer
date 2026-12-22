@@ -14,7 +14,7 @@ export function FloatingWhatsApp() {
   const href = `${baseHref}?text=${DEFAULT_MESSAGE}`;
 
   return (
-    <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5 group">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5 group">
       <span
         aria-hidden="true"
         className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg bg-[#0F291E] text-white text-xs font-semibold shadow-lg opacity-0 translate-x-2 pointer-events-none transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 whitespace-nowrap"

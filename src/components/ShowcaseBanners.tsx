@@ -115,7 +115,7 @@ export function ShowcaseBanners({ onNavigate }: ShowcaseBannersProps) {
         </div>
 
         {/* 4-Photo Visual Applications Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           {GALLERY_STRIP.map((item, idx) => (
             <ScrollReveal key={item.title} variant="up" delayMs={idx * 70}>
               <a
@@ -131,7 +131,7 @@ export function ShowcaseBanners({ onNavigate }: ShowcaseBannersProps) {
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/25 to-transparent" />
-                <div className="relative z-10 p-4">
+                <div className="relative z-10 p-3.5 sm:p-4">
                   <div className="text-sm font-semibold text-white leading-snug">{item.title}</div>
                   <div className="text-[11px] text-slate-200 mt-0.5">{item.caption}</div>
                 </div>

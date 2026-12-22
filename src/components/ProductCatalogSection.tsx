@@ -55,7 +55,7 @@ export function ProductCatalogSection({
           <div className="flex flex-wrap items-center gap-4">
             {/* Interactive Filter Controls */}
             <div
-              className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#EAE7DF] rounded-lg"
+              className="flex flex-wrap items-center gap-1 p-1 bg-[#EAE7DF] rounded-lg w-full sm:w-auto"
               role="tablist"
               aria-label="Filter product grades"
             >
@@ -68,7 +68,7 @@ export function ProductCatalogSection({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveFilter(f.id)}
-                    className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-2.5 sm:px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'bg-white text-[#0F291E] shadow-xs'
                         : 'text-[#4A524D] hover:text-[#0F291E]'

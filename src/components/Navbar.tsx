@@ -331,7 +331,7 @@ export function Navbar({
           : 'bg-white/88 backdrop-blur-md border-b border-[#E2DFD7]/85 shadow-sm'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[80px] lg:h-[98px] flex items-center gap-4 lg:gap-8">
+      <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 h-[80px] lg:h-[98px] flex items-center gap-2 sm:gap-4 lg:gap-8">
         {/* Zone 1: Full-Height Standalone Official Brand Logo */}
         <a
           href="/"
@@ -1246,7 +1246,7 @@ export function Navbar({
 
       {/* Mobile & Tablet Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#F7F6F2] border-t border-[#E2DFD7] px-4 py-4 space-y-1.5 max-h-[82vh] overflow-y-auto">
+        <div className="lg:hidden bg-[#F7F6F2] border-t border-[#E2DFD7] px-4 py-4 pb-8 space-y-1.5 max-h-[calc(100dvh-80px)] overflow-y-auto">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.path);
 

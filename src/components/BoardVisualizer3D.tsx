@@ -523,24 +523,25 @@ export function BoardVisualizer3D({
             )}
 
             {/* Subtle Top-Left Hint */}
-            <div className="pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-[#08110C]/75 border border-white/10 text-[11px] font-mono text-slate-300">
-              Drag to orbit · Scroll to zoom
+            <div className="pointer-events-none absolute top-3 left-3 z-10 px-2 sm:px-2.5 py-1 rounded-md bg-[#08110C]/75 border border-white/10 text-[10px] sm:text-[11px] font-mono text-slate-300">
+              <span className="sm:hidden">Drag · Pinch zoom</span>
+              <span className="hidden sm:inline">Drag to orbit · Scroll to zoom</span>
             </div>
 
             {/* Subtle Top-Right Caliper Badge */}
-            <div className="pointer-events-none absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md bg-[#08110C]/80 border border-white/12 font-mono text-xs font-semibold text-[#4ADE80] tabular-nums">
+            <div className="pointer-events-none absolute top-3 right-3 z-10 px-2 sm:px-2.5 py-1 rounded-md bg-[#08110C]/80 border border-white/12 font-mono text-[11px] sm:text-xs font-semibold text-[#4ADE80] tabular-nums">
               {thicknessMm.toFixed(1)} mm
             </div>
 
             {/* Minimal Bottom Camera View Bar (Zero Model Occlusion) */}
             <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
-              <div className="pointer-events-auto inline-flex items-center gap-0.5 p-1 rounded-lg bg-[#08110C]/85 border border-white/12">
+              <div className="pointer-events-auto inline-flex items-center gap-0.5 p-1 rounded-lg bg-[#08110C]/85 border border-white/12 max-w-[calc(100%-3rem)] sm:max-w-none overflow-x-auto">
                 {(Object.keys(CAMERA_PRESETS) as CameraPresetKey[]).map((key) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => handleSelectCameraPreset(key)}
-                    className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       cameraPreset === key
                         ? 'bg-[#15803D] text-white'
                         : 'text-slate-300 hover:text-white hover:bg-white/10'
@@ -554,7 +555,7 @@ export function BoardVisualizer3D({
               <button
                 type="button"
                 onClick={handleResetView}
-                className="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 bg-[#08110C]/85 hover:bg-[#17281F] border border-white/12 rounded-lg transition-colors cursor-pointer"
+                className="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 bg-[#08110C]/85 hover:bg-[#17281F] border border-white/12 rounded-lg transition-colors cursor-pointer shrink-0"
                 aria-label="Reset 3D view"
                 title="Reset 3D view"
               >
