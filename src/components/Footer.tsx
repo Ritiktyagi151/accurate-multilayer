@@ -76,9 +76,9 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
 
       {/* Main 4-Column Footer Grid */}
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-5 sm:pt-12 sm:pb-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div className="grid grid-cols-12 gap-x-4 gap-y-9 sm:gap-x-8 lg:gap-8">
           {/* Column 1: Brand & Overview */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="col-span-12 md:col-span-6 lg:col-span-4 space-y-4">
             <a
               href="/"
               onClick={(e) => go(e, '/')}
@@ -101,7 +101,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
           </div>
 
           {/* Column 2: All 8 Product Pages */}
-          <div className="lg:col-span-3">
+          <div className="col-span-12 md:col-span-6 lg:col-span-3">
             <h3 className="text-xs font-mono uppercase tracking-[0.12em] text-white mb-4">
               {t.footer.productGrades}
             </h3>
@@ -124,11 +124,11 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
           </div>
 
           {/* Column 3: Company Navigation */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-mono uppercase tracking-[0.12em] text-white mb-4">
+          <div className="col-span-5 md:col-span-6 lg:col-span-2 min-w-0">
+            <h3 className="text-xs font-mono uppercase tracking-[0.12em] text-white mb-3.5 sm:mb-4">
               {t.footer.company}
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 sm:space-y-2.5 text-[13px] sm:text-sm">
               {companyLinks.map((link) => (
                 <li key={link.path}>
                   <a
@@ -141,44 +141,58 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
                 </li>
               ))}
             </ul>
+
+            {/* Mobile-only phone numbers to balance height under Company links */}
+            <div className="mt-4 pt-3.5 border-t border-white/10 space-y-2 md:hidden">
+              {COMPANY_INFO.phones.map((num) => (
+                <a
+                  key={`mob-${num}`}
+                  href={`tel:${num.replace(/[^+\d]/g, '')}`}
+                  className="flex items-center gap-1.5 font-mono text-[11px] text-slate-200 hover:text-[#4ADE80] transition-colors whitespace-nowrap"
+                >
+                  <Phone className="w-3 h-3 text-[#4ADE80] shrink-0" />
+                  <span>{num}</span>
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Column 4: Locations & Email */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="col-span-7 md:col-span-6 lg:col-span-3 space-y-3.5 sm:space-y-4 min-w-0">
             <h3 className="text-xs font-mono uppercase tracking-[0.12em] text-white">
               {t.footer.plantOffices}
             </h3>
 
-            <div className="flex items-start gap-2.5 text-xs text-slate-400 leading-relaxed">
-              <MapPin className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
-              <div>
+            <div className="flex items-start gap-2 sm:gap-2.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#4ADE80] shrink-0 mt-0.5" />
+              <div className="min-w-0">
                 <div className="text-slate-200 font-medium mb-0.5">
                   {COMPANY_INFO.plantAddress.title}
                 </div>
                 {COMPANY_INFO.plantAddress.lines.map((line) => (
-                  <div key={line}>{line}</div>
+                  <div key={line} className="break-words">{line}</div>
                 ))}
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5 text-xs text-slate-400 leading-relaxed">
-              <MapPin className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
-              <div>
+            <div className="flex items-start gap-2 sm:gap-2.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500 shrink-0 mt-0.5" />
+              <div className="min-w-0">
                 <div className="text-slate-200 font-medium mb-0.5">
                   {COMPANY_INFO.registeredAddress.title}
                 </div>
                 {COMPANY_INFO.registeredAddress.lines.map((line) => (
-                  <div key={line}>{line}</div>
+                  <div key={line} className="break-words">{line}</div>
                 ))}
               </div>
             </div>
 
-            <div className="pt-1 space-y-1.5">
+            <div className="pt-1 space-y-1.5 min-w-0">
               {COMPANY_INFO.phones.map((num) => (
                 <a
                   key={num}
                   href={`tel:${num.replace(/[^+\d]/g, '')}`}
-                  className="flex items-center gap-2 font-mono text-xs text-slate-200 hover:text-[#4ADE80] transition-colors whitespace-nowrap"
+                  className="hidden md:flex items-center gap-2 font-mono text-xs text-slate-200 hover:text-[#4ADE80] transition-colors whitespace-nowrap"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
                   <span>{num}</span>
@@ -188,9 +202,9 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
                 <a
                   key={addr}
                   href={`mailto:${addr}`}
-                  className="flex items-center gap-2 text-xs text-slate-300 hover:text-[#4ADE80] transition-colors"
+                  className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate-300 hover:text-[#4ADE80] transition-colors min-w-0"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
+                  <Mail className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#4ADE80] shrink-0" />
                   <span className="truncate">{addr}</span>
                 </a>
               ))}
@@ -215,16 +229,30 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
 
       {/* Bottom Legal Strip */}
       <div className="border-t border-white/10 bg-[#050B08]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-20 sm:py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-2 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="text-slate-400">
               © {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.
             </span>
-            <span aria-hidden="true">·</span>
-            <span>Greater Noida, UP · New Delhi, India</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span className="text-slate-500">Greater Noida, UP · New Delhi, India</span>
           </div>
 
-          <span className="text-slate-400">FSC Certified · 100% Recycled Rigid Paper Boards</span>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-slate-400">
+            <span>FSC Certified · 100% Recycled Rigid Paper Boards</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span data-no-translate>
+              Design and developed by{' '}
+              <a
+                href="https://www.jaiviktechnology.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#4ADE80] hover:text-white underline underline-offset-2 transition-colors font-medium"
+              >
+                Jaivik Technology India Pvt Ltd
+              </a>
+            </span>
+          </div>
         </div>
       </div>
     </footer>

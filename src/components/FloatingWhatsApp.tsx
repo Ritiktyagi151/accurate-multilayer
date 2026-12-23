@@ -28,16 +28,16 @@ export function FloatingWhatsApp() {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
-        className="relative inline-flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white shadow-xl shadow-[#07130C]/25 transition-transform duration-200 hover:scale-108 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25D366]"
+        className="relative inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white ring-2 ring-white/90 shadow-[0_6px_20px_rgba(7,19,12,0.38)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25D366]"
       >
         <span
           aria-hidden="true"
-          className="wa-pulse-ring absolute inset-0 rounded-full bg-[#25D366]/55 pointer-events-none"
+          className="wa-pulse-ring absolute -inset-0.5 rounded-full bg-[#25D366]/35 pointer-events-none"
         />
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
-          className="relative z-10 w-7 h-7"
+          className="relative z-10 block w-6 h-6 sm:w-7 sm:h-7"
           aria-hidden="true"
         >
           <path d={WHATSAPP_ICON_PATH} />
