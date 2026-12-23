@@ -20,6 +20,7 @@ import { GsmChartPage } from './components/GsmChartPage';
 import { HeroSection } from './components/HeroSection';
 import { IndustriesPage } from './components/IndustriesPage';
 import { Navbar, RoutePath } from './components/Navbar';
+import { PageLoadingBar } from './components/PageLoadingBar';
 import { ProductCatalogSection } from './components/ProductCatalogSection';
 import { ProductDetailPage } from './components/ProductDetailPage';
 import { ProductsDirectoryPage } from './components/ProductsDirectoryPage';
@@ -27,6 +28,7 @@ import { QuoteContactSection } from './components/QuoteContactSection';
 import { QuoteModal } from './components/QuoteModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ShowcaseBanners } from './components/ShowcaseBanners';
+import { SitePreloader } from './components/SitePreloader';
 import { BLOG_POSTS } from './data/blogData';
 import { BOARD_GRADES, BUYER_FAQS, COMPANY_INFO } from './data/companyData';
 import { applyRouteSeo } from './utils/seo';
@@ -366,6 +368,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#1A1D1B]">
+      <SitePreloader />
+      <PageLoadingBar routeKey={currentPath} />
       <ScrollProgressBar />
       <Navbar
         currentPath={currentPath}
