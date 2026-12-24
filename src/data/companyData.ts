@@ -724,20 +724,20 @@ export const PLANT_GALLERY = [
   {
     title: 'Automated Multi-Ply Lamination Line',
     caption: 'High-speed calender rollers bond recycled plies to uniform thickness.',
-    image: '/src/assets/images/manufacturing_plant_facility_1797426874296.jpg',
-    alt: 'Automated multi-ply paperboard lamination and rotary sheeting line in Greater Noida',
+    image: '/src/assets/images/lamination_calender_rollers_1798106361739.jpg',
+    alt: 'Heavy steel calender lamination rollers pressing multi-ply grey recycled paperboard sheets at Greater Noida plant',
   },
   {
     title: 'Micrometer & Moisture Quality Lab',
     caption: 'Every production lot is verified to ±0.05 mm thickness and ±3% GSM tolerances.',
-    image: '/src/assets/images/quality_testing_lab_1797675860266.jpg',
-    alt: 'Quality testing technician checking rigid greyboard caliper with digital micrometer',
+    image: '/src/assets/images/micrometer_qa_lab_1798106363903.jpg',
+    alt: 'Quality testing technician measuring thick rigid kappa board caliper with a digital micrometer beside GSM balance scale',
   },
   {
     title: 'Shrink-Wrapped Palletized Dispatch',
     caption: 'Moisture-guarded bundles stacked cleanly for pan-India and export transit.',
-    image: '/src/assets/images/palletized_shrink_dispatch_1797675861953.jpg',
-    alt: 'Shrink-wrapped pallets of rigid boards ready for dispatch in Greater Noida warehouse',
+    image: '/src/assets/images/shrink_wrapped_pallets_1798106365267.jpg',
+    alt: 'Wooden pallets of thick grey rigid paperboard sheets shrink-wrapped with corner guards and green strapping ready for dispatch',
   },
 ];
 

@@ -12,10 +12,12 @@ import { BoardVisualizer3D } from './components/BoardVisualizer3D';
 import { CapabilitiesAndIndustries } from './components/CapabilitiesAndIndustries';
 import { CapabilitiesPage } from './components/CapabilitiesPage';
 import { CareersPage } from './components/CareersPage';
+import { CertificationsPage } from './components/CertificationsPage';
 import { ContactPage } from './components/ContactPage';
 import { ExhibitionsPage } from './components/ExhibitionsPage';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
+import { GlobalReachVideoSection } from './components/GlobalReachVideoSection';
 import { GsmChartPage } from './components/GsmChartPage';
 import { HeroSection } from './components/HeroSection';
 import { IndustriesPage } from './components/IndustriesPage';
@@ -268,6 +270,17 @@ export default function App() {
       return;
     }
 
+    if (currentPath === '/certifications') {
+      applyRouteSeo({
+        title: 'Certifications & FSC™ Certificate | Accurate Multilayer Papers LLP',
+        description:
+          'View Accurate Multilayer Papers LLP official FSC Chain of Custody certificate (SCS-COC-006596, FSC-C145729), ISO 9001:2015, and RoHS compliance standards.',
+        path: '/certifications',
+        ogImage: '/assets/certifications/fsc-certificate.jpg',
+      });
+      return;
+    }
+
     if (currentPath === '/blog') {
       applyRouteSeo({
         title: 'Blog & Packaging Insights | Accurate Multilayer Papers LLP',
@@ -386,6 +399,7 @@ export default function App() {
           currentPath === '/contact' ||
           currentPath === '/gsm-chart' ||
           currentPath === '/exhibitions' ||
+          currentPath === '/certifications' ||
           currentPath === '/blog' ||
           currentPath.startsWith('/blog/') ||
           currentPath === '/careers'
@@ -427,6 +441,12 @@ export default function App() {
         ) : currentPath === '/exhibitions' ? (
           <ExhibitionsPage
             onBackHome={() => navigate('/')}
+            onRequestQuote={() => openQuoteModal()}
+          />
+        ) : currentPath === '/certifications' ? (
+          <CertificationsPage
+            onBackHome={() => navigate('/')}
+            onOpenContactPage={() => navigate('/contact')}
             onRequestQuote={() => openQuoteModal()}
           />
         ) : matchedPost ? (
@@ -489,6 +509,8 @@ export default function App() {
             />
 
             <AboutSustainabilitySection onOpenAboutPage={() => navigate('/about')} />
+
+            <GlobalReachVideoSection onRequestQuote={() => openQuoteModal()} />
 
             <QuoteContactSection
               preselectedGradeName={quotePreset.gradeName}

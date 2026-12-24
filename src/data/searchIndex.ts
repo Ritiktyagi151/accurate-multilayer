@@ -155,6 +155,15 @@ function buildSearchIndex(): SearchResult[] {
       keywords: 'exhibitions events expo trade show paperex printpack packplus fair stall meeting',
     },
     {
+      id: 'page-certifications',
+      group: 'GSM & Pages',
+      title: 'Certifications & FSC Certificate',
+      subtitle: 'SCS-COC-006596 · FSC-C145729 · ISO 9001:2015 · RoHS',
+      path: '/certifications',
+      keywords:
+        'certifications certificate fsc scs coc 006596 c145729 a000521 iso 9001 rohs audit compliance recycled',
+    },
+    {
       id: 'page-blog',
       group: 'GSM & Pages',
       title: 'Blog & Technical Insights',

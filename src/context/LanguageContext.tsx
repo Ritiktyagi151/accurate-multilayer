@@ -39,6 +39,7 @@ interface TranslationBundle {
     gsmChart: string;
     contact: string;
     exhibitions: string;
+    certifications: string;
     blog: string;
     careers: string;
     search: string;
@@ -127,6 +128,7 @@ const EN: TranslationBundle = {
     gsmChart: 'GSM Chart',
     contact: 'Contact',
     exhibitions: 'Exhibitions & Events',
+    certifications: 'Certifications',
     blog: 'Blog',
     careers: 'Careers',
     search: 'Search',
@@ -254,6 +256,7 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       gsmChart: 'GSM चार्ट',
       contact: 'संपर्क करें',
       exhibitions: 'प्रदर्शनी और इवेंट्स',
+      certifications: 'सर्टिफिकेशन',
       blog: 'ब्लॉग',
       careers: 'करियर',
       search: 'खोजें',
@@ -389,6 +392,7 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: 'Países populares',
       allCountries: 'Todos los países',
       exhibitions: 'Ferias y Eventos',
+      certifications: 'Certificaciones',
       blog: 'Blog',
       careers: 'Carreras',
       compareAllGrades: 'Comparar los 8 grados',
@@ -437,6 +441,7 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: 'Pays populaires',
       allCountries: 'Tous les pays',
       exhibitions: 'Salons & Événements',
+      certifications: 'Certifications',
       blog: 'Blog',
       careers: 'Carrières',
       compareAllGrades: 'Comparer les 8 grades',
@@ -485,6 +490,7 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: 'Beliebte Länder',
       allCountries: 'Alle Länder',
       exhibitions: 'Messen & Events',
+      certifications: 'Zertifizierungen',
       blog: 'Blog',
       careers: 'Karriere',
       compareAllGrades: 'Alle 8 Sorten vergleichen',
@@ -533,6 +539,7 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: 'الدول الشائعة',
       allCountries: 'جميع الدول',
       exhibitions: 'المعارض والفعاليات',
+      certifications: 'الشهادات',
       blog: 'المدونة',
       careers: 'الوظائف',
       compareAllGrades: 'مقارنة الدرجات الـ 8',
@@ -581,6 +588,7 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: '常用国家',
       allCountries: '所有国家',
       exhibitions: '展会与活动',
+      certifications: '资质认证',
       blog: '行业资讯',
       careers: '加入我们',
       compareAllGrades: '对比全部 8 种规格',
@@ -629,6 +637,7 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: '人気の国',
       allCountries: 'すべての国',
       exhibitions: '展示会・イベント',
+      certifications: '認証・規格',
       blog: 'ブログ',
       careers: '採用情報',
       compareAllGrades: '全8グレードを比較',

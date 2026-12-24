@@ -35,6 +35,7 @@ export type RoutePath =
   | '/capabilities'
   | '/gsm-chart'
   | '/exhibitions'
+  | '/certifications'
   | '/blog'
   | `/blog/${string}`
   | '/careers'
@@ -59,9 +60,10 @@ function SearchGroupIcon({ group }: { group: SearchResultGroup }) {
 }
 
 const TOP_NAV_ITEMS: {
-  key: 'exhibitions' | 'blog' | 'careers';
+  key: 'certifications' | 'exhibitions' | 'blog' | 'careers';
   path: RoutePath;
 }[] = [
+  { key: 'certifications', path: '/certifications' },
   { key: 'exhibitions', path: '/exhibitions' },
   { key: 'blog', path: '/blog' },
   { key: 'careers', path: '/careers' },
@@ -143,6 +145,7 @@ export function Navbar({
     currentPath === '/contact' ||
     currentPath === '/gsm-chart' ||
     currentPath === '/exhibitions' ||
+    currentPath === '/certifications' ||
     currentPath === '/blog' ||
     currentPath.startsWith('/blog/') ||
     currentPath === '/careers';
@@ -412,7 +415,7 @@ export function Navbar({
             {/* Right Utility Links + Divider + Country Selector & Search */}
             <div className="flex items-center gap-4 xl:gap-5 shrink-0">
               <nav
-                className={`flex items-center gap-5 xl:gap-6 text-[12.5px] font-medium ${
+                className={`flex items-center gap-4 xl:gap-5 text-[12.5px] font-medium ${
                   isTransparent ? 'text-white/90' : 'text-[#4A524D]'
                 }`}
                 aria-label="Company & Media Navigation"
