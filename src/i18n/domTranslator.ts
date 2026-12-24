@@ -226,7 +226,7 @@ function isSkippedElement(el: Element | null): boolean {
   return false;
 }
 
-function processTextNode(node: Text) {
+function processTextNode(node: Text, fromObserver = false) {
   const parent = node.parentElement;
   if (!parent || isSkippedElement(parent)) return;
 
@@ -235,16 +235,22 @@ function processTextNode(node: Text) {
 
   // If React updated this node with fresh content, capture the new original English value
   let orig = originalTextMap.get(node);
-  if (orig === undefined || (lastWritten !== undefined && currentVal !== lastWritten)) {
+  if (
+    orig === undefined ||
+    (fromObserver && currentVal !== lastWritten) ||
+    (lastWritten !== undefined && currentVal !== lastWritten)
+  ) {
     orig = currentVal;
     originalTextMap.set(node, orig);
+    lastWrittenTextMap.delete(node);
   }
 
   if (activeLang === 'en') {
-    if (currentVal !== orig) {
+    // Only restore if we previously wrote a translation into this node
+    if (lastWrittenTextMap.has(node) && currentVal !== orig) {
       node.nodeValue = orig;
-      lastWrittenTextMap.set(node, orig);
     }
+    lastWrittenTextMap.delete(node);
     return;
   }
 
@@ -261,7 +267,7 @@ function processTextNode(node: Text) {
   }
 }
 
-function processElementAttrs(el: Element) {
+function processElementAttrs(el: Element, fromObserver = false) {
   if (isSkippedElement(el)) return;
   let origStore = originalAttrMap.get(el);
   let lastStore = lastWrittenAttrMap.get(el);
@@ -279,16 +285,21 @@ function processElementAttrs(el: Element) {
       lastWrittenAttrMap.set(el, lastStore);
     }
 
-    if (origStore[attr] === undefined || (lastStore[attr] !== undefined && val !== lastStore[attr])) {
+    if (
+      origStore[attr] === undefined ||
+      (fromObserver && val !== lastStore[attr]) ||
+      (lastStore[attr] !== undefined && val !== lastStore[attr])
+    ) {
       origStore[attr] = val;
+      delete lastStore[attr];
     }
     const orig = origStore[attr]!;
 
     if (activeLang === 'en') {
-      if (val !== orig) {
+      if (lastStore[attr] !== undefined && val !== orig) {
         el.setAttribute(attr, orig);
-        lastStore[attr] = orig;
       }
+      delete lastStore[attr];
       continue;
     }
 
@@ -301,9 +312,9 @@ function processElementAttrs(el: Element) {
   }
 }
 
-function walkSubtree(root: Node) {
+function walkSubtree(root: Node, fromObserver = false) {
   if (root.nodeType === Node.TEXT_NODE) {
-    processTextNode(root as Text);
+    processTextNode(root as Text, fromObserver);
     return;
   }
   if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) {
@@ -312,18 +323,18 @@ function walkSubtree(root: Node) {
 
   if (root.nodeType === Node.ELEMENT_NODE) {
     if (isSkippedElement(root as Element)) return;
-    processElementAttrs(root as Element);
+    processElementAttrs(root as Element, fromObserver);
   }
 
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
   let cur = walker.nextNode();
   while (cur) {
     if (cur.nodeType === Node.TEXT_NODE) {
-      processTextNode(cur as Text);
+      processTextNode(cur as Text, fromObserver);
     } else if (cur.nodeType === Node.ELEMENT_NODE) {
       const el = cur as Element;
       if (!isSkippedElement(el)) {
-        processElementAttrs(el);
+        processElementAttrs(el, fromObserver);
       }
     }
     cur = walker.nextNode();
@@ -343,7 +354,7 @@ function flushDirty() {
     dirtyNodes.clear();
     for (const n of nodes) {
       if (document.body.contains(n)) {
-        walkSubtree(n);
+        walkSubtree(n, true);
       }
     }
   } finally {

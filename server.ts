@@ -148,6 +148,14 @@ function isSameOrigin(req: Request): boolean {
     .map((h) => h.trim().toLowerCase())
     .filter(Boolean);
 
+  if (process.env.APP_URL) {
+    try {
+      allowedHosts.push(new URL(process.env.APP_URL).host.toLowerCase());
+    } catch {
+      // Ignore invalid APP_URL format
+    }
+  }
+
   return allowedHosts.includes(originHost);
 }
 

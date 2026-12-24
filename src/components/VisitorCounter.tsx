@@ -31,7 +31,10 @@ export function VisitorCounter() {
       <span className="text-xs font-medium uppercase tracking-[0.08em] text-[#5B635E]">
         {t.visitorCounter.label}
       </span>
-      <span className="font-mono text-lg font-semibold text-[#0F291E] tabular-nums min-w-[3ch] text-right">
+      <span
+        data-no-translate
+        className="font-mono text-lg font-semibold text-[#0F291E] tabular-nums min-w-[3ch] text-right"
+      >
         {!loaded ? '…' : total !== null ? numberFormatter.format(total) : '—'}
       </span>
     </div>
