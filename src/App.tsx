@@ -12,7 +12,6 @@ import { BoardVisualizer3D } from './components/BoardVisualizer3D';
 import { CapabilitiesAndIndustries } from './components/CapabilitiesAndIndustries';
 import { CapabilitiesPage } from './components/CapabilitiesPage';
 import { CareersPage } from './components/CareersPage';
-import { CertificationsPage } from './components/CertificationsPage';
 import { ContactPage } from './components/ContactPage';
 import { ExhibitionsPage } from './components/ExhibitionsPage';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -270,17 +269,6 @@ export default function App() {
       return;
     }
 
-    if (currentPath === '/certifications') {
-      applyRouteSeo({
-        title: 'Certifications & FSC™ Certificate | Accurate Multilayer Papers LLP',
-        description:
-          'View Accurate Multilayer Papers LLP official FSC Chain of Custody certificate (SCS-COC-006596, FSC-C145729), ISO 9001:2015, and RoHS compliance standards.',
-        path: '/certifications',
-        ogImage: '/assets/certifications/fsc-certificate.jpg',
-      });
-      return;
-    }
-
     if (currentPath === '/blog') {
       applyRouteSeo({
         title: 'Blog & Packaging Insights | Accurate Multilayer Papers LLP',
@@ -399,7 +387,6 @@ export default function App() {
           currentPath === '/contact' ||
           currentPath === '/gsm-chart' ||
           currentPath === '/exhibitions' ||
-          currentPath === '/certifications' ||
           currentPath === '/blog' ||
           currentPath.startsWith('/blog/') ||
           currentPath === '/careers'
@@ -443,12 +430,6 @@ export default function App() {
             onBackHome={() => navigate('/')}
             onRequestQuote={() => openQuoteModal()}
           />
-        ) : currentPath === '/certifications' ? (
-          <CertificationsPage
-            onBackHome={() => navigate('/')}
-            onOpenContactPage={() => navigate('/contact')}
-            onRequestQuote={() => openQuoteModal()}
-          />
         ) : matchedPost ? (
           <BlogDetailPage
             post={matchedPost}
@@ -471,6 +452,7 @@ export default function App() {
           <AboutPage
             onBackHome={() => navigate('/')}
             onOpenProductsDirectory={() => navigate('/products')}
+            onOpenProductPage={(id) => navigate(`/products/${id}`)}
             onOpenContactPage={() => navigate('/contact')}
           />
         ) : currentPath === '/contact' ? (

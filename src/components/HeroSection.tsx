@@ -26,10 +26,10 @@ interface HeroSlide {
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'kappa-boards',
-    eyebrow: 'Greater Noida, India · FSC Certified Manufacturing',
+    eyebrow: 'Greater Noida, India · Rigid Board Manufacturing',
     headline: 'Engineered Multilayer Rigid Boards for Iconic Packaging',
     subcopy:
-      'High-density, 100% recycled grey, white, kraft, and carbon-black kappa boards calibrated from 1.0 mm to 3.5 mm for zero-warp box conversion.',
+      'High-density, 100% recycled grey, white, kraft, and carbon-black kappa boards calibrated from 1.0 mm to 4.0 mm (660 to 2,640 GSM) for zero-warp box conversion.',
     image: '/src/assets/images/banner_hero_kappa_showcase_1797837279104.jpg',
     thumbLabel: 'Kappa Boards',
     alt: 'Fanned stack of multilayer charcoal black, kraft, white, and grey rigid kappa boards on dark basalt stone',
@@ -87,7 +87,7 @@ const MINI_BANNERS: {
 }[] = [
   {
     title: 'Grey & White Kappa Boards',
-    subtitle: '1.0 – 3.5 mm · Bookbinding & Rigid Boxes',
+    subtitle: '1.0 – 4.0 mm · Bookbinding & Rigid Boxes',
     image: '/src/assets/images/grey_white_kappa_sheets_1797675859075.jpg',
     alt: 'Grey and white laminated rigid kappa board sheets fanned out',
     path: '/products/white-grey',

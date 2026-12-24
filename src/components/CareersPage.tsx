@@ -27,13 +27,13 @@ const OPEN_ROLES: Role[] = [
       'Oversee automated multi-ply rigid board lamination, calendering pressure settings, and shift throughput targets.',
   },
   {
-    id: 'qa-engineer',
-    title: 'Quality Assurance Engineer (Caliper & GSM Lab)',
-    department: 'Quality Control',
+    id: 'store-manager',
+    title: 'Store Manager',
+    department: 'Store & Inventory',
     location: 'Greater Noida Plant',
     type: 'Full-Time',
     summary:
-      'Maintain ±0.05 mm thickness, ±3% GSM, and 8 ± 2% moisture compliance across incoming pulp and finished pallets.',
+      'Oversee raw material and finished rigid board inventory, maintain accurate inward/outward stock records, and coordinate smooth dispatch operations at our Greater Noida plant.',
   },
   {
     id: 'b2b-sales',

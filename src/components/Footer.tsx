@@ -20,6 +20,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
     { label: t.footer.links.capabilities, path: '/capabilities' },
     { label: t.footer.links.gsmChart, path: '/gsm-chart' },
     { label: t.footer.links.about, path: '/about' },
+    { label: t.nav.blog, path: '/blog' },
     { label: t.footer.links.contact, path: '/contact' },
   ];
 
@@ -89,7 +90,7 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
             </a>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               North India’s pioneer manufacturer of 100% recycled multilayer rigid kappa boards,
-              food-grade PE boards, and die-cut hospitality coasters since {COMPANY_INFO.established}.
+              food-grade PE boards, and die-cut hospitality coasters.
             </p>
 
             <div className="pt-3">
@@ -163,29 +164,41 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
               {t.footer.plantOffices}
             </h3>
 
-            <div className="flex items-start gap-2 sm:gap-2.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+            <a
+              href={COMPANY_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open location in Google Maps"
+              className="flex items-start gap-2 sm:gap-2.5 text-[11px] sm:text-xs text-slate-400 hover:text-[#4ADE80] leading-relaxed transition-colors group"
+            >
               <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#4ADE80] shrink-0 mt-0.5" />
               <div className="min-w-0">
-                <div className="text-slate-200 font-medium mb-0.5">
+                <div className="text-slate-200 group-hover:text-[#4ADE80] font-medium mb-0.5 transition-colors">
                   {COMPANY_INFO.plantAddress.title}
                 </div>
                 {COMPANY_INFO.plantAddress.lines.map((line) => (
                   <div key={line} className="break-words">{line}</div>
                 ))}
               </div>
-            </div>
+            </a>
 
-            <div className="flex items-start gap-2 sm:gap-2.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
-              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500 shrink-0 mt-0.5" />
+            <a
+              href={COMPANY_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open location in Google Maps"
+              className="flex items-start gap-2 sm:gap-2.5 text-[11px] sm:text-xs text-slate-400 hover:text-[#4ADE80] leading-relaxed transition-colors group"
+            >
+              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500 group-hover:text-[#4ADE80] shrink-0 mt-0.5 transition-colors" />
               <div className="min-w-0">
-                <div className="text-slate-200 font-medium mb-0.5">
+                <div className="text-slate-200 group-hover:text-[#4ADE80] font-medium mb-0.5 transition-colors">
                   {COMPANY_INFO.registeredAddress.title}
                 </div>
                 {COMPANY_INFO.registeredAddress.lines.map((line) => (
                   <div key={line} className="break-words">{line}</div>
                 ))}
               </div>
-            </div>
+            </a>
 
             <div className="pt-1 space-y-1.5 min-w-0">
               {COMPANY_INFO.phones.map((num) => (
@@ -235,7 +248,14 @@ export function Footer({ onNavigate, onOpenQuoteModal }: FooterProps) {
               © {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.
             </span>
             <span aria-hidden="true" className="hidden sm:inline">·</span>
-            <span className="text-slate-500">Greater Noida, UP · New Delhi, India</span>
+            <a
+              href={COMPANY_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-500 hover:text-[#4ADE80] transition-colors"
+            >
+              Greater Noida, UP · New Delhi, India
+            </a>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-slate-400">

@@ -1,71 +1,19 @@
-import { ArrowLeft, ArrowRight, Camera, CheckCircle2, Leaf } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import {
-  CERTIFICATIONS,
-  COMPANY_INFO,
-  ENGINEERING_SPECS,
-  INDUSTRIES,
-  PLANT_GALLERY,
-} from '../data/companyData';
-import { CertificationBadges } from './CertificationBadges';
+import { ArrowLeft, ArrowRight, Leaf } from 'lucide-react';
+import { useEffect } from 'react';
+import { COMPANY_INFO, INDUSTRIES, PLANT_GALLERY } from '../data/companyData';
 import { ScrollReveal } from './ScrollReveal';
 
 interface AboutPageProps {
   onBackHome: () => void;
   onOpenProductsDirectory: () => void;
+  onOpenProductPage?: (gradeId: string) => void;
   onOpenContactPage: () => void;
 }
-
-const SUSTAINABILITY_PILLARS = [
-  {
-    title: '01. Waste-to-Wealth Recovery',
-    text: 'Every tonne of Accurate rigid board diverts post-consumer and industrial paper scrap from landfills into long-life structural packaging.',
-  },
-  {
-    title: '02. Zero-Pollution Closed Loop',
-    text: 'Our Greater Noida plant operates closed-loop water recycling and clean lamination chemistry without toxic effluent discharge.',
-  },
-  {
-    title: '03. FSC Responsible Sourcing',
-    text: 'Certified material custody ensures packaging converters and global consumer electronics brands meet strict ESG audits.',
-  },
-];
-
-const DESIGNATED_PARTNERS = [
-  {
-    id: 'akshay-jain',
-    name: 'AKSHAY JAIN',
-    role: 'Designated Partner',
-    initials: 'AJ',
-    photo: '/assets/directors/akshay-jain.jpg',
-  },
-  {
-    id: 'amit-kumar-goyal',
-    name: 'AMIT KUMAR GOYAL',
-    role: 'Designated Partner',
-    initials: 'AG',
-    photo: '/assets/directors/amit-kumar-goyal.jpg',
-  },
-  {
-    id: 'ashwani-mangal',
-    name: 'ASHWANI MANGAL',
-    role: 'Designated Partner',
-    initials: 'AM',
-    photo: '/assets/directors/ashwani-mangal.jpg',
-  },
-  {
-    id: 'ankur-bansal',
-    name: 'ANKUR BANSAL',
-    role: 'Designated Partner',
-    initials: 'AB',
-    photo: '/assets/directors/ankur-bansal.jpg',
-  },
-];
 
 const KEY_FACTS = [
   { value: 'Est. 2015', label: 'Incorporated 24 Jun 2015' },
   { value: '1,500–2,000 MT', label: 'Monthly Mill Capacity' },
-  { value: '1.0 – 3.5 mm', label: 'Calendered Caliper (±0.05 mm)' },
+  { value: '1.0 – 4.0 mm', label: '660 – 2,640 GSM · Caliper ±0.05 mm' },
   { value: '100% Recycled', label: 'FSC™ C145729 · Zero Pollution' },
 ];
 
@@ -95,10 +43,9 @@ const PROCESS_STEPS = [
 export function AboutPage({
   onBackHome,
   onOpenProductsDirectory,
+  onOpenProductPage,
   onOpenContactPage,
 }: AboutPageProps) {
-  const [missingPhotos, setMissingPhotos] = useState<Record<string, boolean>>({});
-
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -272,7 +219,7 @@ export function AboutPage({
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           <ScrollReveal variant="left">
             <div className="h-full p-7 rounded-2xl bg-white/5 border border-white/12">
-              <h2 className="text-xl font-semibold text-white mb-3">01. Our Vision</h2>
+              <h2 className="text-xl font-semibold text-white mb-3">Our Vision</h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {COMPANY_INFO.vision}
               </p>
@@ -280,105 +227,12 @@ export function AboutPage({
           </ScrollReveal>
           <ScrollReveal variant="right" delayMs={90}>
             <div className="h-full p-7 rounded-2xl bg-white/5 border border-white/12">
-              <h2 className="text-xl font-semibold text-white mb-3">02. Our Mission</h2>
+              <h2 className="text-xl font-semibold text-white mb-3">Our Mission</h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {COMPANY_INFO.mission}
               </p>
             </div>
           </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Sustainability Pillars */}
-      <section className="py-16 sm:py-20 bg-white border-b border-[#E2DFD7]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-2">
-              Environmental Stewardship
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F291E]">
-              Built on a Zero-Pollution Circular Model
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SUSTAINABILITY_PILLARS.map((p, index) => (
-              <ScrollReveal key={p.title} variant="up" delayMs={index * 90}>
-                <div className="h-full p-6 rounded-xl bg-[#F7F6F2] border border-[#E2DFD7]">
-                  <h3 className="text-lg font-semibold text-[#0F291E]">{p.title}</h3>
-                  <p className="mt-2 text-sm text-[#4A524D] leading-relaxed">{p.text}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Dedicated Directors & Designated Partners Section */}
-      <section
-        id="directors"
-        className="py-16 sm:py-20 bg-[#F7F6F2] border-b border-[#E2DFD7]"
-      >
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-2">
-              Leadership · Designated Partners
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F291E]">
-              Our Directors &amp; Leadership
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#4A524D] leading-relaxed">
-              Guided by our four designated partners overseeing manufacturing excellence,
-              sustainability standards, and pan-India growth at Accurate Multilayer Papers LLP.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {DESIGNATED_PARTNERS.map((partner, idx) => {
-              const showFallback = Boolean(missingPhotos[partner.id]);
-              return (
-                <ScrollReveal key={partner.id} variant="up" delayMs={idx * 70}>
-                  <article className="h-full rounded-2xl overflow-hidden bg-white border border-[#E2DFD7] flex flex-col">
-                    <div className="relative aspect-[4/5] bg-gradient-to-b from-[#0F291E] to-[#173A2B] flex flex-col items-center justify-center overflow-hidden">
-                      {!showFallback ? (
-                        <img
-                          src={partner.photo}
-                          alt={`${partner.name} — ${partner.role}`}
-                          loading="lazy"
-                          onError={() =>
-                            setMissingPhotos((prev) => ({ ...prev, [partner.id]: true }))
-                          }
-                          className="w-full h-full object-cover object-top"
-                        />
-                      ) : (
-                        <div className="flex flex-col items-center justify-center gap-3 px-4 text-center">
-                          <div className="w-20 h-20 rounded-full bg-white/10 border border-white/20 text-[#4ADE80] font-display text-2xl font-bold flex items-center justify-center tracking-wide">
-                            {partner.initials}
-                          </div>
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-slate-300/80">
-                            <Camera className="w-3.5 h-3.5 text-[#4ADE80]" />
-                            Photo Upload Ready
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="p-5 text-center">
-                      <h3
-                        data-no-translate
-                        className="font-display text-base font-bold text-[#0F291E] leading-snug"
-                      >
-                        {partner.name}
-                      </h3>
-                      <p className="mt-1 text-xs font-mono uppercase tracking-wider text-[#15803D]">
-                        {partner.role}
-                      </p>
-                    </div>
-                  </article>
-                </ScrollReveal>
-              );
-            })}
-          </div>
         </div>
       </section>
 
@@ -436,92 +290,73 @@ export function AboutPage({
         </div>
       </section>
 
-      {/* Capabilities Snapshot & Certifications */}
-      <section className="py-16 sm:py-20 bg-[#F7F6F2] border-b border-[#E2DFD7]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div>
-            <div className="max-w-2xl mb-8">
-              <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-2">
-                Mill Standards &amp; Capacity
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F291E]">
-                Key Engineering Specifications
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {ENGINEERING_SPECS.map((spec) => (
-                <div
-                  key={spec.label}
-                  className="p-5 rounded-xl bg-white border border-[#E2DFD7] space-y-1.5"
-                >
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#5B635E]">
-                    {spec.label}
-                  </div>
-                  <div className="font-mono text-sm sm:text-[15px] font-semibold text-[#0F291E] tabular-nums">
-                    {spec.value}
-                  </div>
-                  <div className="text-xs text-[#4A524D] leading-relaxed">{spec.detail}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#0B1912] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="space-y-4 max-w-xl">
-              <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-[#4ADE80] mb-1.5">
-                  Verified Compliance
-                </p>
-                <h3 className="font-display text-xl sm:text-2xl font-bold">
-                  Certifications &amp; Quality Standards
-                </h3>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {CERTIFICATIONS.map((cert) => (
-                  <div key={cert.name} className="flex items-start gap-2 text-xs text-slate-200">
-                    <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
-                    <span>
-                      <strong className="text-white" data-no-translate>
-                        {cert.name}
-                      </strong>{' '}
-                      — {cert.detail}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="shrink-0">
-              <CertificationBadges layout="inline" />
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Industries Gallery */}
-      <section className="py-16 sm:py-20 bg-white border-b border-[#E2DFD7]">
+      <section className="py-16 sm:py-20 bg-[#F7F6F2] border-b border-[#E2DFD7]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F291E] mb-8">
-            Sectors Powered by Accurate Boards
-          </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F291E]">
+              <a
+                href="/products"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenProductsDirectory();
+                }}
+                className="hover:text-[#15803D] transition-colors"
+              >
+                Sectors Powered by Accurate Boards
+              </a>
+            </h2>
+
+            <a
+              href="/products"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenProductsDirectory();
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] hover:text-[#0F291E] transition-colors shrink-0 self-start sm:self-auto"
+            >
+              View All Products
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {INDUSTRIES.map((ind, index) => (
               <ScrollReveal key={ind.title} variant="scale" delayMs={(index % 3) * 80}>
-                <div className="h-full rounded-xl overflow-hidden bg-[#F7F6F2] border border-[#E2DFD7]">
-                  <div className="aspect-[4/3] bg-[#EAE7DF]">
+                <a
+                  href={`/products/${ind.productId}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onOpenProductPage) {
+                      onOpenProductPage(ind.productId);
+                    } else {
+                      onOpenProductsDirectory();
+                    }
+                  }}
+                  className="group card-lift h-full rounded-xl overflow-hidden bg-white border border-[#E2DFD7] hover:border-[#15803D] flex flex-col transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]"
+                >
+                  <div className="aspect-[4/3] bg-[#EAE7DF] overflow-hidden">
                     <img
                       src={ind.image}
                       alt={ind.alt}
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-5">
-                    <h3 className="text-base font-semibold text-[#0F291E]">{ind.title}</h3>
-                    <p className="mt-1 text-sm text-[#4A524D]">{ind.subtitle}</p>
+                  <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                      <h3 className="text-base font-semibold text-[#0F291E] group-hover:text-[#15803D] transition-colors">
+                        {ind.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-[#4A524D]">{ind.subtitle}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803D]">
+                      {ind.productLabel}
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </span>
                   </div>
-                </div>
+                </a>
               </ScrollReveal>
             ))}
           </div>
@@ -529,7 +364,7 @@ export function AboutPage({
       </section>
 
       {/* Closing CTA */}
-      <section className="py-14 sm:py-16 bg-[#F7F6F2]">
+      <section className="py-14 sm:py-16 bg-white">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-xl">
             <p className="text-xs font-mono uppercase tracking-wider text-[#15803D] mb-1.5">
@@ -539,8 +374,16 @@ export function AboutPage({
               Need Mill-Direct Rigid Board Supply or Samples?
             </h2>
             <p className="mt-2 text-sm text-[#4A524D] leading-relaxed">
-              Connect with our team at {COMPANY_INFO.plantAddress.lines.join(', ')} for custom sheet
-              sizes, technical datasheets, and swatch sample kits.
+              Connect with our team at{' '}
+              <a
+                href={COMPANY_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#0F291E] hover:text-[#15803D] underline decoration-[#C9C4B8] underline-offset-2 transition-colors"
+              >
+                {COMPANY_INFO.plantAddress.lines.join(', ')}
+              </a>{' '}
+              for custom sheet sizes, technical datasheets, and swatch sample kits.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
@@ -555,7 +398,7 @@ export function AboutPage({
             <button
               type="button"
               onClick={onOpenContactPage}
-              className="px-5 py-3 text-sm font-semibold text-[#0F291E] bg-white border border-[#C9C4B8] hover:bg-[#EAE7DF] rounded-lg transition-colors cursor-pointer"
+              className="px-5 py-3 text-sm font-semibold text-[#0F291E] bg-[#F7F6F2] border border-[#C9C4B8] hover:bg-[#EAE7DF] rounded-lg transition-colors cursor-pointer"
             >
               Contact Our Team
             </button>

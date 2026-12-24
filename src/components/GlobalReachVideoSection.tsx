@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { COMPANY_INFO } from '../data/companyData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface GlobalReachVideoSectionProps {
@@ -118,17 +119,37 @@ export function GlobalReachVideoSection({
         </div>
 
         <div className="mt-6 pt-5 border-t border-white/12 grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-[880px] mx-auto">
-          {DISPATCH_FACTS.map((item) => (
-            <div key={item.label}>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                {item.label}
+          {DISPATCH_FACTS.map((item) =>
+            item.label === 'Manufacturing Origin' ? (
+              <a
+                key={item.label}
+                href={COMPANY_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block"
+              >
+                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                  {item.label}
+                </div>
+                <div className="mt-1 font-display text-sm sm:text-base font-semibold text-white group-hover:text-[#4ADE80] transition-colors">
+                  {item.value}
+                </div>
+                <div className="mt-0.5 text-xs text-slate-300/80 group-hover:text-white transition-colors">
+                  {item.detail}
+                </div>
+              </a>
+            ) : (
+              <div key={item.label}>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                  {item.label}
+                </div>
+                <div className="mt-1 font-display text-sm sm:text-base font-semibold text-white">
+                  {item.value}
+                </div>
+                <div className="mt-0.5 text-xs text-slate-300/80">{item.detail}</div>
               </div>
-              <div className="mt-1 font-display text-sm sm:text-base font-semibold text-white">
-                {item.value}
-              </div>
-              <div className="mt-0.5 text-xs text-slate-300/80">{item.detail}</div>
-            </div>
-          ))}
+            ),
+          )}
         </div>
       </div>
     </section>

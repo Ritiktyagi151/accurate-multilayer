@@ -81,33 +81,45 @@ export function QuoteContactSection({
             </div>
 
             <div className="space-y-5 pt-4 border-t border-[#DFDBD0]">
-              <div className="flex items-start gap-3">
+              <a
+                href={COMPANY_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open location in Google Maps"
+                className="flex items-start gap-3 group"
+              >
                 <MapPin className="w-5 h-5 text-[#15803D] shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-sm font-semibold text-[#0F291E]">
+                  <h3 className="text-sm font-semibold text-[#0F291E] group-hover:text-[#15803D] transition-colors">
                     {COMPANY_INFO.plantAddress.title}
                   </h3>
                   {COMPANY_INFO.plantAddress.lines.map((line) => (
-                    <p key={line} className="text-sm text-[#4A524D]">
+                    <p key={line} className="text-sm text-[#4A524D] group-hover:text-[#0F291E] transition-colors">
                       {line}
                     </p>
                   ))}
                 </div>
-              </div>
+              </a>
 
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#525954] shrink-0 mt-0.5" />
+              <a
+                href={COMPANY_INFO.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open location in Google Maps"
+                className="flex items-start gap-3 group"
+              >
+                <MapPin className="w-5 h-5 text-[#525954] group-hover:text-[#15803D] shrink-0 mt-0.5 transition-colors" />
                 <div>
-                  <h3 className="text-sm font-semibold text-[#0F291E]">
+                  <h3 className="text-sm font-semibold text-[#0F291E] group-hover:text-[#15803D] transition-colors">
                     {COMPANY_INFO.registeredAddress.title}
                   </h3>
                   {COMPANY_INFO.registeredAddress.lines.map((line) => (
-                    <p key={line} className="text-sm text-[#4A524D]">
+                    <p key={line} className="text-sm text-[#4A524D] group-hover:text-[#0F291E] transition-colors">
                       {line}
                     </p>
                   ))}
                 </div>
-              </div>
+              </a>
 
               <div className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-[#15803D] shrink-0 mt-0.5" />

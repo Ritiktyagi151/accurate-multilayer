@@ -35,7 +35,6 @@ export type RoutePath =
   | '/capabilities'
   | '/gsm-chart'
   | '/exhibitions'
-  | '/certifications'
   | '/blog'
   | `/blog/${string}`
   | '/careers'
@@ -60,12 +59,10 @@ function SearchGroupIcon({ group }: { group: SearchResultGroup }) {
 }
 
 const TOP_NAV_ITEMS: {
-  key: 'certifications' | 'exhibitions' | 'blog' | 'careers';
+  key: 'exhibitions' | 'careers';
   path: RoutePath;
 }[] = [
-  { key: 'certifications', path: '/certifications' },
   { key: 'exhibitions', path: '/exhibitions' },
-  { key: 'blog', path: '/blog' },
   { key: 'careers', path: '/careers' },
 ];
 
@@ -145,7 +142,6 @@ export function Navbar({
     currentPath === '/contact' ||
     currentPath === '/gsm-chart' ||
     currentPath === '/exhibitions' ||
-    currentPath === '/certifications' ||
     currentPath === '/blog' ||
     currentPath.startsWith('/blog/') ||
     currentPath === '/careers';
@@ -396,9 +392,15 @@ export function Navbar({
                     <span>{COMPANY_INFO.emails[1]}</span>
                   </a>
 
-                  <span
-                    className={`hidden 2xl:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
-                      isTransparent ? 'text-white/75' : 'text-[#5B635E]'
+                  <a
+                    href={COMPANY_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open location in Google Maps"
+                    className={`hidden 2xl:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+                      isTransparent
+                        ? 'text-white/75 hover:text-white'
+                        : 'text-[#5B635E] hover:text-[#076AB1]'
                     }`}
                   >
                     <MapPin
@@ -406,8 +408,8 @@ export function Navbar({
                         isTransparent ? 'text-[#4ADE80]' : 'text-[#15803D]'
                       }`}
                     />
-                    <span>Greater Noida, India · FSC™</span>
-                  </span>
+                    <span>Greater Noida, India</span>
+                  </a>
                 </>
               )}
             </div>
@@ -1607,10 +1609,15 @@ export function Navbar({
               <Mail className="w-3.5 h-3.5 text-[#076AB1] shrink-0" />
               <span className="truncate">{COMPANY_INFO.emails[1]}</span>
             </a>
-            <div className="flex items-center gap-2 px-2 py-1 text-[#5B635E]">
+            <a
+              href={COMPANY_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-2 py-1 text-[#5B635E] hover:text-[#076AB1] transition-colors"
+            >
               <MapPin className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
-              <span>Greater Noida, India · FSC™ C145729</span>
-            </div>
+              <span>Greater Noida, India</span>
+            </a>
           </div>
 
           <button

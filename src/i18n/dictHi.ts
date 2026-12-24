@@ -44,7 +44,6 @@ export const DICT_HI: Dict = {
   'Reset 3D view': '3D व्यू रीसेट करें',
   'Close quote form': 'कोटेशन फॉर्म बंद करें',
   'Website Visitors': 'वेबसाइट विज़िटर',
-  'Greater Noida, India · FSC™': 'ग्रेटर नोएडा, भारत · FSC™',
   'Greater Noida, UP · New Delhi, India': 'ग्रेटर नोएडा, उ.प्र. · नई दिल्ली, भारत',
   'Greater Noida, India': 'ग्रेटर नोएडा, भारत',
   'Greater Noida, UP': 'ग्रेटर नोएडा, उ.प्र.',
@@ -266,8 +265,8 @@ export const DICT_HI: Dict = {
   "North India's First Specialized Rigid Board Manufacturing Plant": 'उत्तर भारत का पहला विशेष रिजिड बोर्ड मैन्युफैक्चरिंग प्लांट',
   'Operating on a zero-pollution “Waste to Wealth” model, we transform recovered post-consumer and industrial paper streams into precision-laminated rigid boards that replace virgin wood and plastic substrates across India and export markets.':
     'शून्य-प्रदूषण "वेस्ट टू वेल्थ" मॉडल पर काम करते हुए हम रीसाइकल्ड पेपर को सटीक लैमिनेटेड रिजिड बोर्ड में बदलते हैं, जो वर्जिन लकड़ी और प्लास्टिक का पर्यावरण-अनुकूल विकल्प है।',
-  '01. Our Vision': '01. हमारा विज़न',
-  '02. Our Mission': '02. हमारा मिशन',
+  'Our Vision': 'हमारा विज़न',
+  'Our Mission': 'हमारा मिशन',
   'Our vision is to be a globally admired business, dynamically delivering secure and superior returns for all stakeholders. How we do this, goes beyond dynamic business performance. We strongly believe in our responsibility to our people, our environment and the countries in which we operate.':
     'हमारा विज़न एक वैश्विक रूप से सम्मानित उद्यम बनना है जो सभी स्टेकहोल्डर्स को बेहतर परिणाम दे। हम अपने लोगों, पर्यावरण और समाज के प्रति अपनी जिम्मेदारी में दृढ़ विश्वास रखते हैं।',
   'Our mission is to provide high quality materials and solutions, while utilizing the best in sustainable technologies, that inspire creators to develop captivating and durable products for a better life experience.':
@@ -427,8 +426,8 @@ export const DICT_HI: Dict = {
     'क्या आपके रिजिड बोर्ड FSC प्रमाणित और फूड-कॉन्टैक्ट के लिए सुरक्षित हैं?',
   'What is your monthly production capacity and dispatch packaging?':
     'आपकी मासिक उत्पादन क्षमता और डिस्पैच पैकेजिंग क्या है?',
-  'We manufacture multilayer rigid boards from 1.0 mm up to 3.5 mm caliper (650 to 2,300 GSM) with a precision thickness tolerance of ±0.05 mm and GSM tolerance of ±3%.':
-    'हम 1.0 मिमी से 3.5 मिमी मोटाई (650 से 2,300 GSM) तक ±0.05 मिमी और ±3% GSM सटीकता के साथ मल्टीलेयर रिजिड बोर्ड बनाते हैं।',
+  'We manufacture multilayer rigid boards from 1.0 mm up to 4.0 mm caliper (660 to 2,640 GSM).':
+    'हम 1.0 मिमी से 4.0 मिमी मोटाई (660 से 2,640 GSM) तक मल्टीलेयर रिजिड बोर्ड बनाते हैं।',
   'Yes. In addition to ready 31" × 41" and 25" × 36" standard sheets, our rotary sheeters convert custom sizes anywhere from 550 × 430 mm up to 1600 × 1400 mm.':
     'हाँ। मानक 31" × 41" और 25" × 36" शीट्स के अलावा, हमारे रोटरी शीटर 550 × 430 मिमी से 1600 × 1400 मिमी तक कस्टम साइज़ में शीट काटते हैं।',
   'Yes. Our rigid boards are 100% recyclable and FSC certified. For sweets, mithai, chocolates, and bakery items, our Accurate PE (Food Grade) / Grey grade provides a virgin food-contact grease barrier.':

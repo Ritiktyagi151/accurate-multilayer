@@ -39,7 +39,6 @@ interface TranslationBundle {
     gsmChart: string;
     contact: string;
     exhibitions: string;
-    certifications: string;
     blog: string;
     careers: string;
     search: string;
@@ -128,7 +127,6 @@ const EN: TranslationBundle = {
     gsmChart: 'GSM Chart',
     contact: 'Contact',
     exhibitions: 'Exhibitions & Events',
-    certifications: 'Certifications',
     blog: 'Blog',
     careers: 'Careers',
     search: 'Search',
@@ -148,10 +146,10 @@ const EN: TranslationBundle = {
   hero: {
     slides: [
       {
-        eyebrow: 'Greater Noida, India · FSC Certified Manufacturing',
+        eyebrow: 'Greater Noida, India · Rigid Board Manufacturing',
         headline: 'Engineered Multilayer Rigid Boards for Iconic Packaging',
         subcopy:
-          'High-density, 100% recycled grey, white, kraft, and carbon-black kappa boards calibrated from 1.0 mm to 3.5 mm for zero-warp box conversion.',
+          'High-density, 100% recycled grey, white, kraft, and carbon-black kappa boards calibrated from 1.0 mm to 4.0 mm (660 to 2,640 GSM) for zero-warp box conversion.',
         thumbLabel: 'Kappa Boards',
         primaryLabel: 'Explore 3D Board Specs',
         secondaryLabel: 'Request Sample Kit',
@@ -187,7 +185,7 @@ const EN: TranslationBundle = {
     metrics: [
       { value: 'Est. 2015', label: "North India's 1st Rigid Board Plant" },
       { value: '1,500–2,000 MT', label: 'Monthly Production Capacity' },
-      { value: '1.0 – 3.5 mm', label: 'Calibrated Multi-Ply Thickness' },
+      { value: '1.0 – 4.0 mm', label: 'Calibrated Multi-Ply Thickness (660–2,640 GSM)' },
       { value: '100% Recycled', label: 'FSC Certified · Zero Pollution' },
     ],
   },
@@ -222,10 +220,10 @@ const EN: TranslationBundle = {
     tryHint: 'Try searching for Grey / Grey, PE Food Grade, Black, Coasters, or 2.0 mm.',
   },
   footer: {
-    ctaEyebrow: 'Direct Mill Supply · Greater Noida',
+    ctaEyebrow: 'Direct Mill Supply',
     ctaHeading: 'Ready for Custom Sheet Sizes or a Board Sample Kit?',
     ctaSubcopy:
-      'Get mill-direct pricing for 1.0 mm to 3.5 mm rigid boards with ±0.05 mm thickness precision and moisture-guarded shrink-wrap dispatch.',
+      'Get mill-direct pricing for 1.0 mm to 4.0 mm (660 to 2,640 GSM) rigid boards with ±0.05 mm thickness precision and moisture-guarded shrink-wrap dispatch.',
     compareGrades: 'Compare Grades',
     productGrades: 'Product Grades',
     company: 'Company',
@@ -256,7 +254,6 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       gsmChart: 'GSM चार्ट',
       contact: 'संपर्क करें',
       exhibitions: 'प्रदर्शनी और इवेंट्स',
-      certifications: 'सर्टिफिकेशन',
       blog: 'ब्लॉग',
       careers: 'करियर',
       search: 'खोजें',
@@ -276,10 +273,10 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
     hero: {
       slides: [
         {
-          eyebrow: 'ग्रेटर नोएडा, भारत · FSC प्रमाणित मैन्युफैक्चरिंग',
+          eyebrow: 'ग्रेटर नोएडा, भारत · रिजिड बोर्ड मैन्युफैक्चरिंग',
           headline: 'प्रीमियम पैकेजिंग के लिए मल्टीलेयर रिजिड बोर्ड',
           subcopy:
-            '1.0 मिमी से 3.5 मिमी तक कैलिब्रेटेड उच्च-घनत्व वाले 100% रीसाइकल्ड ग्रे, व्हाइट, क्राफ्ट और ब्लैक कप्पा बोर्ड।',
+            '1.0 मिमी से 4.0 मिमी (660 से 2,640 GSM) तक कैलिब्रेटेड उच्च-घनत्व वाले 100% रीसाइकल्ड ग्रे, व्हाइट, क्राफ्ट और ब्लैक कप्पा बोर्ड।',
           thumbLabel: 'कप्पा बोर्ड',
           primaryLabel: '3D बोर्ड स्पेक्स देखें',
           secondaryLabel: 'सैंपल किट मंगवाएं',
@@ -315,7 +312,7 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       metrics: [
         { value: 'Est. 2015', label: 'उत्तर भारत का पहला रिजिड बोर्ड प्लांट' },
         { value: '1,500–2,000 MT', label: 'मासिक उत्पादन क्षमता' },
-        { value: '1.0 – 3.5 mm', label: 'कैलिब्रेटेड मल्टी-प्लाई मोटाई' },
+        { value: '1.0 – 4.0 mm', label: 'कैलिब्रेटेड मल्टी-प्लाई मोटाई (660–2,640 GSM)' },
         { value: '100% रीसाइकल्ड', label: 'FSC प्रमाणित · शून्य प्रदूषण' },
       ],
     },
@@ -350,10 +347,10 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       tryHint: 'Grey / Grey, PE Food Grade, Black, Coasters, या 2.0 mm खोज कर देखें।',
     },
     footer: {
-      ctaEyebrow: 'सीधे मिल सप्लाई · ग्रेटर नोएडा',
+      ctaEyebrow: 'सीधे मिल सप्लाई',
       ctaHeading: 'कस्टम शीट साइज़ या बोर्ड सैंपल किट के लिए तैयार हैं?',
       ctaSubcopy:
-        '±0.05 मिमी मोटाई की सटीकता और श्रिंक-रैप पैकेजिंग के साथ 1.0–3.5 मिमी रिजिड बोर्ड के लिए सीधे मिल मूल्य प्राप्त करें।',
+        '±0.05 मिमी मोटाई की सटीकता और श्रिंक-रैप पैकेजिंग के साथ 1.0–4.0 मिमी (660–2,640 GSM) रिजिड बोर्ड के लिए सीधे मिल मूल्य प्राप्त करें।',
       compareGrades: 'ग्रेड तुलना करें',
       productGrades: 'प्रोडक्ट ग्रेड',
       company: 'कंपनी',
@@ -392,7 +389,6 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: 'Países populares',
       allCountries: 'Todos los países',
       exhibitions: 'Ferias y Eventos',
-      certifications: 'Certificaciones',
       blog: 'Blog',
       careers: 'Carreras',
       compareAllGrades: 'Comparar los 8 grados',
@@ -441,7 +437,6 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: 'Pays populaires',
       allCountries: 'Tous les pays',
       exhibitions: 'Salons & Événements',
-      certifications: 'Certifications',
       blog: 'Blog',
       careers: 'Carrières',
       compareAllGrades: 'Comparer les 8 grades',
@@ -490,7 +485,6 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: 'Beliebte Länder',
       allCountries: 'Alle Länder',
       exhibitions: 'Messen & Events',
-      certifications: 'Zertifizierungen',
       blog: 'Blog',
       careers: 'Karriere',
       compareAllGrades: 'Alle 8 Sorten vergleichen',
@@ -539,7 +533,6 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: 'الدول الشائعة',
       allCountries: 'جميع الدول',
       exhibitions: 'المعارض والفعاليات',
-      certifications: 'الشهادات',
       blog: 'المدونة',
       careers: 'الوظائف',
       compareAllGrades: 'مقارنة الدرجات الـ 8',
@@ -588,7 +581,6 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: '常用国家',
       allCountries: '所有国家',
       exhibitions: '展会与活动',
-      certifications: '资质认证',
       blog: '行业资讯',
       careers: '加入我们',
       compareAllGrades: '对比全部 8 种规格',
@@ -637,7 +629,6 @@ const TRANSLATIONS: Record<Language, TranslationBundle> = {
       popularCountries: '人気の国',
       allCountries: 'すべての国',
       exhibitions: '展示会・イベント',
-      certifications: '認証・規格',
       blog: 'ブログ',
       careers: '採用情報',
       compareAllGrades: '全8グレードを比較',

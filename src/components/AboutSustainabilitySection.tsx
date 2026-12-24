@@ -45,14 +45,14 @@ export function AboutSustainabilitySection({
 
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-5 rounded-xl bg-white/5 border border-white/12">
-                <h3 className="text-base font-semibold text-white mb-2">01. Our Vision</h3>
+                <h3 className="text-base font-semibold text-white mb-2">Our Vision</h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {COMPANY_INFO.vision}
                 </p>
               </div>
 
               <div className="p-5 rounded-xl bg-white/5 border border-white/12">
-                <h3 className="text-base font-semibold text-white mb-2">02. Our Mission</h3>
+                <h3 className="text-base font-semibold text-white mb-2">Our Mission</h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {COMPANY_INFO.mission}
                 </p>

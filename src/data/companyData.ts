@@ -48,8 +48,8 @@ export const BOARD_GRADES: BoardGrade[] = [
     tagline: 'High-density 100% recycled multilayer greyboard',
     description:
       'Engineered for maximum structural rigidity with minimum weight. Smooth calendered surfaces on both faces ensure crisp adhesive bonding for bookbinding and wrapped rigid boxes.',
-    thicknessRange: '1.0 mm – 3.5 mm',
-    gsmRange: '650 – 2,200 GSM (±3%)',
+    thicknessRange: '1.0 mm – 4.0 mm',
+    gsmRange: '660 – 2,640 GSM (±3%)',
     moistureSpec: '7.5% – 9.0% Controlled',
     surfaceFinish: 'Double-side machine calendered smooth grey',
     standardSizes: '31" × 41" · 25" × 36"',
@@ -92,8 +92,8 @@ export const BOARD_GRADES: BoardGrade[] = [
     tagline: 'Bright coated white top face laminated to grey core',
     description:
       'Pairs a crisp, smooth white printable top surface with an ultra-rigid recycled greyboard core—ideal for interior box linings, display mounts, and clean graphic lamination.',
-    thicknessRange: '1.0 mm – 3.5 mm',
-    gsmRange: '700 – 2,250 GSM (±3%)',
+    thicknessRange: '1.0 mm – 4.0 mm',
+    gsmRange: '660 – 2,640 GSM (±3%)',
     moistureSpec: '7.5% – 9.0% Controlled',
     surfaceFinish: 'Bright coated white top · Calendered grey back',
     standardSizes: '31" × 41" · 25" × 36"',
@@ -181,8 +181,8 @@ export const BOARD_GRADES: BoardGrade[] = [
     tagline: 'Deep matte carbon-black liner on grey structural core',
     description:
       'Combines an intense, non-fading matte black face with economical greyboard structural strength for luxury watch boxes, jewelry inserts, and boutique retail packaging.',
-    thicknessRange: '1.2 mm – 3.5 mm',
-    gsmRange: '780 – 2,250 GSM (±3%)',
+    thicknessRange: '1.0 mm – 4.0 mm',
+    gsmRange: '660 – 2,640 GSM (±3%)',
     moistureSpec: '7.5% – 9.0% Controlled',
     surfaceFinish: 'Matte dyed carbon-black face · Grey back',
     standardSizes: '31" × 41" · 25" × 36"',
@@ -225,8 +225,8 @@ export const BOARD_GRADES: BoardGrade[] = [
     tagline: 'Double-faced deep black rigid kappa board',
     description:
       'Finished on both sides in rich matte black so interior cavities and exterior box walls share an uninterrupted luxury tone without needing full interior wrapping.',
-    thicknessRange: '1.2 mm – 3.5 mm',
-    gsmRange: '800 – 2,300 GSM (±3%)',
+    thicknessRange: '1.0 mm – 4.0 mm',
+    gsmRange: '660 – 2,640 GSM (±3%)',
     moistureSpec: '7.5% – 9.0% Controlled',
     surfaceFinish: 'Double-side matte carbon-black dyed finish',
     standardSizes: '31" × 41" · 25" × 36"',
@@ -269,8 +269,8 @@ export const BOARD_GRADES: BoardGrade[] = [
     tagline: 'Bright printable white finish on both outer faces',
     description:
       'Dual-sided bright white coated surfaces laminated onto a rigid multilayer core for double-sided printing, board game tiles, and high-visibility retail displays.',
-    thicknessRange: '1.0 mm – 3.5 mm',
-    gsmRange: '720 – 2,300 GSM (±3%)',
+    thicknessRange: '1.0 mm – 4.0 mm',
+    gsmRange: '660 – 2,640 GSM (±3%)',
     moistureSpec: '7.5% – 8.8% Controlled',
     surfaceFinish: 'Double-side coated bright white duplex',
     standardSizes: '31" × 41" · 25" × 36"',
@@ -313,8 +313,8 @@ export const BOARD_GRADES: BoardGrade[] = [
     tagline: 'Organic unbleached kraft fiber finish on both sides',
     description:
       'Warm, tactile natural kraft paper laminated onto both faces for organic aesthetics, elevated burst resistance, and 100% plastic-free eco-luxury packaging.',
-    thicknessRange: '1.0 mm – 3.5 mm',
-    gsmRange: '680 – 2,200 GSM (±3%)',
+    thicknessRange: '1.0 mm – 4.0 mm',
+    gsmRange: '660 – 2,640 GSM (±3%)',
     moistureSpec: '7.5% – 9.0% Controlled',
     surfaceFinish: 'Double-side natural unbleached kraft',
     standardSizes: '31" × 41" · 25" × 36"',
@@ -396,7 +396,7 @@ export const BOARD_GRADES: BoardGrade[] = [
 ];
 
 export const ENGINEERING_SPECS = [
-  { label: 'Thickness Range', value: '1.0 mm – 3.5 mm', detail: 'Precision multi-ply lamination' },
+  { label: 'Thickness Range', value: '1.0 mm – 4.0 mm', detail: '660 – 2,640 GSM · multi-ply lamination' },
   { label: 'Monthly Capacity', value: '1,500 – 2,000 MT', detail: 'Consistent high-volume supply' },
   { label: 'Custom Sheet Range', value: '550 × 430 mm to 1600 × 1400 mm', detail: 'Cut-to-size rotary sheeting' },
   { label: 'Standard Sheet Sizes', value: '31" × 41" and 25" × 36"', detail: 'Ready inventory formats' },
@@ -495,18 +495,24 @@ export const INDUSTRIES = [
     subtitle: 'Smartphone boxes, watch cases, cosmetics & rigid gift hampers',
     image: '/src/assets/images/luxury_packaging_boxes_1797426876583.jpg',
     alt: 'Bespoke luxury rigid gift boxes, mobile phone packaging, and watch cases made with kappa board',
+    productId: 'both-black',
+    productLabel: 'View Both Side Black',
   },
   {
     title: 'Confectionery & Food Grade',
     subtitle: 'PE-lined sweet boxes, artisan chocolate cartons & bakery rigid packs',
     image: '/src/assets/images/food_grade_packaging_1797426876703.jpg',
     alt: 'PE food-grade lined paperboard confectionery boxes and artisan bakery cartons',
+    productId: 'pe-food-grey',
+    productLabel: 'View PE Food Grade',
   },
   {
     title: 'Publishing, Games & Coasters',
     subtitle: 'Hardcover bookbinding, photo albums, puzzles, stationery & coasters',
     image: '/src/assets/images/stationery_coasters_boards_1797426876855.jpg',
     alt: 'Hardcover bound books, archival photo albums, jigsaw puzzles, and matte black rigid coasters',
+    productId: 'both-duplex',
+    productLabel: 'View Both Side Duplex',
   },
 ];
 
@@ -601,6 +607,24 @@ export const INDUSTRY_SECTORS: IndustrySector[] = [
     typicalCaliper: '1.5 mm – 3.0 mm',
     image: '/src/assets/images/rigid_coasters_hospitality_1797675860057.jpg',
     alt: 'Die-cut matte black and natural kraft rigid board beverage coasters for hospitality',
+  },
+  {
+    id: 'hangers-trays',
+    title: 'Hangers & Trays (Eco-Friendly)',
+    shortLabel: 'Hangers & Trays',
+    tagline: 'Plastic-free recycled rigid board garment hangers & retail display trays',
+    description:
+      'High-density multi-ply kraft and grey rigid paperboards engineered for heavy-duty die-cut apparel hangers, sustainable retail display trays, and plastic-free packaging inserts that are 100% recyclable.',
+    applications: [
+      'Apparel & Garment Hangers',
+      'Eco Retail Display Trays',
+      'Molded Organizer Inserts',
+      'Plastic-Free Packaging Trays',
+    ],
+    recommendedGradeIds: ['both-kraft', 'grey-grey', 'both-duplex'],
+    typicalCaliper: '2.0 mm – 3.5 mm',
+    image: '/src/assets/images/eco_paperboard_hangers_trays_1798116898334.jpg',
+    alt: 'Eco-friendly recycled rigid paperboard garment hangers and organizer trays on warm limestone surface',
   },
 ];
 
@@ -744,7 +768,7 @@ export const PLANT_GALLERY = [
 export const BUYER_FAQS = [
   {
     q: 'What thickness and GSM range does Accurate Multilayer manufacture?',
-    a: 'We manufacture multilayer rigid boards from 1.0 mm up to 3.5 mm caliper (650 to 2,300 GSM) with a precision thickness tolerance of ±0.05 mm and GSM tolerance of ±3%.',
+    a: 'We manufacture multilayer rigid boards from 1.0 mm up to 4.0 mm caliper (660 to 2,640 GSM).',
   },
   {
     q: 'Can we order custom sheet sizes beyond 31" × 41" and 25" × 36"?',
@@ -769,6 +793,7 @@ export const COMPANY_INFO = {
     'Our vision is to be a globally admired business, dynamically delivering secure and superior returns for all stakeholders. How we do this, goes beyond dynamic business performance. We strongly believe in our responsibility to our people, our environment and the countries in which we operate.',
   mission:
     'Our mission is to provide high quality materials and solutions, while utilizing the best in sustainable technologies, that inspire creators to develop captivating and durable products for a better life experience.',
+  mapsUrl: 'https://maps.app.goo.gl/JqD1ng3RbvCV29Bs9',
   plantAddress: {
     title: 'Manufacturing Plant & Head Office',
     lines: [

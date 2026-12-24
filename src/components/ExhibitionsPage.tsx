@@ -1,4 +1,5 @@
 import { ArrowRight, Calendar, MapPin } from 'lucide-react';
+import { COMPANY_INFO } from '../data/companyData';
 import { ScrollReveal } from './ScrollReveal';
 
 interface ExhibitionsPageProps {
@@ -173,10 +174,22 @@ export function ExhibitionsPage({ onBackHome, onRequestQuote }: ExhibitionsPageP
                           <Calendar className="w-3.5 h-3.5 text-[#076AB1]" />
                           {event.date}
                         </span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
-                          {event.venue}, {event.city}
-                        </span>
+                        {event.venue.includes('Plot No. 47') ? (
+                          <a
+                            href={COMPANY_INFO.mapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-[#15803D] hover:text-[#0F291E] underline decoration-[#C6E0CD] underline-offset-2 transition-colors"
+                          >
+                            <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
+                            {event.venue}, {event.city}
+                          </a>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5">
+                            <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
+                            {event.venue}, {event.city}
+                          </span>
+                        )}
                       </div>
 
                       <p className="mt-3.5 text-sm text-[#4A524D] leading-relaxed">
